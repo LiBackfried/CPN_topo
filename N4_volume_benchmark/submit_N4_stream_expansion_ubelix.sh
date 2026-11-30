@@ -56,7 +56,17 @@ for lattice in 66 90 120; do
     n4_expansion_plan "$lattice"
     for id in "${old_ids[@]}"; do check_ns "$L" "$proposals" "$depth" "$id" old; done
     mc="$scratch/$mc_group/job_$mc_id"
-    [[ -f "$mc/completed" && $(<"$mc/lattice") == "$L" && $(<"$mc/tasks") == 3 ]] || fail "Wrong reference: $mc"
+    [[ -f "$mc/completed" ]] || fail "Incomplete MCMC reference: $mc"
+    # Older MCMC launchers write no lattice/tasks markers. Configs and logs
+    # below are authoritative; still reject inconsistent markers if present.
+    if [[ -e "$mc/lattice" ]]; then
+        [[ -f "$mc/lattice" && $(<"$mc/lattice") == "$L" ]] || fail "Wrong MCMC lattice marker: $mc"
+    fi
+    if [[ -e "$mc/tasks" ]]; then
+        [[ -f "$mc/tasks" && $(<"$mc/tasks") == 3 ]] || fail "Wrong MCMC task marker: $mc"
+    fi
+    mc_runs=("$mc"/run_*)
+    [[ ${#mc_runs[@]} == 3 ]] || fail "Expected three MCMC run directories: $mc"
     for run in 0 1 2; do
         cfg="$mc/run_$run/input.conf"
         awk -v l="$L" -v b="$reference_beta" 'NF && $1 !~ /^#/ {v[$1]=$2; w[$1]=$3}

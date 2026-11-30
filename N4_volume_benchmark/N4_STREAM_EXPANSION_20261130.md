@@ -49,7 +49,10 @@ million MC cycles per chain, measurements every ten cycles.
 
 Before any submission, the helper checks completion markers, counts,
 configurations, N=4 logs, and cumulative NS depth through every `parent_run`
-link. It checks the saved N=4 executable in the first old NS leaf of each
+link. Older MCMC outputs may omit `lattice` and `tasks` marker files; their
+three saved chain configurations and N=4 logs validate the reference instead.
+If either optional marker exists, it must agree with the expected value.
+It checks the saved N=4 executable in the first old NS leaf of each
 volume and reuses it: **no rebuild is needed**. Each new job gets its own
 scratch directory and each task its own working directory.
 
