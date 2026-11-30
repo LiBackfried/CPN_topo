@@ -1,0 +1,14 @@
+role	job_id	directory	dependency	seed_base	cumulative_updates
+fresh1_stage1	23615819	/scratch/network/users/lb25v444/out_data/ns_N4_beta0p7_volume_benchmark/L120/job_23615819	-	1669891014	100000
+fresh1_stage2	23615820	/scratch/network/users/lb25v444/out_data/ns_N4_beta0p7_volume_benchmark/L120/job_23615820	--dependency=afterok:23615819	1669891014	200000
+fresh1_stage3	23615821	/scratch/network/users/lb25v444/out_data/ns_N4_beta0p7_volume_benchmark/L120/job_23615821	--dependency=afterok:23615820	1669891014	300000
+fresh2_stage1	23615822	/scratch/network/users/lb25v444/out_data/ns_N4_beta0p7_volume_benchmark/L120/job_23615822	-	1198988586	100000
+fresh2_stage2	23615823	/scratch/network/users/lb25v444/out_data/ns_N4_beta0p7_volume_benchmark/L120/job_23615823	--dependency=afterok:23615822	1198988586	200000
+fresh2_stage3	23615824	/scratch/network/users/lb25v444/out_data/ns_N4_beta0p7_volume_benchmark/L120/job_23615824	--dependency=afterok:23615823	1198988586	300000
+fresh3_stage1	23615825	/scratch/network/users/lb25v444/out_data/ns_N4_beta0p7_volume_benchmark/L120/job_23615825	-	1322498410	100000
+fresh3_stage2	23615826	/scratch/network/users/lb25v444/out_data/ns_N4_beta0p7_volume_benchmark/L120/job_23615826	--dependency=afterok:23615825	1322498410	200000
+fresh3_stage3	23615827	/scratch/network/users/lb25v444/out_data/ns_N4_beta0p7_volume_benchmark/L120/job_23615827	--dependency=afterok:23615826	1322498410	300000
+fresh4_stage1	23615828	/scratch/network/users/lb25v444/out_data/ns_N4_beta0p7_volume_benchmark/L120/job_23615828	-	187999863	100000
+fresh4_stage2	23615829	/scratch/network/users/lb25v444/out_data/ns_N4_beta0p7_volume_benchmark/L120/job_23615829	--dependency=afterok:23615828	187999863	200000
+fresh4_stage3	23615830	/scratch/network/users/lb25v444/out_data/ns_N4_beta0p7_volume_benchmark/L120/job_23615830	--dependency=afterok:23615829	187999863	300000
+analysis	23615831	/storage/homefs/lb25v444/cpn_nestsampl/CPN_topo/N4_L120_res/proposals172800_24streams_analysis_23615831	afterok:23615821:23615824:23615827:23615830	-	300000

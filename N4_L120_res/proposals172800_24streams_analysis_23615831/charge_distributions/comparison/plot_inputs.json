@@ -1,0 +1,10 @@
+{
+  "baseline24": {
+    "path": "/storage/homefs/lb25v444/cpn_nestsampl/CPN_topo/N4_L120_res/proposals172800_24streams_analysis_23615831/charge_distributions/baseline24/charge_distributions.csv",
+    "sha256": "e4e2925636c2293aa8d53c24aa6157d3b89ce96ffcdb4adb19a1ef0826ba2746"
+  },
+  "control24": {
+    "path": "/storage/homefs/lb25v444/cpn_nestsampl/CPN_topo/N4_L120_res/proposals172800_24streams_analysis_23615831/charge_distributions/control24/charge_distributions.csv",
+    "sha256": "8aae153aee590ae822053ae835e0b8e870e2299c012b237ba4f025a14e926e35"
+  }
+}

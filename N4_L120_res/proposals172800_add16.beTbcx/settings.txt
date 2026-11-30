@@ -1,0 +1,11 @@
+N=4
+L=120
+source_beta=0.7
+proposals=172800
+live_points=50
+init_cycles=20
+live_spacing=8
+old_streams=8
+fresh_streams=16
+updates_per_stream=300000
+stages=3x100000
