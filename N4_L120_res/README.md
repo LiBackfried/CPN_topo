@@ -1,10 +1,14 @@
 # L120 screening campaign
 
-The locally prepared [stream expansion](../N4_volume_benchmark/N4_STREAM_EXPANSION_20261130.md)
-adds eight independent 172800-proposal streams, bringing that cohort to
-**32 streams**, each with 300000 updates. Its dependent analysis compares
-old/fresh/combined cohorts and reuses MCMC 22780263. Submit all three volumes
-with `bash N4_volume_benchmark/submit_N4_stream_expansion_ubelix.sh`.
+On 2026-11-30 the user reported submission of the
+[stream expansion](../N4_volume_benchmark/N4_STREAM_EXPANSION_20261130.md):
+staged batches **24165978 → 24165979 → 24165980** and
+**24165981 → 24165983 → 24165984** add eight independent 172800-proposal
+streams, bringing that cohort to **32 streams**, each with 300000 updates.
+Analysis **24165985** depends on leaves **24165980/24165984**, compares
+old/fresh/combined cohorts, and reuses MCMC **22780263**. See the
+[submission manifest](../N4_volume_benchmark/reported_stream_expansion_jobs_20261130.tsv)
+for seeds, paths and dependencies. Remote completion has not been checked.
 The separate 86400-proposal cohort is not merged into this expansion.
 
 For charge evolution across NS depth, the analysis-only launcher

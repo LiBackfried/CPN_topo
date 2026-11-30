@@ -1,11 +1,46 @@
 # L66/L90 to 24 streams and L120 to 32 streams
 
-Prepared locally on 2026-11-30. No jobs have been submitted from this checkout.
-Sync the updated checkout to UBELIX, then run from the repository:
+The user reported submission on 2026-11-30 using the command below.
+Remote state and completion have not been independently checked. This campaign
+is already submitted; do not rerun the submission command to monitor it.
 
 ```bash
 bash N4_volume_benchmark/submit_N4_stream_expansion_ubelix.sh
 ```
+
+Campaign records, seeds, logs and analysis retry commands on UBELIX:
+
+```text
+/storage/homefs/lb25v444/cpn_nestsampl/CPN_topo/N4_volume_benchmark/stream_expansion.tNmGFo
+```
+
+| L | Batch | Simulation jobs in stage order | Seed base (four consecutive seeds) |
+| --- | --- | --- | --- |
+| 66 | 1 | 24165967 | 939747230 |
+| 66 | 2 | 24165969 | 850358525 |
+| 66 | 3 | 24165970 | 992770505 |
+| 90 | 1 | 24165974 | 955605182 |
+| 90 | 2 | 24165975 | 1022896695 |
+| 90 | 3 | 24165976 | 1958791518 |
+| 120 | 1 | 24165978 → 24165979 → 24165980 | 364179709 |
+| 120 | 2 | 24165981 → 24165983 → 24165984 | 866339358 |
+
+L120 stages resume the same four streams per batch at 100k, 200k and 300k
+cumulative updates; stage jobs do not represent additional independent streams.
+
+| L | Queued analysis | `afterok` input leaves | Total streams | Reused MCMC |
+| --- | --- | --- | --- | --- |
+| 66 | 24165971 | 24165967, 24165969, 24165970 | 24 | 22587511 |
+| 90 | 24165977 | 24165974, 24165975, 24165976 | 24 | 22635137 |
+| 120 | 24165985 | 24165980, 24165984 | 32 | 22780263 |
+
+The [submission manifest](reported_stream_expansion_jobs_20261130.tsv) records
+all 15 jobs, seed ranges, dependencies, parameters, old leaves and expected
+output paths. Expected analysis directories are
+`N4_L66_res/streams24_p26136_analysis_24165971/`,
+`N4_L90_res/streams24_p48600_analysis_24165977/`, and
+`N4_L120_res/streams32_p172800_analysis_24165985/`; these are planned paths,
+not evidence of completed output.
 
 The helper submits the batch scripts with `sbatch`. It creates **32 fresh
 independent streams**, in four-stream batches, and queues one analysis per
