@@ -1,0 +1,21 @@
+{
+  "L": 120,
+  "source_beta": 0.7,
+  "target_beta": 1.0,
+  "cohorts": [
+    "baseline24",
+    "control24"
+  ],
+  "updates": 300000,
+  "comparison": "/storage/homefs/lb25v444/cpn_nestsampl/CPN_topo/N4_L120_res/proposals172800_24streams_analysis_23615831/proposal_comparison/inputs.json",
+  "comparison_sha256": "d043c9ded40dc10b03a4246b23097fda1e4f274192e19f5ff8e40844c0128252",
+  "source_hashes": {
+    "N4_volume_benchmark/plot_L120_charge_evolution.py": "06f25418c6bb450f9a1c0fe86a7523da790aec5f8f15ec69502dd4288b1c2bf1",
+    "N4_volume_benchmark/scan_depth.py": "c00ae73301724197c09d6a57cd7d7d6638e4f34013787a2c5a9368061a5b620d",
+    "N4_volume_benchmark/export_charge_moments.py": "d703a605f0a79e40c64527076ba982551b7f8972b5763939d0231181e9dfe14a",
+    "analyze_nested_sampling.py": "023c608711776f643d2621d17a00f872cec60a0c316647a1e70654ebdaecb624",
+    "utils/nest_sampl.py": "ff737cb739cc6f22bbbfbd96a3d72a1f1cc21050fe09c36b19f2316ae4000ab0",
+    "utils/cpn_io.py": "118c1db64a86f197824bc572f353b21e063b5fc318d20b49d5417a9c50669e1e"
+  },
+  "cooling_step": 50
+}
