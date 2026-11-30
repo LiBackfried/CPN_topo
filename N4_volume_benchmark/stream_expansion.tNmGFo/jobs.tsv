@@ -1,0 +1,16 @@
+L	role	job_id	directory	dependency	seed_base	cumulative_updates
+66	fresh1_stage1	24165967	/scratch/network/users/lb25v444/out_data/ns_N4_beta0p7_volume_benchmark/L66/job_24165967	-	939747230	110000
+66	fresh2_stage1	24165969	/scratch/network/users/lb25v444/out_data/ns_N4_beta0p7_volume_benchmark/L66/job_24165969	-	850358525	110000
+66	fresh3_stage1	24165970	/scratch/network/users/lb25v444/out_data/ns_N4_beta0p7_volume_benchmark/L66/job_24165970	-	992770505	110000
+66	analysis	24165971	/storage/homefs/lb25v444/cpn_nestsampl/CPN_topo/N4_L66_res/streams24_p26136_analysis_24165971	afterok:24165967:24165969:24165970	-	110000
+90	fresh1_stage1	24165974	/scratch/network/users/lb25v444/out_data/ns_N4_beta0p7_volume_benchmark/L90/job_24165974	-	955605182	210000
+90	fresh2_stage1	24165975	/scratch/network/users/lb25v444/out_data/ns_N4_beta0p7_volume_benchmark/L90/job_24165975	-	1022896695	210000
+90	fresh3_stage1	24165976	/scratch/network/users/lb25v444/out_data/ns_N4_beta0p7_volume_benchmark/L90/job_24165976	-	1958791518	210000
+90	analysis	24165977	/storage/homefs/lb25v444/cpn_nestsampl/CPN_topo/N4_L90_res/streams24_p48600_analysis_24165977	afterok:24165974:24165975:24165976	-	210000
+120	fresh1_stage1	24165978	/scratch/network/users/lb25v444/out_data/ns_N4_beta0p7_volume_benchmark/L120/job_24165978	-	364179709	100000
+120	fresh1_stage2	24165979	/scratch/network/users/lb25v444/out_data/ns_N4_beta0p7_volume_benchmark/L120/job_24165979	--dependency=afterok:24165978	364179709	200000
+120	fresh1_stage3	24165980	/scratch/network/users/lb25v444/out_data/ns_N4_beta0p7_volume_benchmark/L120/job_24165980	--dependency=afterok:24165979	364179709	300000
+120	fresh2_stage1	24165981	/scratch/network/users/lb25v444/out_data/ns_N4_beta0p7_volume_benchmark/L120/job_24165981	-	866339358	100000
+120	fresh2_stage2	24165983	/scratch/network/users/lb25v444/out_data/ns_N4_beta0p7_volume_benchmark/L120/job_24165983	--dependency=afterok:24165981	866339358	200000
+120	fresh2_stage3	24165984	/scratch/network/users/lb25v444/out_data/ns_N4_beta0p7_volume_benchmark/L120/job_24165984	--dependency=afterok:24165983	866339358	300000
+120	analysis	24165985	/storage/homefs/lb25v444/cpn_nestsampl/CPN_topo/N4_L120_res/streams32_p172800_analysis_24165985	afterok:24165980:24165984	-	300000
