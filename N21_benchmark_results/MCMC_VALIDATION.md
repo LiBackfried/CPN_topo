@@ -2,6 +2,8 @@
 
 The pulled analyses, direct comparisons and updated L=150 run size are
 recorded in [MCMC results and next runs](MCMC_VALIDATION_RESULTS.md).
+The completed 200,000-cycle prior runs are reviewed in
+[N=21 prior diagnostics at L=72 and L=150](MCMC_PRIOR_200K_RESULTS.md).
 
 These campaigns use the regular single-replica MCMC executable, θ=0,
 four microcanonical sweeps per cycle, normalization every cycle, and 50

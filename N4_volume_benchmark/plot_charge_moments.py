@@ -18,6 +18,7 @@ import numpy as np
 if not __package__:
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from N4_volume_benchmark.plot_physics_summary import LARGE, LATTICES, REPO, SCAN, read_csv
+from N4_volume_benchmark.summary_plot_sources import OUTPUT
 
 
 PANELS = (
@@ -149,9 +150,8 @@ def plot_charges(output):
     missing = [a for a in availability if a["points"] == 0]
     ns_lattices = sorted({p["L"] for p in points if p["method"] == "NS"})
     fig.text(.08, .105, "NS volumes included: " + ", ".join(str(lattice) for lattice in ns_lattices)
-             + ". MCMC markers appear where the corresponding charge was exported.", fontsize=10)
-    fig.text(.08, .065, "Some moments are missing from saved exports; see charge_moments_availability.csv."
-             if missing else "All three charge means and second moments are available for every NS and MCMC volume.", fontsize=10)
+             + ". L90 retains the existing 12-stream export.", fontsize=10)
+    fig.text(.08, .065, "L120 uses the older 12-stream/86400-proposal moment export; exact moments with errors for the newer 24-stream cohorts are missing.", fontsize=10)
     fig.text(.08, .025, r"Statistical $1\sigma$ errors: NS whole-stream bootstrap; MCMC blocked jackknife. "
              r"Second moments average the measured $Q^2$.", fontsize=10, color="0.35")
     for extension in ("png", "pdf", "svg"):
@@ -164,6 +164,7 @@ def plot_charges(output):
         "MCMC_error": "blocked jackknife; 20000 MC steps discarded, 128 measurements per block",
         "unavailable": [a for a in availability if a["points"] == 0],
         "notes": "No second moments inferred from means. No charge values supplied by screenshot Table III.",
+        "update_status": "L120 exact charge moments remain older12/86400; new24-cohort histograms do not determine exact moments or their uncertainties. L90 unchanged12.",
     }
     (output / "charge_moments_provenance.json").write_text(json.dumps(metadata, indent=2) + "\n", encoding="utf-8")
     print(f"Saved charge plots and {len(points)} exported estimates to {output}")
@@ -171,5 +172,5 @@ def plot_charges(output):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path, default=REPO / "N4_volume_benchmark/summary_figures_20261123")
+    parser.add_argument("--output", type=Path, default=OUTPUT)
     plot_charges(parser.parse_args().output)

@@ -1,5 +1,9 @@
 # N=21 MCMC results and next runs
 
+The later [200,000-cycle prior review](MCMC_PRIOR_200K_RESULTS.md)
+updates the β=0.60 reference at L=72 and reports the L=150 charge
+autocorrelations.
+
 Reviewed on 26 November 2026. All three pulled analyses have a `completed`
 marker. The simulations use four differently seeded hot chains at θ=0.
 This review uses worktree aggregates. The raw trajectories and Slurm
@@ -88,35 +92,18 @@ also found that the N=21 near-source scan needed about five times the
 expected depth to accumulate 99% of the target weight. The comparisons
 vary the lattice size and β as well as N.
 
-Four 200,000-cycle L=72 source chains measured every cycle project to
-about 6 h 49 min of simulation wall time. Use those histories to check
-burn-in stability in Q_U and Q_U² and compare candidate spacings in the
-hundreds to thousands of cycles. The short pilot reports individual
-lags through 1,024 cycles. The [L=72 follow-up setup](MCMC_VALIDATION.md)
-adds longer lags and spaced late windows for choosing the new initializer.
-Then use fixed-cutoff pilots in the weight-bearing region to test
-charge decorrelation at each proposal count.
+The short pilot projected about 6 h 49 min for four 200,000-cycle L=72
+chains measured every cycle. The follow-up compares charge correlations
+at longer lags, candidate spacings and burn-in stability.
+[Completed L=72 follow-up](MCMC_PRIOR_200K_RESULTS.md)
 
-## L=150 next prior run
+## L=150 timing pilot
 
 The four chains on AMD EPYC 7742 span
 0.59926–0.60225 s/cycle, with a maximum RSS of 27 MiB per process.
 The pilot measured every cycle and included all 50 cooling sweeps at
 each measurement. Its median cycle costs 4.91 times as much as the L=72,
 β=0.60 run at the same measurement stride. Four 200,000-cycle hot
-chains in one allocation project to **33 h 27 min** of simulation wall
-time at the measured median rate. The job requests **40 h** under the
-96 h time limit for `job_gratis` on `epyc2`. [UBELIX QoS limits](https://hpc-unibe-ch.github.io/runjobs/partitions/#gratis)
-
-From the UBELIX checkout, submit the longer prior pilot with
-
-```bash
-cd /storage/homefs/lb25v444/cpn_nestsampl/CPN_topo
-bash N21_L72_ubelix_benchmark/submit_mcmc_ubelix.sh L150-prior 200000
-```
-
-The timing pilot establishes cost. Use the longer run to inspect
-thermalization, charge-sector movement, Q_U and Q_U² autocorrelations,
-and block-error stability before selecting live-point spacing and
-starting L=150 NS benchmarking. Extend the prior run if its charge
-autocorrelation windows or block errors remain unresolved.
+chains in one allocation projected to **33 h 27 min** of simulation wall
+time at the measured median rate. The submitted job requested **40 h**.
+[Completed L=150 prior run](MCMC_PRIOR_200K_RESULTS.md)

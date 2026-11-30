@@ -19,6 +19,7 @@ import numpy as np
 if not __package__:
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from N4_volume_benchmark.plot_physics_summary import LATTICES, REFERENCE, REPO, load_points, load_references
+from N4_volume_benchmark.summary_plot_sources import OUTPUT, is_high
 
 
 MARKERS = {"NS": "o", "MCMC": "D", "Table III": "s"}
@@ -36,12 +37,13 @@ def draw_points(ax, points, palettes, norm, connect_ns=True):
     for method in MARKERS:
         group = sorted((p for p in points if p["method"] == method and np.isfinite(p["xi_L"])),
                        key=lambda p: p["L"])
-        if method == "NS" and connect_ns and len(group) > 1:
-            ax.plot([p["L"] ** 2 for p in group], [p["xi_L"] for p in group],
+        baseline = [p for p in group if not is_high(p)]
+        if method == "NS" and connect_ns and len(baseline) > 1:
+            ax.plot([p["L"] ** 2 for p in baseline], [p["xi_L"] for p in baseline],
                     color=palettes[method](.55), linewidth=1.1, alpha=.75, zorder=1)
         for point in group:
             ax.errorbar(point["L"] ** 2, point["xi_L"], yerr=point["xi_L_se"],
-                        color=palettes[method](norm(point["L"] ** 2)), marker=MARKERS[method],
+                        color=palettes[method](norm(point["L"] ** 2)), marker="^" if is_high(point) else MARKERS[method],
                         markerfacecolor="None", markeredgewidth=1.4, markersize=SIZES[method],
                         linestyle="None", capsize=2.5 if method == "NS" else 4,
                         elinewidth=1.1, zorder={"NS": 2, "MCMC": 4, "Table III": 5}[method])
@@ -55,10 +57,14 @@ def draw_points(ax, points, palettes, norm, connect_ns=True):
 
 
 def legend_handles(method, palettes, norm):
-    return [Line2D([], [], color=palettes[method](norm(lattice ** 2)),
+    handles = [Line2D([], [], color=palettes[method](norm(lattice ** 2)),
                    marker=MARKERS[method], markerfacecolor="None", markeredgewidth=1.4,
                    markersize=6 if method == "NS" else 7, linestyle="None",
                    label=rf"${lattice}^2$") for lattice in LATTICES]
+    if method == "NS":
+        handles.append(Line2D([], [], color=palettes[method](norm(120 ** 2)), marker="^", markerfacecolor="None",
+                              linestyle="None", markersize=7, label=r"$120^2$, 172800"))
+    return handles
 
 
 def save_figure(fig, output, stem):
@@ -80,6 +86,8 @@ def plot_volume(output):
     exported = [{"method": p["method"], "L": p["L"], "V": p["L"] ** 2, "beta": p["beta"],
                  "xi_L": p["xi_L"], "xi_L_se": p["xi_L_se"],
                  "status": "plotted" if np.isfinite(p["xi_L"]) else "undefined_xi_omitted",
+                 "cohort": p.get("cohort", "Table III"),
+                 "streams": p.get("streams", ""), "stochastic_proposals": p.get("stochastic_proposals", ""),
                  "input_file": p["input_file"]} for p in all_points]
     with (output / "xi_L_vs_volume_points.csv").open("w", encoding="utf-8", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=list(exported[0]))
@@ -108,7 +116,7 @@ def plot_volume(output):
     for method, anchor, title in (("NS", .85, "Nested sampling"), ("MCMC", .58, "MCMC"),
                                   ("Table III", .31, "Table III")):
         legend = legend_ax.legend(handles=legend_handles(method, palettes, norm), title=title,
-                                  loc="upper left", bbox_to_anchor=(0, anchor), ncol=5, frameon=False,
+                                  loc="upper left", bbox_to_anchor=(0, anchor), ncol=3 if method == "NS" else 5, frameon=False,
                                   handlelength=.85, columnspacing=.45, handletextpad=.25,
                                   fontsize=8, title_fontsize=10, borderaxespad=0)
         legend_ax.add_artist(legend)
@@ -116,7 +124,7 @@ def plot_volume(output):
     fig.text(.52, .918, r"NS source $\beta_0=0.70$, $\theta=0$; direct MCMC and matching Table III points", ha="center", fontsize=11)
     fig.text(.06, .065, r"Statistical $1\sigma$ errors; $\sigma_\xi=\sigma_{\xi^2}/(2\xi)$. "
              "Volume axis is logarithmic; panels use separate vertical scales.", fontsize=10)
-    fig.text(.06, .025, r"NS lines guide the eye at fixed $\beta$. Undefined square roots are omitted; unavailable volume/coupling pairs are not filled.",
+    fig.text(.06, .025, r"NS lines join baseline cohorts; L120 triangle is the separate 24-stream, 172800-proposal result at $\beta=1$. Undefined roots omitted.",
              fontsize=10, color=".35")
     save_figure(fig, output, "xi_L_vs_volume")
 
@@ -135,17 +143,17 @@ def plot_volume(output):
     fig.text(.52, .91, r"Target $\beta$ is chosen separately for each volume, as annotated", ha="center", fontsize=11)
     for method, anchor in (("NS", .08), ("MCMC", .395), ("Table III", .71)):
         fig.legend(handles=legend_handles(method, palettes, norm), title=("Nested sampling" if method == "NS" else method),
-                   loc="upper left", bbox_to_anchor=(anchor, .85), ncol=5, frameon=False,
+                   loc="upper left", bbox_to_anchor=(anchor, .85), ncol=3 if method == "NS" else 5, frameon=False,
                    handlelength=1, columnspacing=.7, handletextpad=.3, fontsize=9, borderaxespad=0)
-    fig.text(.08, .07, r"Open markers and statistical $1\sigma$ errors. Volume axis is logarithmic. "
-             r"The direct $L=38$ MCMC reference is at $\beta=1.00$ and is absent here.", fontsize=10)
+    fig.text(.08, .07, r"L120 circle: baseline24/86400 proposals; triangle: high-proposal24/172800. "
+             r"The $L=38$ MCMC reference is at $\beta=1.00$ and is absent here.", fontsize=10)
     save_figure(fig, output, "xi_L_vs_volume_table_targets")
 
     metadata = {
         "inputs": [{"path": str(path.relative_to(REPO)), "sha256": hashlib.sha256(path.read_bytes()).hexdigest()}
                    for path in [*paths, REFERENCE]],
         "source_beta": .7, "theta": 0, "volume": "V=L^2; logarithmic x axis",
-        "fixed_beta_panels": betas, "NS_points": 27, "MCMC_points": 5, "table_reference_points": 5,
+        "fixed_beta_panels": betas, "NS_points": sum(p["method"] == "NS" for p in points), "MCMC_points": 5, "table_reference_points": 5,
         "undefined_NS_points_omitted": [{"L": p["L"], "beta": p["beta"]} for p in points if not np.isfinite(p["xi_L"])],
         "xi_uncertainty": "First-order propagation from xi_squared; reference uncertainties as tabulated",
         "matched_target_pairs": [{"L": lattice, "beta": beta} for lattice, beta in sorted(target_pairs)],
@@ -157,5 +165,5 @@ def plot_volume(output):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path, default=REPO / "N4_volume_benchmark/summary_figures_20261123")
+    parser.add_argument("--output", type=Path, default=OUTPUT)
     plot_volume(parser.parse_args().output)

@@ -216,7 +216,7 @@ is on hold.
 The L=72 direct MCMC comparisons favor 31,000 proposals per NS update at
 the current 5,000-update depth. The β=0.60 MCMC prior check shows strong
 topological correlations at the current eight-cycle live-point spacing.
-Resolve warmup and spacing with longer source trajectories, then check
-charge mixing in fixed-cutoff trials. The L=150 follow-up is set up
-for 200,000 cycles per hot chain to check autocorrelations before NS.
-[MCMC results and next runs](MCMC_VALIDATION_RESULTS.md) · [MCMC launch setup](MCMC_VALIDATION.md)
+The completed 200,000-cycle runs support provisional pilot spacings of
+2,048 cycles at L=72 and 4,096 at L=150. The L=72 susceptibility still
+shows substantial chain-to-chain variation.
+[200,000-cycle prior review](MCMC_PRIOR_200K_RESULTS.md) · [Earlier MCMC results](MCMC_VALIDATION_RESULTS.md) · [MCMC launch setup](MCMC_VALIDATION.md)

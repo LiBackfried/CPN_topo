@@ -6,6 +6,7 @@ import csv
 import hashlib
 import json
 from pathlib import Path
+import sys
 
 import matplotlib
 matplotlib.use("Agg")
@@ -14,12 +15,16 @@ from matplotlib.colors import LinearSegmentedColormap, LogNorm
 from matplotlib.lines import Line2D
 import numpy as np
 
+if not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from N4_volume_benchmark.summary_plot_sources import OUTPUT, add_high_proposal_point, is_high
+
 
 REPO = Path(__file__).resolve().parents[1]
 SCAN = REPO / "N4_L66_res/volume_scan.T1n611"
 LARGE = {
     90: (REPO / "N4_L90_res/combined210_ns22810844_analysis_22810847", 0.95),
-    120: (REPO / "N4_L120_res/combined300_ns22885157_analysis_22904265", 1.0),
+    120: (REPO / "N4_L120_res/combined24x300_analysis_23350708", 1.0),
 }
 KEYS = ("xi_L_squared", "chi_topological")
 LATTICES = (22, 38, 66, 90, 120)
@@ -69,6 +74,7 @@ def load_points():
             point[f"{key}_se"] = float(mc[key]["standard_error"])
         points.append(point)
 
+    add_high_proposal_point(points, paths, KEYS)
     for point in points:
         squared = point["xi_L_squared"]
         point["xi_L"] = float(np.sqrt(squared)) if squared > 0 else np.nan
@@ -86,8 +92,8 @@ def load_points():
                 raise ValueError(f"Negative uncertainty: {point}")
         if point["chi_topological"] <= point["chi_topological_se"]:
             raise ValueError("Susceptibility error bar cannot be drawn on a log axis")
-    if len(points) != 32 or len({(p["method"], p["L"], p["beta"]) for p in points}) != 32:
-        raise ValueError("Expected 27 distinct NS points and five MCMC references")
+    if len({(p["method"], p["L"], p["beta"], p["cohort"]) for p in points}) != len(points):
+        raise ValueError("Duplicate method/volume/beta/cohort point")
     return points, paths
 
 
@@ -118,12 +124,16 @@ def draw_panel(ax, key, points, references, palettes, norm):
             source = references if method == "Table III" else points
             group = sorted((p for p in source if p["L"] == lattice and p["method"] == method),
                            key=lambda p: p["beta"])
-            ax.errorbar([p["beta"] for p in group], [scale * p[key] for p in group],
-                        yerr=[scale * p[f"{key}_se"] for p in group], color=color,
-                        marker={"NS": "o", "MCMC": "D", "Table III": "s"}[method],
+            for high in (False, True) if method == "NS" else (False,):
+                selected = [p for p in group if is_high(p) == high]
+                if not selected:
+                    continue
+                ax.errorbar([p["beta"] for p in selected], [scale * p[key] for p in selected],
+                        yerr=[scale * p[f"{key}_se"] for p in selected], color=color,
+                        marker="^" if high else {"NS": "o", "MCMC": "D", "Table III": "s"}[method],
                         markerfacecolor="None", markeredgewidth=1.4,
-                        markersize={"NS": 5.8, "MCMC": 10, "Table III": 7.5}[method],
-                        linestyle="-" if method == "NS" else "None", linewidth=1.25,
+                        markersize=9 if high else {"NS": 5.8, "MCMC": 10, "Table III": 7.5}[method],
+                        linestyle="-" if method == "NS" and not high else "None", linewidth=1.25,
                         elinewidth=1.0 if method == "NS" else 1.5,
                         capsize=2.5 if method == "NS" else 4,
                         zorder={"NS": 2, "MCMC": 4, "Table III": 5}[method])
@@ -152,13 +162,17 @@ def decorate(fig, palettes, norm, title):
                           linestyle="-" if method == "NS" else "None",
                           markersize=6 if method == "NS" else 8, label=rf"${lattice}^2$")
                    for lattice in LATTICES]
+        if method == "NS":
+            handles.append(Line2D([], [], color=palettes[method](norm(120 ** 2)), marker="^",
+                                  markerfacecolor="None", linestyle="None", markersize=8,
+                                  label=r"$120^2$, 172800"))
         fig.legend(handles=handles, title=title + r": volume $V=L^2$", loc="upper left",
-                   bbox_to_anchor=(anchor, .85), ncol=5, frameon=False, handlelength=1.1,
+                   bbox_to_anchor=(anchor, .85), ncol=6 if method == "NS" else 5, frameon=False, handlelength=1.1,
                    columnspacing=.8, handletextpad=.35, borderaxespad=0, fontsize=9, title_fontsize=10)
     fig.text(.065, .12, r"Undefined $\xi_L$ and $L/\xi_L$ omitted: $L=38$ at $\beta=0.70$; $L=66$ at $\beta=0.70,\,0.75$.", fontsize=10)
     fig.text(.065, .078, r"Statistical $1\sigma$ errors: NS stream bootstrap; MCMC blocked jackknife. "
              r"$\sigma_{\xi}=\sigma_{\xi^2}/(2\xi)$; $\sigma_{L/\xi}=L\sigma_{\xi}/\xi^2$.", fontsize=10)
-    fig.text(.065, .035, r"Table ratios are computed from tabulated $\xi_L$. Lines guide the eye; initialization and constrained-mixing checks remain open.",
+    fig.text(.065, .035, r"L120 circles: 24 streams, 86400 proposals; triangles: 24 streams, 172800 proposals ($\beta=1$ only). Cohorts remain separate.",
              fontsize=9, color="0.35")
 
 
@@ -206,9 +220,11 @@ def plot_summary(output):
                    for p in paths],
         "source_beta": .7, "theta": 0,
         "scope": "Main seven-beta L22/L38/L66 scans and deepest saved L90/L120 prefixes; earlier L22 narrow-beta studies excluded.",
-        "NS_points": 27, "MCMC_points": 5,
+        "NS_points": sum(p["method"] == "NS" for p in points), "MCMC_points": 5,
+        "cohorts": "L120 baseline24 at 86400 proposals; separate high-proposal24 at 172800, beta=1 only; L90 unchanged12 at 210k",
         "xi_uncertainty": "First-order propagation from xi_squared for every volume and method",
-        "MCMC_burn_in_MC_steps": 20000, "MCMC_block_size_measurements": 128,
+        "MCMC_burn_in_MC_steps": 20000,
+        "MCMC_block_size_measurements": {"22": 128, "38": 128, "66": 128, "90": 128, "120": 512},
         "color": "Separate Blues (NS), Oranges (MCMC), Greens (Table III) gradients, logarithmic in V=L^2; volume marker legends",
         "markers": "NS: open circles; MCMC: open diamonds; Table III: open squares; markerfacecolor='None'",
         "table_reference": "User screenshot Table III, matched to saved reference_targets.csv; only L=22,38,66,90,120 included",
@@ -225,5 +241,5 @@ def plot_summary(output):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path,
-                        default=REPO / "N4_volume_benchmark/summary_figures_20261123")
+                        default=OUTPUT)
     plot_summary(parser.parse_args().output)

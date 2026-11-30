@@ -1,5 +1,11 @@
 # L120 sampling-validation results checked on 2026-11-26
 
+**Update 2026-11-30:** the doubled-proposal ensemble has now been expanded
+from eight to 24 streams. Its action and conditional-correlator comparisons
+are compatible with MC under the joint diagnostics, and xi² is 99.29 ± 7.65
+versus 98.79 ± 2.96. See [the new 24-stream review](RESULTS_DOUBLED_PROPOSALS_24_STREAMS_20261130.md).
+The eight-stream findings below are retained as the historical comparison.
+
 ## Source-prior initialization: local analysis complete
 
 Pulled result: `source_init_23502233_analysis_23502234/`, including its

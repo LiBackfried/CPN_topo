@@ -1,9 +1,40 @@
 # L120 doubled-proposal ensemble: eight to 24 streams
 
-Prepared locally on 2026-11-26 at the user's request. No jobs have been
-submitted from this checkout. The campaign adds **sixteen fresh independent
+Analysis **23615831** and its proposal/charge outputs were pulled and
+checked locally on 2026-11-30. The expanded ensemble is compatible with MC
+in the recorded action and G0/Gk joint diagnostics; xi² is 99.29 ± 7.65
+versus MC 98.79 ± 2.96. See [the results review](RESULTS_DOUBLED_PROPOSALS_24_STREAMS_20261130.md).
+
+Prepared locally on 2026-11-26 at the user's request. The user subsequently
+reported the thirteen submissions below. The campaign adds **sixteen fresh independent
 NS streams**, keeping the existing eight at 172800 proposals/update.
 It does not extend their depth or add streams to the 86400-proposal baseline.
+
+## Reported submission
+
+Campaign records and Slurm logs:
+`/storage/homefs/lb25v444/cpn_nestsampl/CPN_topo/N4_L120_res/proposals172800_add16.beTbcx`.
+Reported on 2026-11-26; completion was subsequently inferred from the copied
+analysis inputs and completion markers. Remote accounting was not queried.
+
+| Batch | 100k stage | 200k stage | 300k leaf | Seeds (run_0 through run_3) |
+| --- | --- | --- | --- | --- |
+| Fresh 1 | 23615819 | 23615820 | 23615821 | 1669891014–1669891017 |
+| Fresh 2 | 23615822 | 23615823 | 23615824 | 1198988586–1198988589 |
+| Fresh 3 | 23615825 | 23615826 | 23615827 | 1322498410–1322498413 |
+| Fresh 4 | 23615828 | 23615829 | 23615830 | 187999863–187999866 |
+
+Each stage after the first uses `afterok` on its preceding stage. The stages
+continue the same four streams in each batch; twelve simulation jobs add
+sixteen independent streams in total.
+
+Analysis **23615831** is queued with dependency
+`afterok:23615821:23615824:23615827:23615830`, retaining old leaves
+**23502237/23502240** and MCMC **22780263**. Its expected result directory is
+`N4_L120_res/proposals172800_24streams_analysis_23615831/`.
+See [the machine-readable submission record](reported_proposals_add16_jobs_20261126.tsv).
+The 24-stream expanded cohort remains separate from the 24-stream
+86400-proposal baseline.
 
 ## Submit on UBELIX
 

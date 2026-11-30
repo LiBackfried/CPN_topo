@@ -18,6 +18,7 @@ import numpy as np
 if not __package__:
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from N4_volume_benchmark.plot_physics_summary import LARGE, LATTICES, REPO, SCAN, read_csv
+from N4_volume_benchmark.summary_plot_sources import OUTPUT, add_high_proposal_point, is_high
 
 
 def load_energy_points():
@@ -58,8 +59,14 @@ def load_energy_points():
             raise ValueError(f"Expected one pooled action estimate at block size 128 in {path}")
         raw = selected[0]
         add("MCMC", lattice, beta, float(raw["estimate"]), float(raw["standard_error"]), path)
-    if len(points) != 32 or len({(p["method"], p["L"], p["beta"]) for p in points}) != 32:
-        raise ValueError("Expected 27 distinct NS points and five direct MCMC points")
+    add_high_proposal_point(points, paths, ("mean_action_density",))
+    for point in points:
+        value, error = point["mean_action_density"], point["mean_action_density_se"]
+        point.update(mean_energy=2 * value, mean_energy_se=2 * error,
+                     mean_extensive_energy=8 * point["L"] ** 2 * value,
+                     mean_extensive_energy_se=8 * point["L"] ** 2 * error)
+    if len({(p["method"], p["L"], p["beta"], p["cohort"]) for p in points}) != len(points):
+        raise ValueError("Duplicate method/volume/beta/cohort energy point")
     return points, paths
 
 
@@ -86,11 +93,15 @@ def plot_energy(output):
                 group = sorted((p for p in points if p["method"] == method and p["L"] == lattice),
                                key=lambda p: p["beta"])
                 color = palettes[method](norm(lattice ** 2))
-                ax.errorbar([p["beta"] for p in group], [scale * p[key] for p in group],
-                            yerr=[scale * p[f"{key}_se"] for p in group], color=color,
-                            marker="o" if method == "NS" else "D", markerfacecolor="None",
-                            markeredgewidth=1.4, markersize=5.8 if method == "NS" else 9,
-                            linestyle="-" if method == "NS" else "None", linewidth=1.2,
+                for high in (False, True) if method == "NS" else (False,):
+                    selected = [p for p in group if is_high(p) == high]
+                    if not selected:
+                        continue
+                    ax.errorbar([p["beta"] for p in selected], [scale * p[key] for p in selected],
+                            yerr=[scale * p[f"{key}_se"] for p in selected], color=color,
+                            marker="^" if high else "o" if method == "NS" else "D", markerfacecolor="None",
+                            markeredgewidth=1.4, markersize=9 if high or method == "MCMC" else 5.8,
+                            linestyle="-" if method == "NS" and not high else "None", linewidth=1.2,
                             capsize=2.5 if method == "NS" else 4, zorder=2 if method == "NS" else 4)
         ax.set(xlabel=r"Target coupling $\beta$", ylabel=label, xlim=(.685, 1.015))
         ax.set_xticks(np.arange(.70, 1.001, .05))
@@ -102,12 +113,16 @@ def plot_energy(output):
                           marker="o" if method == "NS" else "D", markerfacecolor="None",
                           linestyle="-" if method == "NS" else "None", markersize=7,
                           label=rf"${lattice}^2$") for lattice in LATTICES]
+        if method == "NS":
+            handles.append(Line2D([], [], color=palettes[method](norm(120 ** 2)), marker="^",
+                                  markerfacecolor="None", linestyle="None", markersize=8,
+                                  label=r"$120^2$, 172800"))
         fig.legend(handles=handles, title=title + r": volume $V=L^2$", loc="upper left",
-                   bbox_to_anchor=(anchor, .85), ncol=5, frameon=False, handlelength=1.2,
+                   bbox_to_anchor=(anchor, .85), ncol=6 if method == "NS" else 5, frameon=False, handlelength=1.2,
                    columnspacing=1.0, handletextpad=.4, borderaxespad=0)
     fig.text(.08, .085, r"Normalization: $E=2\epsilon$, $H=NVE=2NV\epsilon$, $N=4$. "
              r"The dimensionless action is $S_\beta=\beta H$.", fontsize=10)
-    fig.text(.08, .035, r"Statistical $1\sigma$ errors: NS whole-stream bootstrap; MCMC blocked jackknife. Lines guide the eye.",
+    fig.text(.08, .035, r"L120 circles: baseline24/86400 proposals; triangles: high-proposal24/172800 ($\beta=1$ only). Statistical $1\sigma$ errors.",
              fontsize=10, color=".35")
     for extension in ("png", "pdf", "svg"):
         path = output / f"energy_summary.{extension}"
@@ -118,12 +133,12 @@ def plot_energy(output):
     plt.close(fig)
     metadata = {
         "inputs": [{"path": str(path.relative_to(REPO)), "sha256": hashlib.sha256(path.read_bytes()).hexdigest()} for path in paths],
-        "NS_points": 27, "MCMC_points": 5, "source_beta": .7, "theta": 0, "cpn_n": 4,
+        "NS_points": sum(p["method"] == "NS" for p in points), "MCMC_points": 5, "source_beta": .7, "theta": 0, "cpn_n": 4,
         "definitions": {"mean_energy": "2*mean_action_density", "mean_extensive_energy": "2*N*V*mean_action_density"},
         "extensive_energy_display_scale": 1e-4, "CSV_values": "unscaled",
         "uncertainty": "The same exact multiplicative factors applied to the saved statistical errors",
         "NS_error": "whole-independent-stream bootstrap",
-        "MCMC_error": "blocked jackknife, 20000-step burn-in and 128-measurement blocks",
+        "MCMC_error": "blocked jackknife, 20000-step burn-in; 128-measurement blocks except latest L120 uses 512",
         "style": "Open circles/Blues for NS; open diamonds/Oranges for MCMC; gradients track volume",
     }
     (output / "energy_provenance.json").write_text(json.dumps(metadata, indent=2) + "\n", encoding="utf-8")
@@ -132,5 +147,5 @@ def plot_energy(output):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path, default=REPO / "N4_volume_benchmark/summary_figures_20261123")
+    parser.add_argument("--output", type=Path, default=OUTPUT)
     plot_energy(parser.parse_args().output)

@@ -1,13 +1,35 @@
 # L120 screening campaign
 
-The **172800-proposal ensemble expansion from eight to 24 streams** is
-prepared locally. It adds sixteen fresh streams at 300k updates each and
-reuses old leaves 23502237/23502240. From the updated UBELIX checkout run
-`bash N4_volume_benchmark/add_L120_proposals_8to24_ubelix.sh`. A dependent
-analysis compares matched 24-stream proposal ensembles, old8/fresh16 groups,
-depth/count scans and charge distributions. See
+For charge evolution across NS depth, the analysis-only launcher
+`sbatch N4_volume_benchmark/plot_L120_charge_evolution_ubelix.sh` is prepared
+locally. It reproduces the original Q_U/Q_z/Q_plaquette versus -log X
+diagnostic for both 24-stream L120 cohorts, with target-weight zooms,
+all-point occupancy and separate stream panels. See
+[the charge-evolution guide](../N4_volume_benchmark/L120_CHARGE_EVOLUTION.md).
+No charge-evolution job has been submitted from this checkout.
+
+The doubled-proposal **24-stream analysis 23615831 is now complete and
+pulled** (checked 2026-11-30). At 172800 proposals/update, expanded24 gives
+**xi² = 99.29 ± 7.65**, versus MC **98.79 ± 2.96**. Its action and
+conditional G0/Gk joint diagnostics give p approximately **0.804** and
+**0.106**; neither flags a discrepancy at the 5% level. The earlier
+eight-stream control's action mismatch is no longer statistically resolved.
+Errors broadly decrease with stream count, and depth is stable from 270k
+to 300k. The separate 86400-proposal baseline retains a conditional G0
+feature (joint p approximately 0.005). See
+[the expanded-ensemble review](RESULTS_DOUBLED_PROPOSALS_24_STREAMS_20261130.md).
+
+The user reported submission of the **172800-proposal expansion from eight
+to 24 streams** on 2026-11-26. Four fresh batches finish at leaves
+**23615821, 23615824, 23615827 and 23615830**, adding sixteen streams at
+300k updates each to old leaves 23502237/23502240. Analysis **23615831**
+waits for all four leaves and compares matched 24-stream proposal ensembles,
+old8/fresh16 groups, depth/count scans and charge distributions. Records/logs:
+`/storage/homefs/lb25v444/cpn_nestsampl/CPN_topo/N4_L120_res/proposals172800_add16.beTbcx`.
+See
 [the expansion instructions](EXPAND_DOUBLED_PROPOSALS_24_STREAMS.md).
-No expansion jobs have been submitted from this checkout.
+The copied analysis completion markers, inputs, seed plan, plots and source
+hashes have been checked. Raw histories and remote accounting were not queried.
 
 Charge-distribution analysis **23600131** is now pulled and checked locally
 (2026-11-26) under `proposal_charge_distributions/job_23600131/`. It compares
