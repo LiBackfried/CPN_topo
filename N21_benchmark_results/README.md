@@ -220,3 +220,6 @@ The completed 200,000-cycle runs support provisional pilot spacings of
 2,048 cycles at L=72 and 4,096 at L=150. The L=72 susceptibility still
 shows substantial chain-to-chain variation.
 [200,000-cycle prior review](MCMC_PRIOR_200K_RESULTS.md) · [Earlier MCMC results](MCMC_VALIDATION_RESULTS.md) · [MCMC launch setup](MCMC_VALIDATION.md)
+
+The [L=72 24-stream setup](L72_PRODUCTION.md) uses the longer
+initialization and includes a dependent β=0.61 depth and charge analysis.

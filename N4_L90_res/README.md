@@ -1,5 +1,11 @@
 # L90 screening campaign
 
+The locally prepared [stream expansion](../N4_volume_benchmark/N4_STREAM_EXPANSION_20261130.md)
+adds twelve independent streams, bringing L90 to **24 streams**, each with
+48600 proposals/update and 210000 updates. Its dependent analysis compares
+old/fresh/combined cohorts and reuses MCMC 22635137. Submit all three volumes
+with `bash N4_volume_benchmark/submit_N4_stream_expansion_ubelix.sh`.
+
 On 2026-11-21 the user reported submission of robustness analysis
 **22974797**, covering the bin/block grid, three four-stream groups and
 twelve leave-one-out subsets of the completed 210k ensemble. Records/logs:

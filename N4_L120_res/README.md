@@ -1,5 +1,12 @@
 # L120 screening campaign
 
+The locally prepared [stream expansion](../N4_volume_benchmark/N4_STREAM_EXPANSION_20261130.md)
+adds eight independent 172800-proposal streams, bringing that cohort to
+**32 streams**, each with 300000 updates. Its dependent analysis compares
+old/fresh/combined cohorts and reuses MCMC 22780263. Submit all three volumes
+with `bash N4_volume_benchmark/submit_N4_stream_expansion_ubelix.sh`.
+The separate 86400-proposal cohort is not merged into this expansion.
+
 For charge evolution across NS depth, the analysis-only launcher
 `sbatch N4_volume_benchmark/plot_L120_charge_evolution_ubelix.sh` is prepared
 locally. It reproduces the original Q_U/Q_z/Q_plaquette versus -log X

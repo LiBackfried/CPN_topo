@@ -42,22 +42,32 @@ def main():
     parser.add_argument("campaign", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--compare-observables", action="store_true")
+    parser.add_argument("--long-prior", action="store_true")
     args = parser.parse_args()
     campaign = args.campaign.resolve()
     with (campaign / "jobs.tsv").open(newline="") as file:
         manifest = list(csv.DictReader(file, delimiter="\t"))
-    require(len(manifest) == 2 and {int(row["proposals"]) for row in manifest} == {15500, 31000},
-            "Expected two proposal-count arms")
-    require(len({row["updates"] for row in manifest}) == 1, "Both arms must use the same depth")
+    if args.long_prior:
+        streams, warmup, spacing = 4, 20000, 2048
+        require(not args.compare_observables, "The long-prior campaign has one proposal count")
+        require(len(manifest) == len({job["job_id"] for job in manifest}) == 6 and
+                all(job["proposals"] == "31000" and job["updates"] == "5000" and
+                    int(job["seed_base"]) == 300000000 + 4 * int(job["job_id"]) for job in manifest),
+                "Expected six distinct 5000-update jobs with 31000 proposals and job-specific seeds")
+    else:
+        streams, warmup, spacing = 10, 20, 8
+        require(len(manifest) == 2 and {int(row["proposals"]) for row in manifest} == {15500, 31000},
+                "Expected two proposal-count arms")
+        require(len({row["updates"] for row in manifest}) == 1, "Both arms must use the same depth")
     timings, seeds = [], set()
     for job in manifest:
         root = Path(job["job_directory"]).resolve()
         require(root.parent == campaign and root.name == f"job_{job['job_id']}", "Unexpected job directory")
         require((root / "completed").is_file(), f"Job incomplete: {root}")
-        require({p.name for p in root.glob("run_*") if p.is_dir()} == {f"run_{i}" for i in range(10)},
-                f"Expected ten streams: {root}")
+        require({p.name for p in root.glob("run_*") if p.is_dir()} == {f"run_{i}" for i in range(streams)},
+                f"Expected {streams} streams: {root}")
         steps, proposals = int(job["updates"]), int(job["proposals"])
-        for index in range(10):
+        for index in range(streams):
             run = root / f"run_{index}"
             require((run / "completed").is_file(), f"Stream incomplete: {run}")
             config = {}
@@ -73,7 +83,7 @@ def main():
             expected = {"size": "72 72", "beta": "0.6", "theta": "0.0", "start": "1", "rng_start": "0",
                         "num_live_pts": "50", "num_ns_meas": str(steps + 1),
                         "num_single_site_stoc_upd": str(proposals), "num_micro": "4", "num_norm": "1",
-                        "num_MC_step": "20", "meas_every": "8", "num_cool_step": "50",
+                        "num_MC_step": str(warmup), "meas_every": str(spacing), "num_cool_step": "50",
                         "meas_cool_every": "5", "save_dead": "0"}
             require(all(config.get(key) == value for key, value in expected.items()), f"Wrong settings: {run}")
             data, acceptance = table(run / "dati.dat", 4), table(run / "acceptance_rate.dat", 4)
@@ -116,7 +126,8 @@ def main():
             max_rss_kib=max(row["max_rss_kib"] for row in group)))
     write_csv(args.output / "timing_summary.csv", summaries)
     lines = ["# N=21 L=72 UBELIX benchmark", "",
-             "Fresh beta=0.6, theta=0; 50 live points, ten distinct seeds per arm.", "",
+             f"Fresh beta=0.6, theta=0, 50 live points and {len(timings)} distinct seeds. "
+             f"Warmup {warmup:,} cycles, then one live point every {spacing:,} cycles.", "",
              "| Proposals | CPU model | Streams | Median wall s/update | Range | Max RSS MiB |",
              "| ---: | --- | ---: | ---: | --- | ---: |"]
     for row in summaries:
@@ -125,8 +136,11 @@ def main():
                      f"{row['max_wall_s_per_update']:.6f} | {row['max_rss_kib']/1024:.1f} |")
     lines += ["", "CPU models are grouped separately. Ranges describe stream variation, not confidence intervals.",
               "Loop timings exclude initialization and the first measurement; process timings include them.",
-              "These timings include UBELIX scratch I/O and concurrent streams.",
-              "The proposal-count comparison and high acceptance do not establish thermalization or mixing."]
+              "These timings include UBELIX scratch I/O and concurrent streams."]
+    if args.long_prior:
+        lines.append("Review charge versus depth and compare to direct MCMC when assessing the longer initialization.")
+    else:
+        lines.append("The proposal-count comparison and high acceptance do not establish thermalization or mixing.")
     if args.compare_observables:
         arms = [json.loads((args.output / f"p{p}/results.json").read_text()) for p in (15500, 31000)]
         require(all(arm["settings"]["cpn_n"] == 21 and arm["settings"]["source_beta"] == 0.6 and

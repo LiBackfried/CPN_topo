@@ -1,0 +1,146 @@
+# L66/L90 to 24 streams and L120 to 32 streams
+
+Prepared locally on 2026-11-30. No jobs have been submitted from this checkout.
+Sync the updated checkout to UBELIX, then run from the repository:
+
+```bash
+bash N4_volume_benchmark/submit_N4_stream_expansion_ubelix.sh
+```
+
+The helper submits the batch scripts with `sbatch`. It creates **32 fresh
+independent streams**, in four-stream batches, and queues one analysis per
+volume with `afterok` dependencies on that volume's new leaves.
+
+| L | Existing + fresh = total | Proposals/update | Updates/stream | New batches and stages | Time per simulation job |
+| --- | --- | --- | --- | --- | --- |
+| 66 | 12 + 12 = 24 | 26136 (6 L²) | 110000 | Three batches, one 110k stage each | 4 h |
+| 90 | 12 + 12 = 24 | 48600 (6 L²) | 210000 | Three batches, one 210k stage each | 12 h |
+| 120 | 24 + 8 = 32 | 172800 (12 L²) | 300000 | Two batches, three 100k stages each | 12 h |
+
+This submits **12 simulation jobs and three analysis jobs**. Simulation jobs
+request four single-threaded tasks. Analyses request one CPU and 8 GiB, with
+8 h for L66/L90 and 12 h for L120. These are allocation limits, not measured
+runtimes. Each volume can reach analysis independently of the others.
+
+All streams use N=4, source beta=0.7, theta=0, 50 live points, 20 initialization
+cycles, eight cycles between initial live points, four microcanonical updates,
+normalization every cycle, and 50 cooling steps measured every five cooling
+steps. The proposal counts and depths match the existing cohorts. This expands
+statistics at fixed settings; it does not lengthen the old streams. L120's
+separate 86400-proposal cohort remains separate.
+
+## Inputs and safeguards
+
+The default scratch root is `/scratch/network/users/lb25v444/out_data`; an
+absolute `NS_SCRATCH` overrides it for both submission and analysis.
+Existing NS leaves are below
+`ns_N4_beta0p7_volume_benchmark/L<L>/job_<ID>/`:
+
+| L | Existing four-stream NS leaves | Reused three-chain MCMC | Direct MCMC beta |
+| --- | --- | --- | --- |
+| 66 | 22587433, 22587434, 22587435 | 22587511 | 0.9 |
+| 90 | 22810844, 22810845, 22810846 | 22635137 | 0.95 |
+| 120 | 23502237, 23502240, 23615821, 23615824, 23615827, 23615830 | 22780263 | 1.0 |
+
+MCMC groups are `mcmc_66_N4_beta0p9_3x100k`,
+`mcmc_90_N4_beta0p95_3x100k`, and `mcmc_120_N4_beta1p0_3x100k`.
+Despite their historical directory names, the expected references have one
+million MC cycles per chain, measurements every ten cycles.
+
+Before any submission, the helper checks completion markers, counts,
+configurations, N=4 logs, and cumulative NS depth through every `parent_run`
+link. It checks the saved N=4 executable in the first old NS leaf of each
+volume and reuses it: **no rebuild is needed**. Each new job gets its own
+scratch directory and each task its own working directory.
+
+The seed plan excludes the old NS and MCMC seeds, the separate lower-proposal
+L120 cohort, the four source-pilot seeds, and seeds recorded in prior expansion
+plans. All 32 new seeds are distinct positive integers. For L120, stages two
+and three inherit the first stage's seed and copy checkpoints into new job
+directories; the parents remain untouched. The worker validates checkpoint
+files before resuming. Analysis follows ancestry and drops duplicated initial
+checkpoint measurements when joining segments.
+
+## Records and recovery
+
+Records and Slurm logs are saved in a new repository directory:
+
+```text
+N4_volume_benchmark/stream_expansion.<random>/
+```
+
+It contains `jobs.tsv`, `settings.tsv`, `existing_streams.tsv`,
+`planned_seeds.tsv`, `excluded_seeds.tsv`, executable/source hashes, the Git
+revision, and `retry_L66_analysis.txt`, `retry_L90_analysis.txt`, and
+`retry_L120_analysis.txt`. Successful submissions are recorded immediately.
+
+After submission, inspect `jobs.tsv` and check allocations with `sacct` or
+`scontrol`: simulations should have four CPUs and analyses one. If submission
+stops partway through, inspect these records before taking further action.
+Rerunning the main helper creates another fresh campaign; it is not a retry
+mechanism. To rerun only an analysis after its input jobs complete, execute
+the command saved in its `retry_L<L>_analysis.txt` file. Each analysis uses its
+new Slurm job ID for a new output directory and refuses to overwrite an
+existing directory.
+
+## Dependent analysis
+
+Outputs are written under the repository:
+
+```text
+N4_L66_res/streams24_p26136_analysis_<ANALYSIS_JOB_ID>/
+N4_L90_res/streams24_p48600_analysis_<ANALYSIS_JOB_ID>/
+N4_L120_res/streams32_p172800_analysis_<ANALYSIS_JOB_ID>/
+```
+
+The analysis uses 200 whole-stream bootstrap replicates, re-merging dead points
+and recomputing canonical weights in every replicate. The existing MCMC
+references use a 20000-cycle thermalization cut and blocks of 512 saved
+measurements. MCMC comparisons are made only at each reference's own beta.
+No new MCMC simulations or thermalization audit are included.
+
+Each volume gets:
+
+- Separate **old**, **fresh**, and **combined** canonical estimates and errors
+  in `observables.csv`, plus `old_fresh_differences.csv`. Targets are
+  beta=0.70, 0.75, 0.80, 0.85, 0.90, 0.95, 1.00 for L66 and
+  beta=0.90, 0.95, 1.00 for L90/L120.
+- Action-distribution and conditional G0/Gk comparisons for all three cohorts,
+  using the same 32 MCMC action bins, bootstrap covariance, and 1000 joint
+  diagnostic draws. Action and correlator diagnostics are reported separately.
+- A beta=1 depth scan in `depth.csv`: 80k/100k/110k for L66,
+  150k/180k/210k for L90, and 240k/270k/300k for L120. This tests prefix
+  stability within the existing maximum depth.
+- Stream-count checks with four random orderings: 8/12/16/full24 for L66/L90
+  and 8/16/24/full32 for L120. These overlapping subsets describe ordering
+  dependence and error scaling; they are not independent replications.
+- Exact measured first and second moments of all three charge definitions in
+  `ns_charge_moments.csv`, `mcmc_charge_moments.csv`, and `charge_moments.csv`.
+  The NS moments use canonical weights and the full ensemble's bootstrap;
+  they are not reconstructed from a Gaussian fit or histogram centers.
+- Canonically weighted charge histograms for all target betas under
+  `charge_distributions/`, including the direct MCMC overlay at the matching
+  beta, bootstrap errors, and linear/logarithmic PNG/PDF plots. Charges use
+  the saved 50-cooling-step measurements.
+
+`inputs.json` records paths, seeds, parameters, analysis settings, and source
+hashes; `streams.csv` identifies old versus fresh streams. `completed` is
+written only after the entire analysis, including charge distributions,
+finishes. The separate charge-versus-depth plotting workflow is not rerun by
+this campaign.
+
+## Local verification
+
+The launcher integration test uses mocked Slurm and simulation executables;
+it performs no real submissions. It exercises all 12 simulation stages, all
+three dependent analyses, parameter inheritance, ancestry, seed collisions,
+and partial submission failures. Numerical tests exercise canonical weights,
+exact charge moments, cohort separation, and the complete analysis pipeline.
+
+```bash
+bash -n N4_volume_benchmark/n4_stream_expansion_plan.sh
+bash -n N4_volume_benchmark/submit_N4_stream_expansion_ubelix.sh
+bash -n N4_volume_benchmark/analyze_N4_stream_expansion_ubelix.sh
+bash tests/test_N4_stream_expansion_launchers.sh
+python -m unittest discover -s tests -v
+```

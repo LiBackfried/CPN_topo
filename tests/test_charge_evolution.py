@@ -1,5 +1,6 @@
 import json
 from pathlib import Path
+import sys
 from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
@@ -84,6 +85,37 @@ class ChargeEvolutionTests(unittest.TestCase):
                 self.assertGreater(data['trace_q'][:,0].min(),5)
             with self.assertRaises(ValueError):
                 evolution.export_cohort(paths,root/'bad_cooling',22,1500,40,cooling_step=1)
+
+    def test_explicit_n21_cli_uses_correct_beta_weight_and_depth(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            paths = make_ns(root / "raw")
+            for path in paths:
+                config = path / "input.conf"
+                config.write_text(config.read_text().replace("22 22", "72 72").replace(
+                    "beta 0.7", "beta 0.60").replace("upd 1500", "upd 31000"))
+                log = path / "log.dat"
+                log.write_text(log.read_text().replace("N = 4", "N = 21"))
+            output = root / "export"
+            argv = ["charge_evolution", "analyze", "--ns", *map(str, paths), "--lattice", "72",
+                    "--cpn-n", "21", "--source-beta", "0.60", "--target-beta", "0.61",
+                    "--proposals", "31000", "--updates", "40", "--output", str(output)]
+            with patch.object(sys, "argv", argv):
+                evolution.main()
+            self.assertTrue((output / "completed").is_file())
+            self.assertTrue((output / "plots/charge_occupancy_full.pdf").is_file())
+            info = json.loads((output / "inputs.json").read_text(encoding="utf-8"))
+            self.assertEqual((info["cpn_n"], info["L"], info["source_beta"], info["target_beta"]),
+                             (21, 72, .60, .61))
+            _, arrays = evolution.load_ns_ensemble(paths, cpn_n=21, source_beta=.60)
+            data = evolution.combine_streams(evolution.common_prefix(arrays, 40, 50))
+            logw = data.log_weight - (.61 - .60) * 2 * 21 * 72**2 * data.observables["action_density"]
+            weights = np.exp(logw - logw.max())
+            weights /= weights.sum()
+            with np.load(output / "selected/charge_evolution.npz") as cache:
+                np.testing.assert_allclose(cache["target_mass"],
+                    np.histogram(-data.log_x, bins=cache["depth_edges"], weights=weights)[0],
+                    atol=1e-12)
 
 
 if __name__=='__main__':

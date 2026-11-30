@@ -1,5 +1,12 @@
 # CP³ volume and reweighting benchmark on UBELIX
 
+To expand L66/L90 from twelve to **24 streams each** and the L120
+172800-proposal cohort from 24 to **32 streams**, run
+`bash N4_volume_benchmark/submit_N4_stream_expansion_ubelix.sh`.
+The prepared workflow adds 32 fresh streams and queues a separate dependent
+analysis for each volume. See [the campaign guide](N4_STREAM_EXPANSION_20261130.md)
+for parameters, existing inputs, records and recovery commands.
+
 To expand the L120 doubled-proposal cohort from eight to **24 streams**, run
 `bash N4_volume_benchmark/add_L120_proposals_8to24_ubelix.sh`.
 It adds sixteen fresh 172800-proposal streams at 300k updates and queues

@@ -254,11 +254,15 @@ def stream_count_checks(args, streams, full_rows):
     if not orderings:
         return
     rng=np.random.default_rng(np.random.SeedSequence([args.seed,37]))
-    stat=partial(statistic,edges={},lattice=args.lattice,beta=1.)
+    total=len(streams)
+    counts=getattr(args,'subset_counts',[8,12,16])
+    if len(set(counts))!=len(counts) or any(not 2<=count<total for count in counts):
+        raise ValueError('Subset counts must be distinct and between two and the full total minus one')
+    stat=partial(statistic,edges={},lattice=args.lattice,beta=getattr(args,'reference_beta',1.))
     rows=[]; plan=[]
     for ordering in range(orderings):
-        permutation=rng.permutation(24)
-        for count in (8,12,16):
+        permutation=rng.permutation(total)
+        for count in counts:
             ids=sorted(permutation[:count].tolist())
             plan.append(dict(ordering=ordering,streams=count,control_indices=ids))
             print(f'Stream-count ordering {ordering+1}/{orderings}, k={count}',flush=True)
@@ -266,7 +270,7 @@ def stream_count_checks(args, streams, full_rows):
                                                       args.seed+1000+3*ordering+count)
             rows.extend(dict(ordering=ordering,streams=count,observable=key,estimate=values[key],bootstrap_se=errors[key])
                         for key in values)
-    rows.extend(dict(ordering='full',streams=24,observable=r['observable'],estimate=r['estimate'],bootstrap_se=r['bootstrap_se'])
+    rows.extend(dict(ordering='full',streams=total,observable=r['observable'],estimate=r['estimate'],bootstrap_se=r['bootstrap_se'])
                 for r in full_rows)
     save_rows(args.output/'stream_count_observables.csv',rows)
     summary=scaling_summary(rows,full_rows,'estimate','bootstrap_se',('observable',))
@@ -279,21 +283,21 @@ def stream_count_checks(args, streams, full_rows):
                 curve=[r for r in summary if r['observable']==full['observable']]
                 x=[r['streams'] for r in curve]
                 ax.plot(x,[r['ns_se_median'] for r in curve],'o-',mfc='none',label='Median NS bootstrap SE')
-                ax.plot(x,[r['independent_scaling_reference'] for r in curve],'--',label='Full SE x sqrt(24/k)')
+                ax.plot(x,[r['independent_scaling_reference'] for r in curve],'--',label=f'Full SE x sqrt({total}/k)')
             else:
                 for ordering in range(orderings):
                     subset=[r for r in selected if r['ordering']==ordering]
                     ax.errorbar([r['streams'] for r in subset],[r['estimate'] for r in subset],
                                 yerr=[r['bootstrap_se'] for r in subset],fmt='o-',mfc='none',alpha=.5)
-                ax.errorbar([24],[full['estimate']],yerr=[full['bootstrap_se']],fmt='o',color='black',label='Full24')
+                ax.errorbar([total],[full['estimate']],yerr=[full['bootstrap_se']],fmt='o',color='black',label=f'Full{total}')
                 if full['mcmc_mean'] is not None:
                     ax.axhline(full['mcmc_mean'],color='C1',label='MCMC')
             ax.set(title=full['observable'],xlabel='Streams k',ylabel='NS SE' if errors else 'Estimate')
         axes.flat[0].legend(fontsize=8)
-        fig.suptitle('Doubled-proposal ensemble: overlapping subsets, descriptive ordering dependence')
+        fig.suptitle(getattr(args,'count_label','Doubled-proposal ensemble')+': overlapping subsets, descriptive ordering dependence')
         fig.savefig(args.output/name,dpi=150); plt.close(fig)
     write_json(args.output/'stream_count_selections.json',dict(plan=plan,
-        caveat='Nested overlapping subsets of the same 24 streams; descriptive ordering dependence, not independent replications.'))
+        caveat=f'Nested overlapping subsets of the same {total} streams; descriptive ordering dependence, not independent replications.'))
 
 
 def main():

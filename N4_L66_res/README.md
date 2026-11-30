@@ -1,5 +1,11 @@
 # L66 campaign and analysis outputs
 
+The locally prepared [stream expansion](../N4_volume_benchmark/N4_STREAM_EXPANSION_20261130.md)
+adds twelve independent streams, bringing L66 to **24 streams**, each with
+26136 proposals/update and 110000 updates. Its dependent analysis compares
+old/fresh/combined cohorts and reuses MCMC 22587511. Submit all three volumes
+with `bash N4_volume_benchmark/submit_N4_stream_expansion_ubelix.sh`.
+
 The shared seven-beta L22/L38/L66 reweighting workflow is now available:
 
 ```bash

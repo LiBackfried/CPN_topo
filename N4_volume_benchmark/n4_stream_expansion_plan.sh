@@ -1,0 +1,30 @@
+#!/bin/bash
+# Shared immutable campaign settings; source from the submission/analysis helpers.
+n4_expansion_plan() {
+    L=$1
+    case $L in
+        66)
+            proposals=26136 depth=110000 old_count=12 fresh_count=12 batches=3
+            old_ids=(22587433 22587434 22587435)
+            segments=(110000) simulation_time=04:00:00 analysis_time=08:00:00
+            mc_id=22587511 mc_group=mcmc_66_N4_beta0p9_3x100k reference_beta=0.9
+            targets=(0.7 0.75 0.8 0.85 0.9 0.95 1.0) depths=(80000 100000 110000)
+            ;;
+        90)
+            proposals=48600 depth=210000 old_count=12 fresh_count=12 batches=3
+            old_ids=(22810844 22810845 22810846)
+            segments=(210000) simulation_time=12:00:00 analysis_time=08:00:00
+            mc_id=22635137 mc_group=mcmc_90_N4_beta0p95_3x100k reference_beta=0.95
+            targets=(0.9 0.95 1.0) depths=(150000 180000 210000)
+            ;;
+        120)
+            proposals=172800 depth=300000 old_count=24 fresh_count=8 batches=2
+            old_ids=(23502237 23502240 23615821 23615824 23615827 23615830)
+            segments=(100000 100000 100000) simulation_time=12:00:00 analysis_time=12:00:00
+            mc_id=22780263 mc_group=mcmc_120_N4_beta1p0_3x100k reference_beta=1.0
+            targets=(0.9 0.95 1.0) depths=(240000 270000 300000)
+            ;;
+        *) echo 'Expected L=66,90,120' >&2; return 1 ;;
+    esac
+    total_count=$((old_count+fresh_count))
+}

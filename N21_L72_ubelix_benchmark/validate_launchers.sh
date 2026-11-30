@@ -14,8 +14,10 @@ project="$work/project"
 mkdir -p "$project/N21_L72_ubelix_benchmark" "$project/utils" "$work/bin" "$work/scratch"
 cp "$setup/"{submit_ubelix.sh,run_ubelix.sh,analyze_ubelix.sh,summarize.py,input.template} "$project/N21_L72_ubelix_benchmark/"
 cp "$setup/scan_targets_ubelix.sh" "$project/N21_L72_ubelix_benchmark/"
+cp "$setup/"{submit_production_ubelix.sh,analyze_production_ubelix.sh} "$project/N21_L72_ubelix_benchmark/"
 mkdir "$project/N4_volume_benchmark"
-cp "$repo/N4_volume_benchmark/scan_depth.py" "$project/N4_volume_benchmark/"
+cp "$repo/N4_volume_benchmark/"{scan_depth.py,plot_L120_charge_evolution.py,export_charge_moments.py} \
+    "$project/N4_volume_benchmark/"
 cp "$repo/analyze_nested_sampling.py" "$project/"
 cp "$repo/utils/"*.py "$project/utils/"
 module() { return 0; }
@@ -53,7 +55,7 @@ cat > "$work/bin/srun" <<'SH'
 #!/bin/bash
 set -euo pipefail
 [[ $* == *--export=ALL* ]]
-if (( SLURM_NTASKS == 10 )); then
+if (( SLURM_NTASKS == 10 || SLURM_NTASKS == 4 )); then
     [[ $* == *--cpu-bind=cores* && $* == *--kill-on-bad-exit=1* ]]
 else
     # Slurm can consume inherited stdin. Reproduce a step draining a while-read
@@ -70,6 +72,16 @@ printf '%s\n' "$*" >> "$MOCK_ANALYSIS"
 if [[ $1 == -c ]]; then exit 0; fi
 if [[ $1 == */scan_depth.py ]]; then
     printf 'target_beta\n0.6\n0.61\n'
+    exit 0
+fi
+if [[ $1 == */plot_L120_charge_evolution.py ]]; then
+    while [[ $1 != --output ]]; do shift; done
+    out=$2
+    mkdir -p "$out"/{plots,selected}
+    for file in completed inputs.json plots/charge_occupancy_full.png selected/inputs.json \
+        selected/stream_Q_U_full.png selected/stream_Q_U_full.pdf selected/charge_evolution.npz; do
+        printf 'mock export\n' > "$out/$file"
+    done
     exit 0
 fi
 if [[ $1 == */analyze_nested_sampling.py ]]; then
@@ -202,3 +214,36 @@ wide_output="$project/N21_benchmark_results/target_scan_920011"
 [[ -s $wide_output/p15500_depth.csv && -s $wide_output/p31000_depth.csv ]]
 [[ -z $(find "$wide_output" -mindepth 1 ! -type f) && $(find "$wide_output" -type f | wc -l) == 5 ]]
 echo 'PASS: syntax/LF, resources, configs, twenty seeds, workers, reports, analysis routing and failure guards (mock Slurm).'
+
+# The long-prior campaign carries all six four-stream jobs into one analysis.
+bash N21_L72_ubelix_benchmark/submit_production_ubelix.sh > "$work/production.log"
+production=$(sed -n 's/^Campaign: //p' "$work/production.log")
+production_analysis=$(<"$production/analysis_job_id.txt")
+production_dependencies=$(awk -F '\t' 'NR>1 {printf ":%s", $4}' "$production/jobs.tsv")
+grep -F -- "--dependency=afterok$production_dependencies" "$MOCK_RECORD" |
+    grep -Fq "$production/snapshot/analyze_production_ubelix.sh"
+[[ $(grep -F "$production/snapshot/run_ubelix.sh" "$MOCK_RECORD" |
+    grep -c -- '--ntasks=4 --cpus-per-task=1 --mem-per-cpu=2G --time=06:00:00') == 6 ]]
+while IFS=$'\t' read -r proposals steps seeds job path; do
+    [[ $proposals == proposals ]] && continue
+    SLURM_JOB_ID=$job SLURM_NTASKS=4 bash "$production/snapshot/run_ubelix.sh" \
+        "$proposals" "$steps" auto "$production" long-prior > /dev/null
+    [[ -f $path/completed ]]
+done < "$production/jobs.tsv"
+configs=("$production"/job_*/run_*/input.conf)
+[[ ${#configs[@]} == 24 ]]
+[[ $(awk '$1=="rng_seed" {print $2}' "${configs[@]}" | sort -u | wc -l) == 24 ]]
+for setting in 'num_MC_step 20000' 'meas_every 2048' 'num_ns_meas 5001' 'num_single_site_stoc_upd 31000'; do
+    [[ $(grep -hFx "$setting" "${configs[@]}" | wc -l) == 24 ]]
+done
+SLURM_JOB_ID=$production_analysis SLURM_NTASKS=1 \
+    bash "$production/snapshot/analyze_production_ubelix.sh" "$production" < /dev/null
+production_output="$project/N21_benchmark_results/production_$production_analysis"
+[[ $(<"$production/analysis_output.txt") == "$production_output" ]]
+[[ -f $production_output/completed && $(wc -l < "$production_output/timings.csv") == 25 ]]
+[[ -s $production_output/depth.csv && -s $production_output/charge_depth/charge_occupancy_full.png ]]
+[[ -s $production/charge_depth_$production_analysis/selected/charge_evolution.npz ]]
+[[ -z $(find "$production_output" -name '*.npz' -o -name dati.dat -o -name topo.dat) ]]
+grep -q -- '--targets 0.60 0.61 --updates 2000 3500 5000 --cooling-step 25' "$MOCK_ANALYSIS"
+grep -q -- '--cpn-n 21 --lattice 72 --proposals 31000 --updates 5000 --source-beta 0.60 --target-beta 0.61 --cooling-step 25' "$MOCK_ANALYSIS"
+echo 'PASS: 24 long-prior streams, dependent reweighting and worktree charge plots (mock Slurm).'

@@ -37,14 +37,14 @@ def digest(path):
 
 
 def export_cohort(paths,output,lattice,proposals,updates,target_beta=1.,max_points=60000,
-                  depth_bins=600,grid_points=2000,cooling_step=None):
+                  depth_bins=600,grid_points=2000,cooling_step=None,*,cpn_n=4,source_beta=.7):
     if output.exists():
         raise ValueError(f'Refusing to overwrite {output}')
-    if (max_points<2 or depth_bins<1 or grid_points<2 or updates<1 or
-            not np.isfinite(target_beta) or target_beta<.7):
-        raise ValueError('Use positive depth/bin counts, >=2 plotted points and finite target beta >=0.7')
+    if (max_points<2 or depth_bins<1 or grid_points<2 or updates<1 or cpn_n<=0 or
+            not np.isfinite([source_beta,target_beta]).all() or not 0<=source_beta<=target_beta):
+        raise ValueError('Use positive N and depth/bin counts, >=2 plotted points and 0 <= source beta <= target beta')
     paths=discover_runs(paths)
-    config,arrays=load_ns_ensemble(paths,cooling_step=cooling_step)
+    config,arrays=load_ns_ensemble(paths,cpn_n=cpn_n,source_beta=source_beta,cooling_step=cooling_step)
     if tuple(map(int,config['size']))!=(lattice,lattice) or int(config['num_single_site_stoc_upd'][0])!=proposals:
         raise ValueError('Unexpected lattice or proposal count')
     if any(len(a)-1!=updates for a in arrays):
@@ -54,7 +54,7 @@ def export_cohort(paths,output,lattice,proposals,updates,target_beta=1.,max_poin
     cutoff=float(max(a[updates,0] for a in arrays))
     data=combine_streams(streams)
     del arrays,streams
-    target,_,_=reweight_beta(data,.7,target_beta,4,lattice*lattice)
+    target,_,_=reweight_beta(data,source_beta,target_beta,cpn_n,lattice*lattice)
     x=-data.log_x
     owner=data.observables['stream_index'].astype(np.int16)
     window=np.searchsorted(target.log_z_curve,np.log([.001,.999]))
@@ -95,7 +95,7 @@ def export_cohort(paths,output,lattice,proposals,updates,target_beta=1.,max_poin
         raise ValueError('Depth-binned quadrature mass is not normalized')
     output.mkdir(parents=True)
     np.savez_compressed(output/'charge_evolution.npz',**cache)
-    metadata=dict(L=lattice,cpn_n=4,source_beta=.7,target_beta=target_beta,theta=0,
+    metadata=dict(L=lattice,cpn_n=cpn_n,source_beta=source_beta,target_beta=target_beta,theta=0,
         proposals=proposals,updates=updates,streams=len(paths),n_live_per_stream=n_live,
         n_live_effective=data.n_live_effective,
         cooling_step=int(config['num_cool_step'][0]) if cooling_step is None else cooling_step,
@@ -104,7 +104,7 @@ def export_cohort(paths,output,lattice,proposals,updates,target_beta=1.,max_poin
         trace_points=len(trace),zoom_points=len(zoom),grid_points=len(grid),depth_bins=len(edges)-1,
         runs=[dict(path=str(p),seed=int(read_config(p/'input.conf')['rng_seed'][0])) for p in paths],
         x_convention='Expected source-prior shrinkage: -log X_beta0=(global decreasing-energy rank+1)/sum(n_live).',
-        source_prior='Normalized canonical beta=0.7 ensemble, not a uniform field prior.',
+        source_prior=f'Normalized canonical ensemble at beta={source_beta:g}.',
         trace='Measured dead-point charges, thinned for scatter displays; not a canonical mean or a stationary MCMC time series.',
         occupancy='Every retained dead point counted; each depth slice can be normalized to its observed occupancy fractions.',
         weight_curves='All retained points contribute to normalized source/target quadrature mass per depth bin.',
@@ -137,6 +137,9 @@ def render(root):
     metadata,exports=read_exports(root)
     destination=root/'plots'; destination.mkdir(exist_ok=True)
     plt.rcParams.update({'font.size':10,'axes.spines.top':False,'axes.spines.right':False,'pdf.fonttype':42})
+    cpn_n=metadata.get('cpn_n',4)
+    source_beta=metadata.get('source_beta',.7)
+    depth_label=rf'$-\log X_{{\beta_0={source_beta:g}}}$'
     n=len(exports)
     for zoom,stem in ((False,'charge_evolution_full'),(True,'charge_evolution_target_window')):
         fig,axes=plt.subplots(4,n,figsize=(6.8*n,10.5),squeeze=False,sharex='col',
@@ -158,16 +161,16 @@ def render(root):
                 ax.grid(alpha=.2)
             axes[0,col].set_title(f"{info['streams']} streams; {info['proposals']} proposals/update")
             ax=axes[3,col]; centers=(cache['depth_edges'][:-1]+cache['depth_edges'][1:])/2
-            for key,label,color in (('source_mass','source beta=0.7','0.4'),('target_mass',f"target beta={info['target_beta']:g}",'C3')):
+            for key,label,color in (('source_mass',f'source beta={source_beta:g}','0.4'),('target_mass',f"target beta={info['target_beta']:g}",'C3')):
                 density=cache[key]/np.diff(cache['depth_edges'])
                 ax.plot(centers,np.where(density>=1e-10,density,np.nan),color=color,label=label)
             ax.set_yscale('log'); ax.set_ylim(bottom=1e-10)
-            ax.set(xlabel=r'$-\log X_{\beta_0=0.7}$',ylabel='Normalized mass / depth')
+            ax.set(xlabel=depth_label,ylabel='Normalized mass / depth')
             ax.legend(fontsize=8)
             low,high=window if zoom else (0,info['minus_log_x_end'])
             padding=max((high-low)*.03,1/info['n_live_effective']) if zoom else 0
             ax.set_xlim(max(0,low-padding),high+padding)
-        title=f"N=4, L={metadata['L']}: measured charges across nested sampling (cooling {metadata['cooling_step']})"
+        title=f"N={cpn_n}, L={metadata['L']} charge versus depth at {metadata['cooling_step']} cooling sweeps"
         fig.suptitle(title,fontsize=13)
         fig.supxlabel('Gold: 0.1%–99.9% target-weight region. Scatter is thinned; weight curves use all retained points.\n'
                       'Changing NS constraint: this is a dead-point sequence, not a stationary MCMC history.',fontsize=9)
@@ -184,9 +187,9 @@ def render(root):
                 axes[row,col].axvline(x,color='C3',linestyle='--',linewidth=.8)
             axes[row,col].set(ylabel=LABELS[row])
         axes[0,col].set_title(f"{info['streams']} streams; {info['proposals']} proposals/update")
-        axes[-1,col].set_xlabel(r'$-\log X_{\beta_0=0.7}$')
+        axes[-1,col].set_xlabel(depth_label)
     fig.colorbar(shading,ax=axes,label='Fraction of dead points in each depth slice (unweighted)',shrink=.8)
-    fig.suptitle(f"L={metadata['L']}: charge occupancy using every retained dead point; dashed = target-weight window")
+    fig.suptitle(f"N={cpn_n}, L={metadata['L']} charge occupancy\nDashed lines bound the target-weight region")
     finish_figure(fig,destination/'charge_occupancy_full')
     for name,(info,cache) in exports.items():
         for zoom in (False,True):
@@ -209,7 +212,7 @@ def render(root):
             for ax in list(axes.flat)[info['streams']:]:
                 ax.axis('off')
             fig.suptitle(f"{name}: Q_U by independent stream; global energy-ordered source-prior X",fontsize=12)
-            fig.supxlabel(r'$-\log X_{\beta_0=0.7}$'); fig.supylabel(r'$Q_U$')
+            fig.supxlabel(depth_label); fig.supylabel(r'$Q_U$')
             suffix='target_window' if zoom else 'full'
             finish_figure(fig,root/name/f'stream_Q_U_{suffix}')
     save_json(destination/'plot_inputs.json',dict(export=str(root.resolve()),
@@ -225,6 +228,8 @@ def analyze(args):
         selections={'selected':(discover_runs(args.ns),args.proposals)}
         lattice=args.lattice; updates=args.updates; manifest=None
     else:
+        if (args.cpn_n,args.source_beta)!=(4,.7):
+            raise ValueError('Custom N and source beta require explicit --ns paths')
         manifest=args.comparison
         saved=json.loads(manifest.read_text(encoding='utf-8'))
         if saved['updates']!=300000 or len(saved['baseline'])!=6 or len(saved['control'])!=6:
@@ -238,7 +243,7 @@ def analyze(args):
     if len(set(seeds))!=len(seeds) or min(seeds)<=0:
         raise ValueError('Need distinct positive seeds across selected NS streams')
     args.output.mkdir(parents=True)
-    metadata=dict(L=lattice,source_beta=.7,target_beta=args.target_beta,cohorts=list(selections),
+    metadata=dict(L=lattice,cpn_n=args.cpn_n,source_beta=args.source_beta,target_beta=args.target_beta,cohorts=list(selections),
         updates=updates,comparison=str(manifest) if manifest else None,
         comparison_sha256=digest(manifest) if manifest else None,
         source_hashes={p:digest(REPO/p) for p in SOURCES})
@@ -246,7 +251,8 @@ def analyze(args):
     for name,(paths,proposals) in selections.items():
         print(f'Exporting {name}: {len(paths)} complete histories',flush=True)
         info=export_cohort(paths,args.output/name,lattice,proposals,updates,args.target_beta,
-                           args.max_points,args.depth_bins,args.grid_points,args.cooling_step)
+                           args.max_points,args.depth_bins,args.grid_points,args.cooling_step,
+                           cpn_n=args.cpn_n,source_beta=args.source_beta)
         cooling.append(info['cooling_step'])
     if len(set(cooling))!=1:
         raise ValueError('Cohorts must use the same cooling step')
@@ -267,6 +273,8 @@ def main():
     run.add_argument('--lattice',type=int)
     run.add_argument('--proposals',type=int)
     run.add_argument('--updates',type=int)
+    run.add_argument('--cpn-n',type=int,default=4)
+    run.add_argument('--source-beta',type=float,default=.7)
     run.add_argument('--target-beta',type=float,default=1.)
     run.add_argument('--max-points',type=int,default=60000)
     run.add_argument('--depth-bins',type=int,default=600)
