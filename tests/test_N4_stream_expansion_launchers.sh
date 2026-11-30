@@ -32,7 +32,8 @@ for lattice in 66 90; do
         index=$((index+1))
     done
     mc="$scratch/$mc_group/job_$mc_id"; mkdir -p "$mc"; touch "$mc/completed"
-    echo "$L" > "$mc/lattice"; echo 3 > "$mc/tasks"
+    # The historical L66 MCMC launcher writes neither marker.
+    if ((L!=66)); then echo "$L" > "$mc/lattice"; echo 3 > "$mc/tasks"; fi
     for run in 0 1 2; do
         path="$mc/run_$run"; mkdir "$path"
         awk -v l="$L" -v b="$reference_beta" -v seed="$((L*10000+run+1))" '
@@ -122,6 +123,25 @@ done
 grep -q -- '--lattice 66 --proposals 26136 --updates 110000 --expected-old 12 --expected-fresh 12 --reference-beta 0.9' "$MOCK_ANALYSIS"
 grep -q -- '--lattice 90 --proposals 48600 --updates 210000 --expected-old 12 --expected-fresh 12 --reference-beta 0.95' "$MOCK_ANALYSIS"
 grep -q -- '--lattice 120 --proposals 172800 --updates 300000 --expected-old 24 --expected-fresh 8 --reference-beta 1.0' "$MOCK_ANALYSIS"
+mc66="$scratch/mcmc_66_N4_beta0p9_3x100k/job_22587511"
+echo 90 > "$mc66/lattice"
+if bash N4_volume_benchmark/submit_N4_stream_expansion_ubelix.sh > "$work/bad_mc_marker.log" 2>&1; then exit 1; fi
+grep -q 'Wrong MCMC lattice marker' "$work/bad_mc_marker.log"
+rm "$mc66/lattice"
+echo 4 > "$mc66/tasks"
+if bash N4_volume_benchmark/submit_N4_stream_expansion_ubelix.sh > "$work/bad_mc_tasks.log" 2>&1; then exit 1; fi
+grep -q 'Wrong MCMC task marker' "$work/bad_mc_tasks.log"
+rm "$mc66/tasks"
+cp "$mc66/run_0/input.conf" "$work/mc66.saved"
+sed -i 's/^size 66 66/size 90 90/' "$mc66/run_0/input.conf"
+if bash N4_volume_benchmark/submit_N4_stream_expansion_ubelix.sh > "$work/bad_mc_config.log" 2>&1; then exit 1; fi
+grep -q 'Wrong MCMC config' "$work/bad_mc_config.log"
+cp "$work/mc66.saved" "$mc66/run_0/input.conf"
+mv "$mc66/run_2" "$work/mc66_run2"
+if bash N4_volume_benchmark/submit_N4_stream_expansion_ubelix.sh > "$work/bad_mc_count.log" 2>&1; then exit 1; fi
+grep -q 'Expected three MCMC run directories' "$work/bad_mc_count.log"
+mv "$work/mc66_run2" "$mc66/run_2"
+[[ $(wc -l < "$MOCK_RECORD") == 15 ]]
 cfg="$scratch/ns_N4_beta0p7_volume_benchmark/L66/job_22587433/run_0/input.conf"
 cp "$cfg" "$work/old66.saved"; sed -i 's/num_ns_meas 110001/num_ns_meas 110000/' "$cfg"
 if bash N4_volume_benchmark/submit_N4_stream_expansion_ubelix.sh > "$work/bad66.log" 2>&1; then exit 1; fi

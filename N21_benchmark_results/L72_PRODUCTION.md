@@ -49,6 +49,29 @@ working directory and a seed derived from its Slurm job ID and task
 index. The driver prints the campaign path, job IDs, results directory
 and `sacct` command. The job files request completion and failure email.
 
+## Reported UBELIX submission
+
+The submission output records six simulation jobs with four streams each.
+Analysis job `24161890` depends on all six simulations succeeding.
+
+| Batch | Simulation job |
+| ---: | ---: |
+| 1 | 24161884 |
+| 2 | 24161885 |
+| 3 | 24161886 |
+| 4 | 24161887 |
+| 5 | 24161888 |
+| 6 | 24161889 |
+
+Scratch campaign `/scratch/network/users/lb25v444/out_data/ns_N21_L72_production.FxkyaWbN`.
+
+Worktree results `/storage/homefs/lb25v444/cpn_nestsampl/CPN_topo/N21_benchmark_results/production_24161890`.
+
+```bash
+sacct -j 24161884,24161885,24161886,24161887,24161888,24161889,24161890 \
+  --format=JobID,JobName,State,ExitCode,Elapsed,AllocCPUS,MaxRSS
+```
+
 ## Analysis in the worktree
 
 The dependent job writes aggregate results to
