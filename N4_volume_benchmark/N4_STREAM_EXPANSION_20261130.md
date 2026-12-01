@@ -4,10 +4,12 @@ The user reported submission on 2026-11-30 using the command below.
 On 2026-12-01 the L66 analysis **24165971** is pulled with completion markers;
 see [the results review](../N4_L66_res/RESULTS_24_STREAMS_REVIEW_20261201.md).
 User-provided L90 accounting reports batch 1 **NODE_FAIL** and batches 2/3
-**COMPLETED**. Replacement **24211897** and analysis **24212058** have since
-been submitted; obsolete analysis 24165977 was cancelled by the user.
-See the recovery section below.
-The user reports L120 is still running. Remote accounting has not been
+**COMPLETED**. Replacement **24211897** was used in analysis **24212058**,
+which is now pulled and complete; see [the L90 review](../N4_L90_res/RESULTS_24_STREAMS_REVIEW_20261201.md).
+Obsolete analysis 24165977 was cancelled by the user. For L120, final stage
+**24165980 NODE_FAIL** blocks **24165985**; its completed 200k parent and
+the other batch can be reused. See [the final-stage recovery](L120_FINAL_STAGE_RECOVERY_20261201.md).
+Remote accounting has not been
 independently checked. This campaign is already
 submitted; do not rerun the submission command to monitor it.
 
@@ -142,7 +144,8 @@ The analysis combines old leaves 22810844/22810845/22810846 and fresh leaves
 Expected output is `N4_L90_res/streams24_p48600_analysis_24212058/`.
 The user cancelled obsolete analysis 24165977. The
 [recovery manifest](../N4_L90_res/reported_recovery_jobs_20261201.tsv) records
-the accepted job IDs, seed range and paths; completion has not been checked.
+the accepted job IDs, seed range and paths. Analysis 24212058 is now pulled
+with main and charge-distribution completion markers; see the L90 review.
 Do not rerun the submission or retry helpers to monitor these jobs.
 
 User-provided accounting on 2026-12-01 reports:
@@ -155,13 +158,13 @@ User-provided accounting on 2026-12-01 reports:
 | 24165977, analysis | PENDING | 00:00:00 | 0:0 |
 
 The original analysis's `afterok` dependency cannot be satisfied by the failed
-batch. Sync the updated checkout to UBELIX and run from the repository:
+batch. The recovery command used on UBELIX was:
 
 ```bash
 bash N4_volume_benchmark/recover_L90_nodefail_24165974_ubelix.sh
 ```
 
-This locally prepared helper has not been submitted. It checks current
+This helper was used for the reported replacement submission. It checks current
 accounting and the two completed batch markers before submitting anything.
 It restarts **only four replacement streams**, with original seeds
 955605182–955605185, at 48600 proposals/update and 210000 updates per stream,

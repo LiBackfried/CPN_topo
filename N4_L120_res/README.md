@@ -1,8 +1,15 @@
 # L120 screening campaign
 
-On 2026-12-01, the user reports the new expansion is **still running**.
-The 32-stream analysis **24165985** has not been reviewed; the completed
-24-stream results below remain the latest reviewed doubled-proposal cohort.
+On 2026-12-01, user-provided accounting shows final-stage **24165980 NODE_FAIL**,
+its 200k parent **24165979 COMPLETED**, and the other 300k leaf **24165984
+COMPLETED**. Analysis **24165985** cannot satisfy its dependency. Recovery is
+prepared to repeat only the failed final 100k from the completed parent:
+`bash N4_volume_benchmark/recover_L120_nodefail_24165980_ubelix.sh`.
+It queues a new 32-stream analysis and replaces the obsolete pending analysis.
+See [the recovery guide](../N4_volume_benchmark/L120_FINAL_STAGE_RECOVERY_20261201.md)
+and [accounting record](reported_stream_expansion_status_20261201.tsv).
+No recovery has been submitted from this checkout; the completed 24-stream
+results below remain the latest reviewed doubled-proposal cohort.
 
 On 2026-11-30 the user reported submission of the
 [stream expansion](../N4_volume_benchmark/N4_STREAM_EXPANSION_20261130.md):

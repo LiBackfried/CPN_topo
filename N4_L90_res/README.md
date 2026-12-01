@@ -1,5 +1,12 @@
 # L90 screening campaign
 
+The recovered **24-stream analysis 24212058 is pulled and complete**
+(checked 2026-12-01). At beta=0.95, xi²=53.10 ± 3.72 agrees with MCMC
+54.96 ± 1.55, with about 29% smaller NS error than old12. Full24 action
+and conditional joint p values are 0.425/0.168, but the old conditional
+and fresh action discrepancies remain visible separately. See
+[the results review](RESULTS_24_STREAMS_REVIEW_20261201.md).
+
 On 2026-12-01 the user reported successful recovery submissions:
 **replacement 24211897** replaces the four-stream batch 24165974, which
 ended in NODE_FAIL. **Analysis 24212058** uses replacement 24211897 and
@@ -13,8 +20,8 @@ The first recovery analysis submission was rejected with `Job dependency
 problem`; the corrected analysis-only retry then queued 24212058. Recovery
 records/logs are under
 `N4_volume_benchmark/stream_expansion.tNmGFo/L90_nodefail_24165974_recovery/`.
-Expected output: `N4_L90_res/streams24_p48600_analysis_24212058/`.
-Completion has not been checked. See the
+Output is pulled under `N4_L90_res/streams24_p48600_analysis_24212058/`;
+both main and charge-distribution completion markers have been checked. See the
 [recovery submission manifest](reported_recovery_jobs_20261201.tsv),
 [earlier accounting record](reported_stream_expansion_status_20261201.tsv), and
 [the recovery instructions](../N4_volume_benchmark/N4_STREAM_EXPANSION_20261130.md#l90-node-failure-recovery).

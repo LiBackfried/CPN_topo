@@ -71,6 +71,8 @@ histories and copied configurations stay on scratch.
 Preparation job `24213669` supplies the cutoffs and starting
 configurations. Analysis job `24213676` depends on all six
 four-chain jobs succeeding.
+The [completed pilot review](L72_FIXED_CUTOFF_RESULTS.md) compares
+sector-change rates, charge autocorrelation and runtime.
 
 | Cumulative β=0.61 weight at cutoff | 4 sweeps | 8 sweeps |
 | ---: | ---: | ---: |
