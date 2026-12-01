@@ -153,19 +153,48 @@ and excluded from analysis. This is a fresh restart, not a checkpoint resume;
 the final combined ensemble still has 24 independent streams.
 
 The replacement requests four CPUs and 12 h. A new one-CPU, 8 GiB, 8 h analysis
-depends on the replacement plus completed jobs 24165975/24165976 and reuses
-MCMC 22635137. After recording both new submissions, the helper cancels only
+uses the replacement plus completed jobs 24165975/24165976 and reuses MCMC
+22635137. Only the active replacement is a scheduler dependency; completed
+batches are validated through their saved markers and the analysis preflight.
+After recording both new submissions, the helper cancels only
 the obsolete pending analysis 24165977. It does not resubmit completed batches
 or change any L66/L120 jobs. Job IDs, seed ranges, logs and an analysis retry
 command are written under
 `N4_volume_benchmark/stream_expansion.tNmGFo/L90_nodefail_24165974_recovery/`.
 
 The helper refuses a second attempt when that recovery directory exists.
-If analysis submission fails after the simulation was accepted, use its
-`retry_analysis.txt` instead of submitting the replacement again; check or
-cancel obsolete pending analysis 24165977 separately in that case. The old
+If analysis submission fails after the simulation was accepted, run the
+analysis-only helper below instead of submitting the replacement again;
+check or cancel obsolete pending analysis 24165977 separately in that case. The old
 campaign's `retry_L90_analysis.txt` still references the failed job and must
 not be used for this recovery.
+
+On 2026-12-01, the user reported that the replacement simulation was accepted,
+but analysis submission failed with `Job dependency problem`. Its replacement
+ID is recorded in the remote recovery `jobs.tsv`, but has not been supplied
+or independently checked here. The user had already cancelled 24165977.
+The original helper incorrectly included old completed jobs in a new
+`afterok` dependency. Slurm requires such dependencies to be submitted while
+the target is active or within `MinJobAge` after it ends; expiration of those
+old controller records is a likely explanation, although not independently
+confirmed. See [the Slurm dependency documentation](https://slurm.schedmd.com/sbatch.html#OPT_dependency).
+
+After syncing the updated checkout, recover **analysis only** with:
+
+```bash
+bash N4_volume_benchmark/retry_L90_recovery_analysis_ubelix.sh
+```
+
+It reads the already accepted replacement ID from `jobs.tsv`, validates
+completed batches 24165975/24165976, and depends only on the replacement if
+it is active. If its completion marker exists, it validates that batch and
+submits without a scheduler dependency. Failed or unknown replacement states
+without a completion marker are rejected. The analysis still validates all
+input completion markers before reading data. The helper records the analysis
+ID, refreshes `retry_analysis.txt`, and refuses another submission once an
+analysis row exists. It never submits simulation jobs. The earlier remote
+`retry_analysis.txt` still contains the rejected dependency until this helper
+refreshes it, so do not execute that stale command directly.
 
 ## Dependent analysis
 

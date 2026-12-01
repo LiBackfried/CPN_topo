@@ -13,7 +13,14 @@ bash N4_volume_benchmark/recover_L90_nodefail_24165974_ubelix.sh
 
 It restarts four streams at the original seed base, preserving failed output,
 and cancels only the obsolete pending analysis after recording its replacement.
-It has not been submitted from this checkout. See
+The user subsequently reported that the replacement simulation was accepted,
+but its analysis submission failed with `Job dependency problem`; the
+replacement job ID is in the remote recovery `jobs.tsv`. The original
+analysis 24165977 was already cancelled by the user. After syncing the fix,
+submit **analysis only** with
+`bash N4_volume_benchmark/retry_L90_recovery_analysis_ubelix.sh`.
+This excludes old completed jobs from scheduler dependencies and preserves
+the already accepted simulation. See
 [the recovery instructions](../N4_volume_benchmark/N4_STREAM_EXPANSION_20261130.md#l90-node-failure-recovery).
 
 On 2026-11-30 the user reported submission of the

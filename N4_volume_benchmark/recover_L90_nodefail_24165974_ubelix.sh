@@ -6,6 +6,7 @@ fail() { echo "$*" >&2; exit 1; }
 [[ $# == 0 ]] || fail "Usage: bash $0"
 repo=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)
 cd "$repo"
+[[ -r N4_volume_benchmark/retry_L90_recovery_analysis_ubelix.sh ]] || fail 'Sync the analysis retry helper before recovery.'
 scratch=${NS_SCRATCH:-/scratch/network/users/lb25v444/out_data}
 [[ $scratch == /* ]] || fail 'NS_SCRATCH must be absolute.'
 for command in sbatch sacct scancel; do command -v "$command" >/dev/null || fail "Run on UBELIX: missing $command"; done
@@ -57,22 +58,14 @@ response=$(env NS_SCRATCH="$scratch" NS_EXECUTABLE="$executable" NS_STOC=48600 \
 replacement=${response%%;*}; [[ $replacement =~ ^[0-9]+$ ]] || fail "Unexpected sbatch response: $response"
 printf 'replacement\t%s\t%s\t-\t955605182\t210000\n' "$replacement" \
     "$scratch/ns_N4_beta0p7_volume_benchmark/L90/job_$replacement" >> "$recovery/jobs.tsv"
-dependency="afterok:$replacement:24165975:24165976"
-printf -v retry 'env NS_SCRATCH=%q sbatch --chdir=%q --ntasks=1 --cpus-per-task=1 --mem-per-cpu=8G --time=08:00:00 --dependency=%s --output=%q N4_volume_benchmark/analyze_N4_stream_expansion_ubelix.sh 90 %s 24165975 24165976' \
-    "$scratch" "$repo" "$dependency" "$recovery/slurm_analysis_%j.out" "$replacement"
+echo "Submitted replacement $replacement: four streams, 210000 updates, original seed base 955605182"
+printf -v retry 'env NS_SCRATCH=%q bash %q' "$scratch" "$repo/N4_volume_benchmark/retry_L90_recovery_analysis_ubelix.sh"
 printf '%s\n' "$retry" > "$recovery/retry_analysis.txt"
-response=$(NS_SCRATCH="$scratch" sbatch --parsable --export=ALL --chdir="$repo" --ntasks=1 --cpus-per-task=1 \
-    --mem-per-cpu=8G --time=08:00:00 --dependency="$dependency" --output="$recovery/slurm_analysis_%j.out" \
-    N4_volume_benchmark/analyze_N4_stream_expansion_ubelix.sh 90 "$replacement" 24165975 24165976) || \
+NS_SCRATCH="$scratch" bash N4_volume_benchmark/retry_L90_recovery_analysis_ubelix.sh || \
     fail "Replacement already submitted. Retry analysis only using $recovery/retry_analysis.txt"
-analysis=${response%%;*}; [[ $analysis =~ ^[0-9]+$ ]] || fail "Unexpected sbatch response: $response"
-printf 'analysis\t%s\t%s\t%s\t-\t210000\n' "$analysis" \
-    "$repo/N4_L90_res/streams24_p48600_analysis_$analysis" "$dependency" >> "$recovery/jobs.tsv"
 # Cancel only the obsolete pending analysis, after its replacement is recorded.
 if [[ ${states[24165977]} == PENDING ]]; then
     scancel --state=PENDING 24165977 || fail "New jobs recorded in $recovery; cancellation of obsolete analysis failed."
     printf 'Cancelled obsolete pending analysis 24165977.\n' > "$recovery/obsolete_analysis.txt"
 fi
-echo "Submitted replacement $replacement: four streams, 210000 updates, original seed base 955605182"
-echo "Queued analysis $analysis after $replacement 24165975 24165976; total 24 streams, MCMC 22635137"
 echo "Records, logs and analysis retry command: $recovery"
