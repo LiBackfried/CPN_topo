@@ -1,26 +1,22 @@
 # L90 screening campaign
 
-On 2026-12-01, user-provided accounting shows **24165974 NODE_FAIL** after
-03:28:33, **24165975/24165976 COMPLETED**, and analysis **24165977 PENDING**.
-Its `afterok` dependency on the failed batch cannot be satisfied. See
-[the status record](reported_stream_expansion_status_20261201.tsv).
-The locally prepared recovery helper replaces only batch 1 and queues a new
-analysis using the other two completed batches:
+On 2026-12-01 the user reported successful recovery submissions:
+**replacement 24211897** replaces the four-stream batch 24165974, which
+ended in NODE_FAIL. **Analysis 24212058** uses replacement 24211897 and
+completed batches **24165975/24165976**, with scheduler dependency
+**afterok:24211897** only. It combines these with old leaves
+22810844/22810845/22810846 for **24 streams**, at 48600 proposals/update and
+210000 updates/stream, reusing MCMC **22635137**. Replacement seeds remain
+955605182–955605185. The user cancelled obsolete analysis **24165977**.
 
-```bash
-bash N4_volume_benchmark/recover_L90_nodefail_24165974_ubelix.sh
-```
-
-It restarts four streams at the original seed base, preserving failed output,
-and cancels only the obsolete pending analysis after recording its replacement.
-The user subsequently reported that the replacement simulation was accepted,
-but its analysis submission failed with `Job dependency problem`; the
-replacement job ID is in the remote recovery `jobs.tsv`. The original
-analysis 24165977 was already cancelled by the user. After syncing the fix,
-submit **analysis only** with
-`bash N4_volume_benchmark/retry_L90_recovery_analysis_ubelix.sh`.
-This excludes old completed jobs from scheduler dependencies and preserves
-the already accepted simulation. See
+The first recovery analysis submission was rejected with `Job dependency
+problem`; the corrected analysis-only retry then queued 24212058. Recovery
+records/logs are under
+`N4_volume_benchmark/stream_expansion.tNmGFo/L90_nodefail_24165974_recovery/`.
+Expected output: `N4_L90_res/streams24_p48600_analysis_24212058/`.
+Completion has not been checked. See the
+[recovery submission manifest](reported_recovery_jobs_20261201.tsv),
+[earlier accounting record](reported_stream_expansion_status_20261201.tsv), and
 [the recovery instructions](../N4_volume_benchmark/N4_STREAM_EXPANSION_20261130.md#l90-node-failure-recovery).
 
 On 2026-11-30 the user reported submission of the

@@ -142,6 +142,16 @@ void stochastic_hb_nested_sampl_update(CPN_Conf *conf, CPN_Param const * const p
 									   Geometry const * const geo, RNG_Param *rng_state,
 									   double *z_acceptance_rate, double *u_acceptance_rate)
 {
+	double const energy = constrained_heatbath_block(conf, param, dead_param, geo, rng_state,
+													 z_acceptance_rate, u_acceptance_rate);
+	live_param[dead_param->conf_label].conf_energy = energy;
+	write_live_conf(conf, param, dead_param);
+}
+
+double constrained_heatbath_block(CPN_Conf *conf, CPN_Param const * const param,
+								  NS_Param *dead_param, Geometry const * const geo, RNG_Param *rng_state,
+								  double *z_acceptance_rate, double *u_acceptance_rate)
+{
 	int i, mu;
 	long x;
 	int acc_z=0, acc_U=0;
@@ -212,11 +222,9 @@ void stochastic_hb_nested_sampl_update(CPN_Conf *conf, CPN_Param const * const p
 		curr_E = full_E;
 	}
 
-	live_param[dead_param->conf_label].conf_energy = curr_E;
-	write_live_conf(&(conf[0]), param, dead_param);
-
 	*z_acceptance_rate = (upd_z > 0) ? ((double)acc_z / (double)upd_z) : 0.0;
 	*u_acceptance_rate = (upd_U > 0) ? ((double)acc_U / (double)upd_U) : 0.0;
+	return curr_E;
 }
 
 /* The proposal is still installed here. Recompute on that configuration

@@ -1,7 +1,8 @@
 bin_PROGRAMS = cpn \
                multicanonic_cpn \
                cpn_conf_check \
-               cpn_ns
+               cpn_ns \
+               cpn_ns_fixed
 
 cpn_conf = ./include/cpn_cmplx_op.h \
            ./lib/cpn_cmplx_op.c \
@@ -54,6 +55,15 @@ cpn_conf_check_SOURCES = ./src/cpn_conf_check.c \
                          ${endianness}
 
 cpn_ns_SOURCES = ./src/cpn_ns.c \
+              ./include/macro.h \
+              ${rng} \
+              ${cpn_conf} \
+              ${cpn_param} \
+              ${geometry} \
+              ${endianness} \
+              ${cpn_upd_nestsampl}
+
+cpn_ns_fixed_SOURCES = ./src/cpn_ns_fixed.c \
               ./include/macro.h \
               ${rng} \
               ${cpn_conf} \

@@ -12,6 +12,10 @@ void stochastic_hb_nested_sampl_update(CPN_Conf *, CPN_Param const * const,
 									   NS_Param *, NS_Param *, Geometry const * const,
 									   RNG_Param *, double *, double *);
 
+double constrained_heatbath_block(CPN_Conf *, CPN_Param const * const,
+								  NS_Param *, Geometry const * const, RNG_Param *,
+								  double *, double *);
+
 int nestsampl_update_single_field_z(CPN_Conf *, CPN_Param const * const,
 									NS_Param *, Geometry const * const, RNG_Param *,
 									long const, double const, double *, double, double);

@@ -3,8 +3,10 @@
 The user reported submission on 2026-11-30 using the command below.
 On 2026-12-01 the L66 analysis **24165971** is pulled with completion markers;
 see [the results review](../N4_L66_res/RESULTS_24_STREAMS_REVIEW_20261201.md).
-User-provided L90 accounting reports batch 1 **NODE_FAIL**, batches 2/3
-**COMPLETED**, and analysis **PENDING**; see the recovery section below.
+User-provided L90 accounting reports batch 1 **NODE_FAIL** and batches 2/3
+**COMPLETED**. Replacement **24211897** and analysis **24212058** have since
+been submitted; obsolete analysis 24165977 was cancelled by the user.
+See the recovery section below.
 The user reports L120 is still running. Remote accounting has not been
 independently checked. This campaign is already
 submitted; do not rerun the submission command to monitor it.
@@ -128,6 +130,21 @@ existing directory.
 
 ## L90 node-failure recovery
 
+Recovery submissions are now user-reported (2026-12-01):
+
+| Role | Job | Dependency / reused inputs |
+| --- | --- | --- |
+| Replacement of failed batch 24165974 | **24211897** | Four streams; original seeds 955605182–955605185 |
+| New analysis | **24212058** | **afterok:24211897**; also reuses completed 24165975/24165976 |
+
+The analysis combines old leaves 22810844/22810845/22810846 and fresh leaves
+24211897/24165975/24165976, totaling **24 streams**, with MCMC **22635137**.
+Expected output is `N4_L90_res/streams24_p48600_analysis_24212058/`.
+The user cancelled obsolete analysis 24165977. The
+[recovery manifest](../N4_L90_res/reported_recovery_jobs_20261201.tsv) records
+the accepted job IDs, seed range and paths; completion has not been checked.
+Do not rerun the submission or retry helpers to monitor these jobs.
+
 User-provided accounting on 2026-12-01 reports:
 
 | Job | State | Elapsed | Exit code |
@@ -171,15 +188,16 @@ not be used for this recovery.
 
 On 2026-12-01, the user reported that the replacement simulation was accepted,
 but analysis submission failed with `Job dependency problem`. Its replacement
-ID is recorded in the remote recovery `jobs.tsv`, but has not been supplied
-or independently checked here. The user had already cancelled 24165977.
+ID was subsequently reported as **24211897**. The corrected analysis-only
+retry queued **24212058**, depending only on that replacement. Remote
+accounting has not been independently checked. The user had already cancelled 24165977.
 The original helper incorrectly included old completed jobs in a new
 `afterok` dependency. Slurm requires such dependencies to be submitted while
 the target is active or within `MinJobAge` after it ends; expiration of those
 old controller records is a likely explanation, although not independently
 confirmed. See [the Slurm dependency documentation](https://slurm.schedmd.com/sbatch.html#OPT_dependency).
 
-After syncing the updated checkout, recover **analysis only** with:
+The command used successfully to recover **analysis only** was:
 
 ```bash
 bash N4_volume_benchmark/retry_L90_recovery_analysis_ubelix.sh
@@ -193,8 +211,8 @@ without a completion marker are rejected. The analysis still validates all
 input completion markers before reading data. The helper records the analysis
 ID, refreshes `retry_analysis.txt`, and refuses another submission once an
 analysis row exists. It never submits simulation jobs. The earlier remote
-`retry_analysis.txt` still contains the rejected dependency until this helper
-refreshes it, so do not execute that stale command directly.
+`retry_analysis.txt` contained the rejected dependency; the successful helper
+refreshes it to invoke the corrected analysis-only retry.
 
 ## Dependent analysis
 

@@ -5,7 +5,8 @@ export LC_ALL=C
 case ${1:-ns} in
     ns) target=cpn_ns ;;
     mcmc) target=cpn ;;
-    *) echo "Usage: bash $0 [ns|mcmc]" >&2; exit 1 ;;
+    fixed-cutoff) target=cpn_ns_fixed ;;
+    *) echo "Usage: bash $0 [ns|mcmc|fixed-cutoff]" >&2; exit 1 ;;
 esac
 [[ $# -le 1 ]]
 binary="${target}_N21"

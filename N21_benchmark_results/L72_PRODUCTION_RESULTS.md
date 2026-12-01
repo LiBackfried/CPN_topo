@@ -65,7 +65,8 @@ constraint changes. Testing charge decorrelation in the constrained
 updates requires runs at fixed cutoffs.
 [Occupancy heatmap](production_24161890/charge_depth/charge_occupancy_full.png) ·
 [β=0.61 window and quadrature weight](production_24161890/charge_depth/charge_evolution_target_window.png) ·
-[Per-stream charge](production_24161890/charge_depth/stream_Q_U_target_window.png)
+[Per-stream charge](production_24161890/charge_depth/stream_Q_U_target_window.png) ·
+[Fixed-cutoff pilot](L72_FIXED_CUTOFF.md)
 
 ## Runtime
 
