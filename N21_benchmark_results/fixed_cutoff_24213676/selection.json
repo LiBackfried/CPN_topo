@@ -1,0 +1,53 @@
+{
+  "production": "/rs_scratch/users/lb25v444/out_data/ns_N21_L72_production.FxkyaWbN",
+  "source_beta": 0.6,
+  "target_beta": 0.61,
+  "cooling_sweeps": 25,
+  "cutoffs": [
+    {
+      "target_quantile": 0.1,
+      "epsilon": 0.8471084546512129,
+      "minus_log_x": 11.842500000000001
+    },
+    {
+      "target_quantile": 0.5,
+      "epsilon": 0.8437289942826773,
+      "minus_log_x": 18.666666666666668
+    },
+    {
+      "target_quantile": 0.9,
+      "epsilon": 0.8404284126173025,
+      "minus_log_x": 26.784166666666668
+    }
+  ],
+  "starts": [
+    {
+      "source": "/rs_scratch/users/lb25v444/out_data/ns_N21_L72_production.FxkyaWbN/job_24161888/run_2/conf.dat_live_25",
+      "source_seed": 396647554,
+      "epsilon": 0.8227395780971762,
+      "q_u": -3.999999999999999,
+      "sector": -4
+    },
+    {
+      "source": "/rs_scratch/users/lb25v444/out_data/ns_N21_L72_production.FxkyaWbN/job_24161885/run_0/conf.dat_live_0",
+      "source_seed": 396647540,
+      "epsilon": 0.8228985045223614,
+      "q_u": 3.999999999999995,
+      "sector": 4
+    },
+    {
+      "source": "/rs_scratch/users/lb25v444/out_data/ns_N21_L72_production.FxkyaWbN/job_24161889/run_3/conf.dat_live_25",
+      "source_seed": 396647559,
+      "epsilon": 0.822716863774162,
+      "q_u": -1.0000000000000013,
+      "sector": -1
+    },
+    {
+      "source": "/rs_scratch/users/lb25v444/out_data/ns_N21_L72_production.FxkyaWbN/job_24161886/run_2/conf.dat_live_0",
+      "source_seed": 396647546,
+      "epsilon": 0.8233220465528377,
+      "q_u": 0.9999999999999968,
+      "sector": 1
+    }
+  ]
+}
