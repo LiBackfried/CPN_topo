@@ -1,0 +1,146 @@
+{
+  "L": 72,
+  "cpn_n": 21,
+  "source_beta": 0.6,
+  "target_beta": 0.61,
+  "theta": 0,
+  "proposals": 31000,
+  "updates": 5000,
+  "streams": 24,
+  "n_live_per_stream": 50,
+  "n_live_effective": 1200,
+  "cooling_step": 25,
+  "retained_points": 115791,
+  "common_epsilon_cutoff": 0.8233299848483011,
+  "minus_log_x_end": 96.4925,
+  "target_window_quantiles": [
+    0.001,
+    0.999
+  ],
+  "target_window_x": [
+    5.152500000000001,
+    41.01833333333334
+  ],
+  "zoom_charge_ranges": [
+    [
+      -6.000000000000021,
+      6.000000000000015
+    ],
+    [
+      -6.000000000000026,
+      6.000000000000008
+    ],
+    [
+      -5.9995431035718365,
+      5.999394876555479
+    ]
+  ],
+  "trace_points": 60000,
+  "zoom_points": 43040,
+  "grid_points": 48000,
+  "depth_bins": 600,
+  "runs": [
+    {
+      "path": "/rs_scratch/users/lb25v444/out_data/ns_N21_L72_production.FxkyaWbN/job_24161884/run_0",
+      "seed": 396647536
+    },
+    {
+      "path": "/rs_scratch/users/lb25v444/out_data/ns_N21_L72_production.FxkyaWbN/job_24161884/run_1",
+      "seed": 396647537
+    },
+    {
+      "path": "/rs_scratch/users/lb25v444/out_data/ns_N21_L72_production.FxkyaWbN/job_24161884/run_2",
+      "seed": 396647538
+    },
+    {
+      "path": "/rs_scratch/users/lb25v444/out_data/ns_N21_L72_production.FxkyaWbN/job_24161884/run_3",
+      "seed": 396647539
+    },
+    {
+      "path": "/rs_scratch/users/lb25v444/out_data/ns_N21_L72_production.FxkyaWbN/job_24161885/run_0",
+      "seed": 396647540
+    },
+    {
+      "path": "/rs_scratch/users/lb25v444/out_data/ns_N21_L72_production.FxkyaWbN/job_24161885/run_1",
+      "seed": 396647541
+    },
+    {
+      "path": "/rs_scratch/users/lb25v444/out_data/ns_N21_L72_production.FxkyaWbN/job_24161885/run_2",
+      "seed": 396647542
+    },
+    {
+      "path": "/rs_scratch/users/lb25v444/out_data/ns_N21_L72_production.FxkyaWbN/job_24161885/run_3",
+      "seed": 396647543
+    },
+    {
+      "path": "/rs_scratch/users/lb25v444/out_data/ns_N21_L72_production.FxkyaWbN/job_24161886/run_0",
+      "seed": 396647544
+    },
+    {
+      "path": "/rs_scratch/users/lb25v444/out_data/ns_N21_L72_production.FxkyaWbN/job_24161886/run_1",
+      "seed": 396647545
+    },
+    {
+      "path": "/rs_scratch/users/lb25v444/out_data/ns_N21_L72_production.FxkyaWbN/job_24161886/run_2",
+      "seed": 396647546
+    },
+    {
+      "path": "/rs_scratch/users/lb25v444/out_data/ns_N21_L72_production.FxkyaWbN/job_24161886/run_3",
+      "seed": 396647547
+    },
+    {
+      "path": "/rs_scratch/users/lb25v444/out_data/ns_N21_L72_production.FxkyaWbN/job_24161887/run_0",
+      "seed": 396647548
+    },
+    {
+      "path": "/rs_scratch/users/lb25v444/out_data/ns_N21_L72_production.FxkyaWbN/job_24161887/run_1",
+      "seed": 396647549
+    },
+    {
+      "path": "/rs_scratch/users/lb25v444/out_data/ns_N21_L72_production.FxkyaWbN/job_24161887/run_2",
+      "seed": 396647550
+    },
+    {
+      "path": "/rs_scratch/users/lb25v444/out_data/ns_N21_L72_production.FxkyaWbN/job_24161887/run_3",
+      "seed": 396647551
+    },
+    {
+      "path": "/rs_scratch/users/lb25v444/out_data/ns_N21_L72_production.FxkyaWbN/job_24161888/run_0",
+      "seed": 396647552
+    },
+    {
+      "path": "/rs_scratch/users/lb25v444/out_data/ns_N21_L72_production.FxkyaWbN/job_24161888/run_1",
+      "seed": 396647553
+    },
+    {
+      "path": "/rs_scratch/users/lb25v444/out_data/ns_N21_L72_production.FxkyaWbN/job_24161888/run_2",
+      "seed": 396647554
+    },
+    {
+      "path": "/rs_scratch/users/lb25v444/out_data/ns_N21_L72_production.FxkyaWbN/job_24161888/run_3",
+      "seed": 396647555
+    },
+    {
+      "path": "/rs_scratch/users/lb25v444/out_data/ns_N21_L72_production.FxkyaWbN/job_24161889/run_0",
+      "seed": 396647556
+    },
+    {
+      "path": "/rs_scratch/users/lb25v444/out_data/ns_N21_L72_production.FxkyaWbN/job_24161889/run_1",
+      "seed": 396647557
+    },
+    {
+      "path": "/rs_scratch/users/lb25v444/out_data/ns_N21_L72_production.FxkyaWbN/job_24161889/run_2",
+      "seed": 396647558
+    },
+    {
+      "path": "/rs_scratch/users/lb25v444/out_data/ns_N21_L72_production.FxkyaWbN/job_24161889/run_3",
+      "seed": 396647559
+    }
+  ],
+  "x_convention": "Expected source-prior shrinkage: -log X_beta0=(global decreasing-energy rank+1)/sum(n_live).",
+  "source_prior": "Normalized canonical ensemble at beta=0.6.",
+  "trace": "Measured dead-point charges, thinned for scatter displays; not a canonical mean or a stationary MCMC time series.",
+  "occupancy": "Every retained dead point counted; each depth slice can be normalized to its observed occupancy fractions.",
+  "weight_curves": "All retained points contribute to normalized source/target quadrature mass per depth bin.",
+  "cache_sha256": "ad75af139c4be5f7288bab8bea21798f67934176bb9358ea1221a487b4ce04a0"
+}

@@ -1,0 +1,135 @@
+Built at 2026-11-24T14:23:51Z
+Compile-time N: 21
+Timing probe: CLOCK_MONOTONIC
+Checkout revision: a84cc5da6f6a9d22dfc27e02d9d1c9fb77f8ea39
+gcc (GCC) 14.2.0
+Copyright (C) 2024 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+
+Currently Loaded Modules:
+  1) GCCcore/14.2.0   2) OpenSSL/1.1
+
+ 
+
+/* config.h.  Generated from config.h.in by configure.  */
+/* config.h.in.  Generated from configure.ac by autoheader.  */
+
+/* Enable computation of the hash of the configuration */
+#define ENABLE_MD5_HASH /**/
+
+/* Define to 1 if you have the <inttypes.h> header file. */
+#define HAVE_INTTYPES_H 1
+
+/* Define to 1 if you have the <memory.h> header file. */
+#define HAVE_MEMORY_H 1
+
+/* Define to 1 if you have the <openssl/md5.h> header file. */
+#define HAVE_OPENSSL_MD5_H 1
+
+/* Define to 1 if you have the <stdint.h> header file. */
+#define HAVE_STDINT_H 1
+
+/* Define to 1 if you have the <stdlib.h> header file. */
+#define HAVE_STDLIB_H 1
+
+/* Define to 1 if you have the <strings.h> header file. */
+#define HAVE_STRINGS_H 1
+
+/* Define to 1 if you have the <string.h> header file. */
+#define HAVE_STRING_H 1
+
+/* Define to 1 if you have the <sys/stat.h> header file. */
+#define HAVE_SYS_STAT_H 1
+
+/* Define to 1 if you have the <sys/types.h> header file. */
+#define HAVE_SYS_TYPES_H 1
+
+/* Define to 1 if you have the <unistd.h> header file. */
+#define HAVE_UNISTD_H 1
+
+/* Name of package */
+#define PACKAGE "cpn_topo"
+
+/* Define to the address where bug reports for this package should be sent. */
+#define PACKAGE_BUGREPORT "claudiobonanno93@gmail.com"
+
+/* Define to the full name of this package. */
+#define PACKAGE_NAME "CPN_topo"
+
+/* Define to the full name and version of this package. */
+#define PACKAGE_STRING "CPN_topo 1.0.0"
+
+/* Define to the one symbol short name of this package. */
+#define PACKAGE_TARNAME "cpn_topo"
+
+/* Define to the home page for this package. */
+#define PACKAGE_URL ""
+
+/* Define to the version of this package. */
+#define PACKAGE_VERSION "1.0.0"
+
+/* Define to 1 if you have the ANSI C header files. */
+#define STDC_HEADERS 1
+
+/* Version number of package */
+#define VERSION "1.0.0"
+0439dab7dfd6da19529b502ea0909699163a11c6389f69756e48c32dc2dbda1b  Makefile.am
+084c200bbc01c6cf74a37781601df9cff3c67e8db8bdc1f2e91111da5b50a9d1  configure.ac
+31fdc27ecfa398c429159f736345768360662b196dbd600e950b787e2e339a36  include/cpn_cmplx_op.h
+66819aaccb6be0aa58a1177f5550b16f88645581a39185ebd570d28083ae1476  include/cpn_conf.h
+b6c79b961f642bc776adb955fb89c1668f6eaa036b63fb220d70bba762fcbd1d  include/cpn_multicanonic.h
+c5dd124a9a747c53d2db395b85b9ec05f920b87e02477838e1268b162dc81cad  include/cpn_nestsampl.h
+083bd91fde7083619d3902765e3e1af27d8f6e4198288794c42b7b8972f9bd63  include/cpn_param.h
+fde967b83569c52f8c0424c4a13d0e12be1924e3364bb51c289957a9379a78ea  include/endianness.h
+005997715c159c6b050ae278aaa2e37f2f86b62f8cf674dd35fb04eac9e9cf99  include/geometry.h
+2c801db7ca0edf43803c1a51d92ab1d462aac91b15f3e1f163200fcbd33ebe67  include/macro.h
+c1141165ab717aae170bc8652cca6d1df37794a77d5e9a58d0a3cb1b9815d19d  include/rng.h
+9d03893276f97cded7e9943f174f6226e15a6a340d04350c6398a5e7b60c0ca1  lib/cpn_cmplx_op.c
+1986f8482dccdca37673ab2fe34e34c16e6ea9716f439b0d82c7262abf1ef257  lib/cpn_conf_def.c
+0fef99652696b7567dc88f9d38e6a708c7441263b11c17d0f8ee0d2360095e08  lib/cpn_meas.c
+4635ad05dcbc7c644b03feef0a4ca5bf1d91b43c6262a2d2166a2b7b084fb718  lib/cpn_param.c
+a2500fe92e73514a618edb89fe6e0c92b8169c4cc9e5be8a63d0c65b86a27fbb  lib/cpn_update.c
+38f65d1ff2a5f67ea6d94d6949b6e9c6ed33480a311b231cf737e5730d0a5885  lib/cpn_update_multicanonic.c
+b43adf336afb2f9997c6a951afe99b516ded7461504b2ebd559a5d3eac4e68ee  lib/cpn_update_nestsampl.c
+6002596fe7e91a68d2b4f47cc99a03add8cafcdd3a835c0418fa1e9eca4dc8a5  lib/endianness.c
+8143575414b2d0b19f54c1560fd80a9443f44b0f9df49be4e11592fa59ee65b0  lib/geometry.c
+361619e29c33151b675969744dcf50c743b886eeb6dca2fb3d2c8b5c9f660b86  lib/nest_sampling.c
+380f3a6b22927faeb9ff64af06c4075449c0f22e77f5ecd0c137fdce7349904a  lib/rng.c
+229365eba20bfa8a938f1499d2ade29c62b8397bc71d065f868abf79fead74a4  src/cpn.c
+5b0b739a51a3a559a5f90614fbc474e165754bdcfe0701447a90f2692ea07c78  src/cpn_conf_check.c
+2e5a22a3ddcea92f02aba3a558e12fe9baaa63c503e935f829b0e2ec8ceb91ac  src/cpn_ns.c
+34d81b8a0808ec18d59ed0ee8549319e8a1aa86d07241f395c45464cb94750c6  src/cpn_ns_old.c
+06be0b4d629eb444a04a8278d896c162b46703ada9e5db4eff859cdf6131fc1c  src/multicanonic_cpn.c
+97991e0848a1210a677f972ef9cd510281ca3a0cc3429f9794b0fb8b5f57aa3a  src/cpn_ns.c
+
+__________________________________________________________________________________________________________________________________
+|________________________________________________________________________________________________________________________________|
+||                                                                                                                              ||
+||                                                                                                                              ||
+||      ,o888888o.    8 888888888o   b.             8      8888888 8888888888 ,o888888o.     8 888888888o       ,o888888o.      ||
+||     8888     `88.  8 8888    `88. 888o.          8            8 8888    . 8888     `88.   8 8888    `88.  . 8888     `88.    ||
+||  ,8 8888       `8. 8 8888     `88 Y88888o.       8            8 8888   ,8 8888       `8b  8 8888     `88 ,8 8888       `8b   ||
+||  88 8888           8 8888     ,88 .`Y888888o.    8            8 8888   88 8888        `8b 8 8888     ,88 88 8888        `8b  ||
+||  88 8888           8 8888.   ,88' 8o. `Y888888o. 8            8 8888   88 8888         88 8 8888.   ,88' 88 8888         88  ||
+||  88 8888           8 888888888P'  8`Y8o. `Y88888o8            8 8888   88 8888         88 8 888888888P'  88 8888         88  ||
+||  88 8888           8 8888         8   `Y8o. `Y8888            8 8888   88 8888        ,8P 8 8888         88 8888        ,8P  ||
+||  `8 8888       .8' 8 8888         8      `Y8o. `Y8            8 8888   `8 8888       ,8P  8 8888         `8 8888       ,8P   ||
+||     8888     ,88'  8 8888         8         `Y8o.`            8 8888    ` 8888     ,88'   8 8888          ` 8888     ,88'    ||
+||      `8888888P'    8 8888         8            `Yo            8 8888       `8888888P'     8 8888             `8888888P'      ||
+||                                                                                                                              ||
+||______________________________________________________________________________________________________________________________||
+|________________________________________________________________________________________________________________________________|
+
+Package: CPN_topo-v1.0.0
+Compiled from main src/cpn_ns.c
+Description: lattice simulations of 2d CP^{N-1} models topology via parallel tempering
+
+Author: Claudio Bonanno
+Other contributors: Mario Berni, Davide Vadacchino
+Bug report: claudiobonanno93@gmail.com
+
+Compiled with N = 21
+Compiled with gcc 14.2.0
+Usage: ./cpn_ns input_file 
