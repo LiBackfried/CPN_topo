@@ -1,8 +1,13 @@
 # L66/L90 to 24 streams and L120 to 32 streams
 
 The user reported submission on 2026-11-30 using the command below.
-Remote state and completion have not been independently checked. This campaign
-is already submitted; do not rerun the submission command to monitor it.
+On 2026-12-01 the L66 analysis **24165971** is pulled with completion markers;
+see [the results review](../N4_L66_res/RESULTS_24_STREAMS_REVIEW_20261201.md).
+User-provided L90 accounting reports batch 1 **NODE_FAIL**, batches 2/3
+**COMPLETED**, and analysis **PENDING**; see the recovery section below.
+The user reports L120 is still running. Remote accounting has not been
+independently checked. This campaign is already
+submitted; do not rerun the submission command to monitor it.
 
 ```bash
 bash N4_volume_benchmark/submit_N4_stream_expansion_ubelix.sh
@@ -120,6 +125,47 @@ mechanism. To rerun only an analysis after its input jobs complete, execute
 the command saved in its `retry_L<L>_analysis.txt` file. Each analysis uses its
 new Slurm job ID for a new output directory and refuses to overwrite an
 existing directory.
+
+## L90 node-failure recovery
+
+User-provided accounting on 2026-12-01 reports:
+
+| Job | State | Elapsed | Exit code |
+| --- | --- | --- | --- |
+| 24165974, batch 1 | NODE_FAIL | 03:28:33 | 1:0 |
+| 24165975, batch 2 | COMPLETED | 05:23:55 | 0:0 |
+| 24165976, batch 3 | COMPLETED | 05:28:06 | 0:0 |
+| 24165977, analysis | PENDING | 00:00:00 | 0:0 |
+
+The original analysis's `afterok` dependency cannot be satisfied by the failed
+batch. Sync the updated checkout to UBELIX and run from the repository:
+
+```bash
+bash N4_volume_benchmark/recover_L90_nodefail_24165974_ubelix.sh
+```
+
+This locally prepared helper has not been submitted. It checks current
+accounting and the two completed batch markers before submitting anything.
+It restarts **only four replacement streams**, with original seeds
+955605182–955605185, at 48600 proposals/update and 210000 updates per stream,
+with the same N=4 executable and initialization. The failed output is retained
+and excluded from analysis. This is a fresh restart, not a checkpoint resume;
+the final combined ensemble still has 24 independent streams.
+
+The replacement requests four CPUs and 12 h. A new one-CPU, 8 GiB, 8 h analysis
+depends on the replacement plus completed jobs 24165975/24165976 and reuses
+MCMC 22635137. After recording both new submissions, the helper cancels only
+the obsolete pending analysis 24165977. It does not resubmit completed batches
+or change any L66/L120 jobs. Job IDs, seed ranges, logs and an analysis retry
+command are written under
+`N4_volume_benchmark/stream_expansion.tNmGFo/L90_nodefail_24165974_recovery/`.
+
+The helper refuses a second attempt when that recovery directory exists.
+If analysis submission fails after the simulation was accepted, use its
+`retry_analysis.txt` instead of submitting the replacement again; check or
+cancel obsolete pending analysis 24165977 separately in that case. The old
+campaign's `retry_L90_analysis.txt` still references the failed job and must
+not be used for this recovery.
 
 ## Dependent analysis
 

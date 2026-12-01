@@ -1,5 +1,9 @@
 # L120 screening campaign
 
+On 2026-12-01, the user reports the new expansion is **still running**.
+The 32-stream analysis **24165985** has not been reviewed; the completed
+24-stream results below remain the latest reviewed doubled-proposal cohort.
+
 On 2026-11-30 the user reported submission of the
 [stream expansion](../N4_volume_benchmark/N4_STREAM_EXPANSION_20261130.md):
 staged batches **24165978 → 24165979 → 24165980** and

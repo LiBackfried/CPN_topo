@@ -1,5 +1,21 @@
 # L90 screening campaign
 
+On 2026-12-01, user-provided accounting shows **24165974 NODE_FAIL** after
+03:28:33, **24165975/24165976 COMPLETED**, and analysis **24165977 PENDING**.
+Its `afterok` dependency on the failed batch cannot be satisfied. See
+[the status record](reported_stream_expansion_status_20261201.tsv).
+The locally prepared recovery helper replaces only batch 1 and queues a new
+analysis using the other two completed batches:
+
+```bash
+bash N4_volume_benchmark/recover_L90_nodefail_24165974_ubelix.sh
+```
+
+It restarts four streams at the original seed base, preserving failed output,
+and cancels only the obsolete pending analysis after recording its replacement.
+It has not been submitted from this checkout. See
+[the recovery instructions](../N4_volume_benchmark/N4_STREAM_EXPANSION_20261130.md#l90-node-failure-recovery).
+
 On 2026-11-30 the user reported submission of the
 [stream expansion](../N4_volume_benchmark/N4_STREAM_EXPANSION_20261130.md):
 jobs **24165974, 24165975, 24165976** add twelve independent streams, bringing
@@ -7,7 +23,7 @@ L90 to **24 streams**, each with 48600 proposals/update and 210000 updates.
 Analysis **24165977** depends on all three jobs, compares old/fresh/combined
 cohorts, and reuses MCMC **22635137**. See the
 [submission manifest](../N4_volume_benchmark/reported_stream_expansion_jobs_20261130.tsv)
-for seeds, paths and dependencies. Remote completion has not been checked.
+for seeds, paths and dependencies. The accounting update above is user-reported.
 
 On 2026-11-21 the user reported submission of robustness analysis
 **22974797**, covering the bin/block grid, three four-stream groups and

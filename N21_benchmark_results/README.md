@@ -221,5 +221,6 @@ The completed 200,000-cycle runs support provisional pilot spacings of
 shows substantial chain-to-chain variation.
 [200,000-cycle prior review](MCMC_PRIOR_200K_RESULTS.md) · [Earlier MCMC results](MCMC_VALIDATION_RESULTS.md) · [MCMC launch setup](MCMC_VALIDATION.md)
 
-The [L=72 24-stream setup](L72_PRODUCTION.md) uses the longer
-initialization and includes a dependent β=0.61 depth and charge analysis.
+The [L=72 24-stream results](L72_PRODUCTION_RESULTS.md) use the longer
+initialization and include the β=0.61 depth and charge analysis.
+[Campaign setup](L72_PRODUCTION.md)

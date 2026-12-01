@@ -1,0 +1,5 @@
+reported_date	job_id	role	state	elapsed	time_limit	exit_code	source	verification
+2026-12-01	24165974	fresh1_stage1	NODE_FAIL	03:28:33	12:00:00	1:0	user_sacct_output	remote_accounting_not_independently_queried
+2026-12-01	24165975	fresh2_stage1	COMPLETED	05:23:55	12:00:00	0:0	user_sacct_output	remote_accounting_not_independently_queried
+2026-12-01	24165976	fresh3_stage1	COMPLETED	05:28:06	12:00:00	0:0	user_sacct_output	remote_accounting_not_independently_queried
+2026-12-01	24165977	analysis	PENDING	00:00:00	08:00:00	0:0	user_sacct_output	remote_accounting_not_independently_queried

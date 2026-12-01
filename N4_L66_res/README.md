@@ -1,5 +1,12 @@
 # L66 campaign and analysis outputs
 
+The **24-stream analysis 24165971 is pulled and complete** (checked
+2026-12-01). At beta=0.9, xi²=29.50 ± 2.13 agrees with direct MCMC
+29.82 ± 0.81; the NS error is about 23% smaller than old12. Action and
+conditional-correlator joint diagnostics give p=0.350/0.280. The beta=1
+depth scan is stable from 100k to 110k. See
+[the review](RESULTS_24_STREAMS_REVIEW_20261201.md) for scope and limitations.
+
 On 2026-11-30 the user reported submission of the
 [stream expansion](../N4_volume_benchmark/N4_STREAM_EXPANSION_20261130.md):
 jobs **24165967, 24165969, 24165970** add twelve independent streams, bringing

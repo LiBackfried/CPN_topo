@@ -53,6 +53,7 @@ and `sacct` command. The job files request completion and failure email.
 
 The submission output records six simulation jobs with four streams each.
 Analysis job `24161890` depends on all six simulations succeeding.
+The completed analysis is reviewed in the [24-stream results](L72_PRODUCTION_RESULTS.md).
 
 | Batch | Simulation job |
 | ---: | ---: |
