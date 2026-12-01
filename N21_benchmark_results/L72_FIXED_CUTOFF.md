@@ -65,3 +65,27 @@ dependent analysis job. The worktree receives `diagnostics.csv`,
 initial energies and starting charges under
 `N21_benchmark_results/fixed_cutoff_<analysis_job_id>/`. Raw probe
 histories and copied configurations stay on scratch.
+
+## Reported UBELIX submission
+
+Preparation job `24213669` supplies the cutoffs and starting
+configurations. Analysis job `24213676` depends on all six
+four-chain jobs succeeding.
+
+| Cumulative β=0.61 weight at cutoff | 4 sweeps | 8 sweeps |
+| ---: | ---: | ---: |
+| 10% | 24213670 | 24213671 |
+| 50% | 24213672 | 24213673 |
+| 90% | 24213674 | 24213675 |
+
+Scratch campaign `/scratch/network/users/lb25v444/out_data/ns_N21_L72_fixed_cutoff.58Ctj8pR`.
+
+Worktree results `/storage/homefs/lb25v444/cpn_nestsampl/CPN_topo/N21_benchmark_results/fixed_cutoff_24213676`.
+
+The successful submission used `--mem-per-cpu=4G` for the one-CPU
+preparation and analysis jobs.
+
+```bash
+sacct -j 24213669,24213670,24213671,24213672,24213673,24213674,24213675,24213676 \
+  --format=JobID,JobName,State,ExitCode,Elapsed,AllocCPUS,MaxRSS
+```

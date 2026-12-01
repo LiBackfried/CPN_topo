@@ -49,7 +49,7 @@ submit() {
 }
 echo "Campaign: $campaign"
 worker="$snapshot/fixed_cutoff_ubelix.sh"
-prep=$(submit --ntasks=1 --mem=4G --time=00:45:00 --job-name=N21_cut_prepare \
+prep=$(submit --ntasks=1 --mem-per-cpu=4G --time=00:45:00 --job-name=N21_cut_prepare \
     "$worker" prepare "$campaign" "$production") || fail "Preparation submission failed in $campaign"
 echo "$prep" > "$campaign/preparation_job_id.txt"
 printf 'cutoff\tsweeps\tjob_id\n' > "$campaign/jobs.tsv"
@@ -64,7 +64,7 @@ for cut in {0..2}; do
     done
 done
 parents=$(IFS=:; echo "${jobs[*]}")
-analysis=$(submit --ntasks=1 --mem=4G --time=01:00:00 --job-name=N21_cut_analysis \
+analysis=$(submit --ntasks=1 --mem-per-cpu=4G --time=01:00:00 --job-name=N21_cut_analysis \
     --dependency="afterok:$parents" "$worker" analyze "$campaign") ||
     fail "Analysis submission failed. Existing jobs are in $campaign/jobs.tsv"
 echo "$analysis" > "$campaign/analysis_job_id.txt"
