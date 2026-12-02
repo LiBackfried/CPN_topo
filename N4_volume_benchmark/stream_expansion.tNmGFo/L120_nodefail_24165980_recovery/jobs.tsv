@@ -1,0 +1,3 @@
+role	job_id	directory	dependency	parent_job_id	seed_base	cumulative_updates
+replacement	24229114	/scratch/network/users/lb25v444/out_data/ns_N4_beta0p7_volume_benchmark/L120/job_24229114	-	24165979	364179709	300000
+analysis	24229115	/storage/homefs/lb25v444/cpn_nestsampl/CPN_topo/N4_L120_res/streams32_p172800_analysis_24229115	afterok:24229114	-	-	300000
