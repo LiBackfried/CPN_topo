@@ -6,3 +6,5 @@ reported_date	job_id	role	state	elapsed	time_limit	exit_code	source	verification
 2026-12-01	24165983	fresh2_stage2	COMPLETED	06:31:35	12:00:00	0:0	user_sacct_output	remote_accounting_not_independently_queried
 2026-12-01	24165984	fresh2_stage3	COMPLETED	06:43:04	12:00:00	0:0	user_sacct_output	remote_accounting_not_independently_queried
 2026-12-01	24165985	analysis	PENDING	00:00:00	12:00:00	0:0	user_sacct_output	remote_accounting_not_independently_queried
+2026-12-01	24229114	replacement_stage3	SUBMITTED	-	12:00:00	-	user_submission_output	remote_state_and_completion_not_checked
+2026-12-01	24229115	replacement_analysis	QUEUED	-	12:00:00	-	user_submission_output	remote_state_and_completion_not_checked

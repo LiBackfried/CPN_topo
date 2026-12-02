@@ -1,15 +1,23 @@
 # L120 screening campaign
 
-On 2026-12-01, user-provided accounting shows final-stage **24165980 NODE_FAIL**,
-its 200k parent **24165979 COMPLETED**, and the other 300k leaf **24165984
-COMPLETED**. Analysis **24165985** cannot satisfy its dependency. Recovery is
-prepared to repeat only the failed final 100k from the completed parent:
-`bash N4_volume_benchmark/recover_L120_nodefail_24165980_ubelix.sh`.
-It queues a new 32-stream analysis and replaces the obsolete pending analysis.
-See [the recovery guide](../N4_volume_benchmark/L120_FINAL_STAGE_RECOVERY_20261201.md)
-and [accounting record](reported_stream_expansion_status_20261201.tsv).
-No recovery has been submitted from this checkout; the completed 24-stream
-results below remain the latest reviewed doubled-proposal cohort.
+On 2026-12-01 the user reported submission of **replacement 24229114**:
+four inherited streams repeat only the final 100k updates from completed
+200k parent **24165979**, reaching 300k. This replaces failed final-stage
+job **24165980**. **Analysis 24229115** combines the replacement with completed
+leaf **24165984** and the existing 24 high-proposal streams, for **32 streams**,
+reusing MCMC **22780263**. Its only scheduler dependency is
+**afterok:24229114**. Inherited seeds remain **364179709–364179712**, with
+172800 proposals/update. The original blocked analysis **24165985** is obsolete.
+
+Recovery records/logs are under
+`N4_volume_benchmark/stream_expansion.tNmGFo/L120_nodefail_24165980_recovery/`.
+Expected output: `N4_L120_res/streams32_p172800_analysis_24229115/`.
+Submissions are user-reported; completion has not been checked. See the
+[recovery manifest](reported_recovery_jobs_20261201.tsv),
+[accounting record](reported_stream_expansion_status_20261201.tsv), and
+[recovery guide](../N4_volume_benchmark/L120_FINAL_STAGE_RECOVERY_20261201.md).
+The completed 24-stream results below remain the latest reviewed
+doubled-proposal cohort.
 
 On 2026-11-30 the user reported submission of the
 [stream expansion](../N4_volume_benchmark/N4_STREAM_EXPANSION_20261130.md):

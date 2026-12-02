@@ -4,11 +4,29 @@ On 2026-12-01 the user supplied accounting showing that **24165980**, the
 first new batch's final 100k stage, ended in NODE_FAIL after 05:46:02.
 Its first two stages **24165978/24165979** completed at 100k/200k. All
 stages of batch 2 **24165981/24165983/24165984** completed, reaching 300k.
-Analysis **24165985** is pending with an unsatisfiable `afterok` dependency.
+Original analysis **24165985** could not satisfy its `afterok` dependency.
 See [the status record](../N4_L120_res/reported_stream_expansion_status_20261201.tsv).
 
-The recovery is prepared and tested locally; it has not been submitted.
-Sync the updated checkout, then run from the repository on UBELIX:
+The user reported successful recovery submissions on **2026-12-01**
+(recorded locally 2026-12-02):
+
+| Role | Job | Inputs / scheduler dependency |
+| --- | --- | --- |
+| Repeat failed final 100k stage | **24229114** | Four inherited streams, parent **24165979** at 200k |
+| Replacement 32-stream analysis | **24229115** | Replacement **24229114**, completed **24165984**, old24; **afterok:24229114** |
+
+MCMC reference is **22780263**. Expected analysis output is
+`N4_L120_res/streams32_p172800_analysis_24229115/`. Completion and remote
+accounting have not been independently checked. The
+[recovery manifest](../N4_L120_res/reported_recovery_jobs_20261201.tsv)
+records the accepted IDs, inherited seeds, depth, inputs, dependency and paths.
+The user-reported records path is:
+
+```text
+/storage/homefs/lb25v444/cpn_nestsampl/CPN_topo/N4_volume_benchmark/stream_expansion.tNmGFo/L120_nodefail_24165980_recovery/jobs.tsv
+```
+
+The command used was the following; do not rerun it to monitor this campaign:
 
 ```bash
 bash N4_volume_benchmark/recover_L120_nodefail_24165980_ubelix.sh
@@ -47,7 +65,7 @@ N4_volume_benchmark/stream_expansion.tNmGFo/L120_nodefail_24165980_recovery/
 
 The helper refuses another recovery attempt if this directory exists.
 Each accepted job is recorded immediately in `jobs.tsv`. Expected output:
-`N4_L120_res/streams32_p172800_analysis_<NEW_ANALYSIS_ID>/`.
+`N4_L120_res/streams32_p172800_analysis_24229115/` for this submission.
 
 If the simulation is accepted but analysis submission fails, run **analysis
 only**, without submitting the continuation again:

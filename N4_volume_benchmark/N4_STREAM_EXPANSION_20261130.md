@@ -7,8 +7,12 @@ User-provided L90 accounting reports batch 1 **NODE_FAIL** and batches 2/3
 **COMPLETED**. Replacement **24211897** was used in analysis **24212058**,
 which is now pulled and complete; see [the L90 review](../N4_L90_res/RESULTS_24_STREAMS_REVIEW_20261201.md).
 Obsolete analysis 24165977 was cancelled by the user. For L120, final stage
-**24165980 NODE_FAIL** blocks **24165985**; its completed 200k parent and
-the other batch can be reused. See [the final-stage recovery](L120_FINAL_STAGE_RECOVERY_20261201.md).
+**24165980 NODE_FAIL** blocked **24165985**. The user reported submission of
+replacement **24229114**, repeating only the final 100k from completed 200k
+parent **24165979**, and analysis **24229115**, with **afterok:24229114**.
+That analysis reuses completed **24165984**, totals 32 streams, and reuses
+MCMC **22780263**; completion has not been checked. See
+[the final-stage recovery](L120_FINAL_STAGE_RECOVERY_20261201.md).
 Remote accounting has not been
 independently checked. This campaign is already
 submitted; do not rerun the submission command to monitor it.

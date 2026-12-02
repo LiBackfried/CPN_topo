@@ -67,13 +67,9 @@ is inferred in this review.
 
 The user supplied accounting showing final-stage job **24165980 NODE_FAIL**,
 while its 200k parent **24165979 COMPLETED** and the other batch's 300k leaf
-**24165984 COMPLETED**. Analysis **24165985** is pending with an unsatisfied
-dependency. The prepared recovery repeats only the failed final 100k stage
-from the completed parent and queues a replacement 32-stream analysis:
-
-```bash
-bash N4_volume_benchmark/recover_L120_nodefail_24165980_ubelix.sh
-```
-
+**24165984 COMPLETED**. Original analysis **24165985** could not satisfy its
+dependency. The user subsequently reported replacement **24229114**, repeating
+only the final 100k from completed parent **24165979**, and analysis
+**24229115**, depending only on **24229114**. The analysis reuses 24165984,
+totals 32 streams, and reuses MCMC 22780263. Completion has not been checked.
 See [the recovery guide](../N4_volume_benchmark/L120_FINAL_STAGE_RECOVERY_20261201.md).
-No L120 recovery has been submitted from this checkout.
