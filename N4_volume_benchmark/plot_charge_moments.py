@@ -18,7 +18,10 @@ import numpy as np
 if not __package__:
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from N4_volume_benchmark.plot_physics_summary import LARGE, LATTICES, REPO, SCAN, read_csv
-from N4_volume_benchmark.summary_plot_sources import OUTPUT
+from N4_volume_benchmark.summary_plot_sources import (
+    OUTPUT, BASELINE_STREAMS, BASELINE_PROPOSALS, DEPTHS, HIGH_COHORT,
+    completed_analysis, analysis_metadata, is_high, save_figure,
+)
 
 
 PANELS = (
@@ -32,7 +35,7 @@ PANELS = (
 
 
 def load_charge_points():
-    points, availability = [], []
+    points, availability, selected_meta = [], [], {}
     path = SCAN / "volume_comparison.csv"
     paths = [path]
     for raw in read_csv(path):
@@ -60,10 +63,18 @@ def load_charge_points():
         parent = REPO / f"N4_L{lattice}_res/charge_moments"
         exports = [p for p in parent.glob("job_*") if p.name[4:].isdigit()
                    and (p / "completed").is_file() and (p / "charge_moments.csv").is_file()]
-        if not exports:
+        expanded = completed_analysis(lattice, REPO)
+        if expanded is not None:
+            if not (expanded / "charge_moments.csv").is_file():
+                raise ValueError(f"Completed expansion is missing charge moments: {expanded}")
+            export = expanded
+            meta = analysis_metadata(export, lattice)
+        elif exports:
+            export = max(exports, key=lambda p: int(p.name[4:]))
+            meta = json.loads((export / "inputs.json").read_text(encoding="utf-8"))
+        else:
             continue
-        export = max(exports, key=lambda p: int(p.name[4:]))
-        meta = json.loads((export / "inputs.json").read_text(encoding="utf-8"))
+        selected_meta[lattice] = meta
         if (meta["L"], meta["cpn_n"], meta["source_beta"], meta["theta"]) != (lattice, 4, .7, 0.):
             raise ValueError(f"Incompatible charge export: {export}")
         exported = []
@@ -82,6 +93,14 @@ def load_charge_points():
         points = [p for p in points if p["L"] != lattice] + exported
         paths.extend((export / "charge_moments.csv", export / "inputs.json"))
     for point in points:
+        meta = selected_meta.get(point["L"], {})
+        ns = point["method"] == "NS"
+        proposals = meta.get("proposals", BASELINE_PROPOSALS[point["L"]])
+        point.update(cohort=(HIGH_COHORT if point["L"] == 120 and proposals == 172800 else "baseline") if ns else "MCMC",
+                     streams=meta.get("NS_streams", BASELINE_STREAMS[point["L"]]) if ns else 3,
+                     stochastic_proposals=proposals if ns else "",
+                     updates=meta.get("updates", DEPTHS[point["L"]]) if ns else "",
+                     mcmc_block_size="" if ns else meta.get("block_size_measurements", 128))
         if not np.isfinite([point["estimate"], point["standard_error"]]).all() or point["standard_error"] < 0:
             raise ValueError(f"Invalid charge value: {point}")
     for method in ("NS", "MCMC"):
@@ -122,7 +141,7 @@ def plot_charges(output):
                 color = palettes[method](norm(lattice ** 2))
                 ax.errorbar([p["beta"] for p in group], [p["estimate"] for p in group],
                             yerr=[p["standard_error"] for p in group], color=color,
-                            marker="o" if method == "NS" else "D", markerfacecolor="None",
+                            marker="^" if is_high(group[0]) else "o" if method == "NS" else "D", markerfacecolor="None",
                             markeredgewidth=1.4, markersize=5.8 if method == "NS" else 9,
                             linestyle="-" if method == "NS" else "None", linewidth=1.2,
                             capsize=2.5 if method == "NS" else 4, zorder=2 if method == "NS" else 4)
@@ -141,7 +160,7 @@ def plot_charges(output):
     for method, anchor, title in (("NS", .08, "Nested sampling"), ("MCMC", .55, "MCMC")):
         lattices = sorted({p["L"] for p in points if p["method"] == method})
         handles = [Line2D([], [], color=palettes[method](norm(lattice ** 2)),
-                          marker="o" if method == "NS" else "D", markerfacecolor="None",
+                          marker="^" if any(is_high(p) and p["L"] == lattice for p in points) and method == "NS" else "o" if method == "NS" else "D", markerfacecolor="None",
                           linestyle="-" if method == "NS" else "None", markersize=7,
                           label=rf"${lattice}^2$") for lattice in lattices]
         fig.legend(handles=handles, title=title + r": volume $V=L^2$", loc="upper left",
@@ -150,21 +169,20 @@ def plot_charges(output):
     missing = [a for a in availability if a["points"] == 0]
     ns_lattices = sorted({p["L"] for p in points if p["method"] == "NS"})
     fig.text(.08, .105, "NS volumes included: " + ", ".join(str(lattice) for lattice in ns_lattices)
-             + ". L90 retains the existing 12-stream export.", fontsize=10)
-    fig.text(.08, .065, "L120 uses the older 12-stream/86400-proposal moment export; exact moments with errors for the newer 24-stream cohorts are missing.", fontsize=10)
+             + ". L66/L90: 24 streams each; L120: 32 streams, 172800 proposals (triangles).", fontsize=10)
+    fig.text(.08, .065, "L120 moments use the expanded high-proposal ensemble; baseline24/86400 exact moment exports remain unavailable.", fontsize=10)
     fig.text(.08, .025, r"Statistical $1\sigma$ errors: NS whole-stream bootstrap; MCMC blocked jackknife. "
              r"Second moments average the measured $Q^2$.", fontsize=10, color="0.35")
-    for extension in ("png", "pdf", "svg"):
-        fig.savefig(output / f"charge_moments.{extension}", dpi=220)
+    save_figure(fig, output, "charge_moments", dpi=220)
     plt.close(fig)
     metadata = {
         "inputs": [{"path": str(p.relative_to(REPO)), "sha256": hashlib.sha256(p.read_bytes()).hexdigest()} for p in paths],
         "points": len(points), "source_beta": .7, "theta": 0,
         "NS_error": "whole-independent-stream bootstrap",
-        "MCMC_error": "blocked jackknife; 20000 MC steps discarded, 128 measurements per block",
+        "MCMC_error": "blocked jackknife; 20000 MC steps discarded; 128-measurement blocks for L22/L38, 512 for L66/L90/L120",
         "unavailable": [a for a in availability if a["points"] == 0],
         "notes": "No second moments inferred from means. No charge values supplied by screenshot Table III.",
-        "update_status": "L120 exact charge moments remain older12/86400; new24-cohort histograms do not determine exact moments or their uncertainties. L90 unchanged12.",
+        "update_status": "Exact expanded-cohort charge moments: L66/L90 24 streams, L120 32 streams/172800 proposals. Baseline24/86400 L120 moments remain missing.",
     }
     (output / "charge_moments_provenance.json").write_text(json.dumps(metadata, indent=2) + "\n", encoding="utf-8")
     print(f"Saved charge plots and {len(points)} exported estimates to {output}")

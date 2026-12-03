@@ -1,14 +1,30 @@
 # CP³ volume and reweighting benchmark on UBELIX
 
+To expand the completed L66/L90 ensembles from **24 to 32 streams each**,
+run `bash N4_volume_benchmark/submit_L66_L90_24to32_ubelix.sh` after syncing
+the updated checkout to UBELIX. It submits eight fresh streams per volume
+and a separate dependent analysis for each. See
+[the 32-stream setup](L66_L90_32_STREAMS_20261202.md) for parameters, records
+and guarded analysis retries. This new campaign is prepared locally only.
+
+The summary figures now use the expanded L66/L90 (24 streams each) and
+L120 (32 streams, 172800 proposals) analyses. See
+[the 2026-12-02 figures and availability report](summary_figures_20261202/UPDATED_DATA_STATUS.md)
+for updated correlation lengths, susceptibilities, energies, charge moments,
+distributions, and reproduction commands. The L120 86400-proposal baseline
+remains separately marked in the canonical comparison.
+
 The user reported submission of the L66/L90 expansion to **24 streams each**
 and the L120 172800-proposal expansion to **32 streams** on 2026-11-30.
-The campaign adds 32 fresh streams, with dependent analyses **24165971**,
-**24165977** and **24165985**, respectively. See
+The campaign adds 32 fresh streams. The completed, pulled analyses are now
+**24165971** (L66), **24212058** (L90 recovery) and **24229115** (L120 recovery).
+The original L90/L120 analyses 24165977/24165985 are obsolete. See
 [the campaign guide](N4_STREAM_EXPANSION_20261130.md) and
 [submission manifest](reported_stream_expansion_jobs_20261130.tsv) for jobs,
-seeds, dependencies and records in `stream_expansion.tNmGFo`. Completion has
-not been independently checked; the submission helper should not be rerun
-to monitor this campaign.
+seeds, dependencies and records in `stream_expansion.tNmGFo`. Main and charge
+completion markers have been checked; remote accounting was not queried.
+See [the latest L120 review](../N4_L120_res/RESULTS_32_STREAMS_REVIEW_20261202.md).
+The submission helper should not be rerun to monitor this campaign.
 
 To expand the L120 doubled-proposal cohort from eight to **24 streams**, run
 `bash N4_volume_benchmark/add_L120_proposals_8to24_ubelix.sh`.

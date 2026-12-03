@@ -11,8 +11,9 @@ Obsolete analysis 24165977 was cancelled by the user. For L120, final stage
 replacement **24229114**, repeating only the final 100k from completed 200k
 parent **24165979**, and analysis **24229115**, with **afterok:24229114**.
 That analysis reuses completed **24165984**, totals 32 streams, and reuses
-MCMC **22780263**; completion has not been checked. See
-[the final-stage recovery](L120_FINAL_STAGE_RECOVERY_20261201.md).
+MCMC **22780263**. It is now pulled with completion markers checked on
+2026-12-02; see [the 32-stream review](../N4_L120_res/RESULTS_32_STREAMS_REVIEW_20261202.md)
+and [the final-stage recovery](L120_FINAL_STAGE_RECOVERY_20261201.md).
 Remote accounting has not been
 independently checked. This campaign is already
 submitted; do not rerun the submission command to monitor it.

@@ -23,6 +23,7 @@ from N4_volume_benchmark.export_charge_moments import (
 from N4_volume_benchmark.scan_depth import common_prefix, load_ns_ensemble
 from utils.cpn_io import discover_runs
 from utils.nest_sampl import NestedSamplingStream, bootstrap_nested_sampling, reweight_beta
+from N4_volume_benchmark.summary_plot_sources import OUTPUT, completed_analysis
 
 
 REPO = Path(__file__).resolve().parents[1]
@@ -183,7 +184,7 @@ def validate_histogram_rows(rows):
     return groups
 
 
-def render_distributions(rows, output, probability_floor=1e-6):
+def render_distributions(rows, output, probability_floor=1e-6, cohort_notes=None, high_lattices=()):
     if not 0 < probability_floor < 1:
         raise ValueError("Probability floor must lie between zero and one")
     groups = validate_histogram_rows(rows)
@@ -212,7 +213,7 @@ def render_distributions(rows, output, probability_floor=1e-6):
                     line_y = np.where(displayed, probability, np.nan)
                     ax.plot(centers, line_y, color=color, linewidth=1, alpha=.65)
                     ax.errorbar(centers[displayed], probability[displayed], yerr=errors[displayed],
-                                color=color, marker="o" if method == "NS" else "D", markerfacecolor="None",
+                                color=color, marker="^" if method == "NS" and lattice in high_lattices else "o" if method == "NS" else "D", markerfacecolor="None",
                                 markeredgewidth=1.2, markersize=4.5 if method == "NS" else 6.5,
                                 linestyle="None", capsize=2, zorder=3 if method == "NS" else 4)
                 ax.set(xlabel=LABELS[charge], ylabel="Probability per bin")
@@ -229,13 +230,13 @@ def render_distributions(rows, output, probability_floor=1e-6):
                 if not lattices:
                     continue
                 handles = [Line2D([], [], color=palettes[method](norm(lattice ** 2)),
-                                  marker="o" if method == "NS" else "D", markerfacecolor="None",
+                                  marker="^" if method == "NS" and lattice in high_lattices else "o" if method == "NS" else "D", markerfacecolor="None",
                                   linestyle="None", markersize=6, label=rf"${lattice}^2$") for lattice in lattices]
                 fig.legend(handles=handles, title=title + r": volume $V=L^2$", loc="upper left",
                            bbox_to_anchor=(anchor, .85), ncol=5, frameon=False, columnspacing=.9,
                            handlelength=1.1, handletextpad=.35, borderaxespad=0)
-            fig.text(.065, .085, r"Normalized bin probabilities; raw charges are binned without rounding. "
-                     r"Statistical $1\sigma$ errors: NS stream bootstrap, MCMC block jackknife.", fontsize=10)
+            fig.text(.065, .085, cohort_notes or (r"Normalized bin probabilities; raw charges are binned without rounding. "
+                     r"Statistical $1\sigma$ errors: NS stream bootstrap, MCMC block jackknife."), fontsize=10)
             fig.text(.065, .035, f"Log view displays probabilities from {probability_floor:g} to 1; zero bins and nonpositive error-bar limits are masked."
                      if scale == "log" else "Bin probabilities sum to one for every method, volume, coupling and charge definition.",
                      fontsize=10, color=".35")
@@ -325,6 +326,25 @@ def read_histograms(paths):
     return rows
 
 
+def latest_histogram_paths():
+    """Select one completed proposal ensemble per volume for volume overlays."""
+    paths = []
+    for lattice in LATTICES:
+        expanded = completed_analysis(lattice, REPO)
+        if expanded is not None:
+            folder = expanded / "charge_distributions"
+            if not (folder / "completed").is_file() or not (folder / "charge_distributions.csv").is_file():
+                raise ValueError(f"Completed expansion lacks completed distributions: {expanded}")
+            paths.append(folder / "charge_distributions.csv")
+            continue
+        parent = REPO / f"N4_L{lattice}_res/charge_distributions"
+        jobs = [p for p in parent.glob("job_*") if p.name[4:].isdigit()
+                and (p / "completed").is_file() and (p / "charge_distributions.csv").is_file()]
+        if jobs:
+            paths.append(max(jobs, key=lambda p: int(p.name[4:])) / "charge_distributions.csv")
+    return paths
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
@@ -346,26 +366,34 @@ def main():
     raw.add_argument("--output", type=Path, required=True)
     plot = commands.add_parser("plot", help="Plot copied histograms without raw simulation files")
     plot.add_argument("inputs", type=Path, nargs="*", help="CSV files; default: newest completed export for each volume")
-    plot.add_argument("--output", type=Path, default=REPO / "N4_volume_benchmark/charge_distribution_figures")
+    plot.add_argument("--output", type=Path, default=OUTPUT / "charge_distributions")
     plot.add_argument("--probability-floor", type=float, default=1e-6)
     args = parser.parse_args()
     if args.command == "plot":
         paths = args.inputs
         if not paths:
-            paths = []
-            for lattice in LATTICES:
-                parent = REPO / f"N4_L{lattice}_res/charge_distributions"
-                jobs = [p for p in parent.glob("job_*") if p.name[4:].isdigit()
-                        and (p / "completed").is_file() and (p / "charge_distributions.csv").is_file()]
-                if jobs:
-                    paths.append(max(jobs, key=lambda p: int(p.name[4:])) / "charge_distributions.csv")
+            paths = latest_histogram_paths()
         if not paths:
             parser.error("No completed histogram exports found; first run analyze on the raw scratch data")
         rows = read_histograms(paths)
-        render_distributions(rows, args.output, args.probability_floor)
+        high_lattices, notes, metadata = [], [], []
+        for path in paths:
+            meta_path = path.parent / "inputs.json"
+            meta = json.loads(meta_path.read_text(encoding="utf-8")) if meta_path.is_file() else {}
+            if meta.get("NS_streams") and meta.get("proposals"):
+                lattice = int(meta["L"])
+                notes.append(f"L{lattice}: {meta['NS_streams']} streams/{meta['proposals']} proposals")
+                if lattice == 120 and meta["proposals"] == 172800:
+                    high_lattices.append(lattice)
+            metadata.append({"path": str(path.resolve()), "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+                             "metadata_path": str(meta_path.resolve()) if meta_path.is_file() else None,
+                             "metadata_sha256": hashlib.sha256(meta_path.read_bytes()).hexdigest() if meta_path.is_file() else None,
+                             "NS_streams": meta.get("NS_streams"), "proposals": meta.get("proposals"),
+                             "MCMC_block_size_measurements": meta.get("block_size_measurements")})
+        render_distributions(rows, args.output, args.probability_floor,
+                             "; ".join(notes) + ". Statistical 1σ bin errors." if notes else None, high_lattices)
         args.output.mkdir(parents=True, exist_ok=True)
-        (args.output / "plot_inputs.json").write_text(json.dumps([
-            {"path": str(p.resolve()), "sha256": hashlib.sha256(p.read_bytes()).hexdigest()} for p in paths], indent=2) + "\n")
+        (args.output / "plot_inputs.json").write_text(json.dumps(metadata, indent=2) + "\n", encoding="utf-8")
         print(f"Plotted {len(paths)} histogram exports in {args.output}")
         return
     if args.ns and args.manifest:

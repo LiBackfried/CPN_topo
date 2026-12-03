@@ -1,12 +1,18 @@
-"""Explicit cohort metadata for the current N=4 summary figures."""
+"""Explicit cohort selection for the current N=4 summary figures."""
 
 import csv
+import json
+import math
 from pathlib import Path
 
-
 REPO = Path(__file__).resolve().parents[1]
-OUTPUT = REPO / "N4_volume_benchmark/summary_figures_20261130"
-HIGH_ROOT = REPO / "N4_L120_res/proposals172800_24streams_analysis_23615831"
+OUTPUT = REPO / "N4_volume_benchmark/summary_figures_20261202"
+UPDATED_ANALYSES = {
+    66: "N4_L66_res/streams24_p26136_analysis_24165971",
+    90: "N4_L90_res/streams24_p48600_analysis_24212058",
+    120: "N4_L120_res/streams32_p172800_analysis_24229115",
+}
+HIGH_ROOT = REPO / UPDATED_ANALYSES[120]
 HIGH_COHORT = "L120_172800"
 BASELINE_STREAMS = {22: 100, 38: 24, 66: 12, 90: 12, 120: 24}
 BASELINE_PROPOSALS = {22: 1500, 38: 8664, 66: 26136, 90: 48600, 120: 86400}
@@ -17,8 +23,33 @@ def is_high(point):
     return point.get("cohort") == HIGH_COHORT
 
 
+def save_figure(fig, output, stem, dpi=240):
+    for extension in ("png", "pdf", "svg"):
+        path = output / f"{stem}.{extension}"
+        fig.savefig(path, dpi=dpi)
+        if extension == "svg":
+            path.write_text("\n".join(line.rstrip() for line in path.read_text(encoding="utf-8").splitlines()) + "\n",
+                            encoding="utf-8", newline="\n")
+
+
+def completed_analysis(lattice, repo=None):
+    """Return the pinned, completed expansion; partial copies never replace data."""
+    base = REPO if repo is None else repo
+    root = HIGH_ROOT if lattice == 120 and repo is None else base / UPDATED_ANALYSES.get(lattice, "__absent__")
+    return root if (root / "completed").is_file() else None
+
+
+def analysis_metadata(root, lattice):
+    meta = json.loads((root / "inputs.json").read_text(encoding="utf-8"))
+    expected_proposals = 172800 if lattice == 120 else BASELINE_PROPOSALS[lattice]
+    if (meta["L"], meta["cpn_n"], meta["source_beta"], meta["theta"], meta["proposals"], meta["updates"]) != (
+            lattice, 4, .7, 0, expected_proposals, DEPTHS[lattice]):
+        raise ValueError(f"Incompatible expanded analysis: {root}")
+    return meta
+
+
 def add_high_proposal_point(points, paths, quantities):
-    """Add a separately marked beta=1 control; never pool it with the baseline."""
+    """Replace L66/L90 with expanded samples; add L120's distinct proposal cohort."""
     for point in points:
         ns = point["method"] == "NS"
         point.update(cohort="baseline" if ns else "MCMC",
@@ -26,21 +57,43 @@ def add_high_proposal_point(points, paths, quantities):
                      stochastic_proposals=BASELINE_PROPOSALS[point["L"]] if ns else "",
                      mcmc_block_size="" if ns else 128)
         point.setdefault("updates", DEPTHS[point["L"]] if ns else "")
-    source = HIGH_ROOT / "proposal_comparison/observables.csv"
-    if not (HIGH_ROOT / "completed").is_file() or not source.is_file():
-        return
-    with source.open(encoding="utf-8", newline="") as handle:
-        rows = {row["observable"]: row for row in csv.DictReader(handle) if row["subset"] == "control24"}
-    if any(key not in rows for key in quantities) or any(int(rows[key]["streams"]) != 24 for key in quantities):
-        raise ValueError("Missing 24-stream high-proposal canonical statistics")
-    template = next(p for p in points if p["method"] == "NS" and p["L"] == 120 and p["beta"] == 1.)
-    high = dict(template)
-    high.update(cohort=HIGH_COHORT, streams=24, stochastic_proposals=172800,
-                input_file=str(source.relative_to(REPO)), updates=300000)
-    mc = next(p for p in points if p["method"] == "MCMC" and p["L"] == 120)
-    for key in quantities:
-        high[key], high[f"{key}_se"] = float(rows[key]["estimate"]), float(rows[key]["bootstrap_se"])
-        mc[key], mc[f"{key}_se"] = float(rows[key]["mcmc_mean"]), float(rows[key]["mcmc_se"])
-    mc.update(input_file=str(source.relative_to(REPO)), mcmc_block_size=512)
-    points.append(high)
-    paths.extend([source, HIGH_ROOT / "proposal_comparison/inputs.json"])
+    for lattice in UPDATED_ANALYSES:
+        root = completed_analysis(lattice)
+        if root is None:
+            continue
+        meta = analysis_metadata(root, lattice)
+        source = root / "observables.csv"
+        with source.open(encoding="utf-8", newline="") as handle:
+            rows = [r for r in csv.DictReader(handle) if r["subset"] == f"full{meta['NS_streams']}"
+                    and r["observable"] in quantities]
+        expected = {(float(beta), key) for beta in meta["targets"] for key in quantities}
+        keys = [(float(r["beta"]), r["observable"]) for r in rows]
+        if len(keys) != len(expected) or set(keys) != expected or any(int(r["streams"]) != meta["NS_streams"] for r in rows):
+            raise ValueError(f"Missing or duplicate full-ensemble statistics: {source}")
+        indexed = dict(zip(keys, rows))
+        template = next(p for p in points if p["method"] == "NS" and p["L"] == lattice)
+        updated = []
+        for beta in meta["targets"]:
+            point = dict(template)
+            point.update(beta=beta, cohort=HIGH_COHORT if lattice == 120 else "baseline",
+                         streams=meta["NS_streams"], stochastic_proposals=meta["proposals"],
+                         updates=meta["updates"], input_file=str(source.relative_to(REPO)))
+            for key in quantities:
+                row = indexed[float(beta), key]
+                value, error = float(row["estimate"]), float(row["bootstrap_se"])
+                if not math.isfinite(value) or not math.isfinite(error) or error < 0:
+                    raise ValueError(f"Invalid canonical statistic: {source}")
+                point[key], point[f"{key}_se"] = value, error
+            updated.append(point)
+        if lattice != 120:
+            points[:] = [p for p in points if not (p["method"] == "NS" and p["L"] == lattice)]
+        points.extend(updated)
+        mc = next(p for p in points if p["method"] == "MCMC" and p["L"] == lattice)
+        for key in quantities:
+            row = indexed[float(meta["MCMC_beta"]), key]
+            value, error = float(row["mcmc_mean"]), float(row["mcmc_se"])
+            if not math.isfinite(value) or not math.isfinite(error) or error < 0:
+                raise ValueError(f"Invalid MCMC reference: {source}")
+            mc[key], mc[f"{key}_se"] = value, error
+        mc.update(input_file=str(source.relative_to(REPO)), mcmc_block_size=meta["block_size_measurements"])
+        paths.extend([source, root / "inputs.json"])

@@ -28,3 +28,14 @@ n4_expansion_plan() {
     esac
     total_count=$((old_count+fresh_count))
 }
+
+# Second expansion: preserve the historical plan above for existing campaigns.
+n4_32_stream_plan() {
+    n4_expansion_plan "$1" || return
+    case $L in
+        66) old_ids+=(24165967 24165969 24165970) ;;
+        90) old_ids+=(24211897 24165975 24165976) ;;
+        *) echo 'The 24-to32 expansion supports only L=66,90.' >&2; return 1 ;;
+    esac
+    old_count=24 fresh_count=8 batches=2 total_count=32
+}

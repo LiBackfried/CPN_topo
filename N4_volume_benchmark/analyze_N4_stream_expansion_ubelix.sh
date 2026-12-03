@@ -10,11 +10,18 @@
 #SBATCH --no-requeue
 set -euo pipefail
 fail() { echo "$*" >&2; exit 1; }
-[[ $# -ge 3 && ${SLURM_JOB_ID:-} =~ ^[0-9]+$ && ${SLURM_NTASKS:-} == 1 && ${SLURM_CPUS_PER_TASK:-} == 1 ]] || fail 'Submit with sbatch: L FRESH_LEAF_IDS...'
+[[ $# -ge 3 && ${SLURM_JOB_ID:-} =~ ^[0-9]+$ && ${SLURM_NTASKS:-} == 1 && ${SLURM_CPUS_PER_TASK:-} == 1 ]] || fail 'Submit with sbatch: [--to32] L FRESH_LEAF_IDS...'
 repo=$(git -C "${SLURM_SUBMIT_DIR:?Submit from CPN_topo.}" rev-parse --show-toplevel)
 cd "$repo"
 source N4_volume_benchmark/n4_stream_expansion_plan.sh
-n4_expansion_plan "$1"; shift
+analysis_seed=20261130
+if [[ $1 == --to32 ]]; then
+    shift; [[ $# -ge 3 ]] || fail 'Expected --to32 L FRESH_LEAF_IDS...'
+    n4_32_stream_plan "$1"; analysis_seed=20261202
+else
+    n4_expansion_plan "$1"
+fi
+shift
 [[ $# == "$batches" ]] || fail "Expected $batches fresh four-stream leaf IDs for L$L"
 scratch=${NS_SCRATCH:-/scratch/network/users/lb25v444/out_data}
 [[ $scratch == /* ]] || fail 'NS_SCRATCH must be absolute.'
@@ -43,6 +50,6 @@ srun --export=ALL --ntasks=1 --cpus-per-task=1 "$python_exec" -u N4_volume_bench
     --old "${old[@]}" --fresh "${fresh[@]}" --mcmc "$mc" --output "$output" \
     --lattice "$L" --proposals "$proposals" --updates "$depth" --expected-old "$old_count" --expected-fresh "$fresh_count" \
     --reference-beta "$reference_beta" --targets "${targets[@]}" --depths "${depths[@]}" \
-    --bootstrap 200 --joint-draws 1000 --stream-orderings 4 --subset-counts "${counts[@]}" --seed 20261130
+    --bootstrap 200 --joint-draws 1000 --stream-orderings 4 --subset-counts "${counts[@]}" --seed "$analysis_seed"
 git rev-parse HEAD > "$output/git_revision.txt"
 echo "Completed L$L expanded-stream analysis: $output"

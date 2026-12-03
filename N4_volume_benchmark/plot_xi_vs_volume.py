@@ -85,7 +85,7 @@ def plot_volume(output):
     output.mkdir(parents=True, exist_ok=True)
     exported = [{"method": p["method"], "L": p["L"], "V": p["L"] ** 2, "beta": p["beta"],
                  "xi_L": p["xi_L"], "xi_L_se": p["xi_L_se"],
-                 "status": "plotted" if np.isfinite(p["xi_L"]) else "undefined_xi_omitted",
+                 "status": "plotted" if np.isfinite(p["xi_L"]) else "unresolved_xi_omitted",
                  "cohort": p.get("cohort", "Table III"),
                  "streams": p.get("streams", ""), "stochastic_proposals": p.get("stochastic_proposals", ""),
                  "input_file": p["input_file"]} for p in all_points]
@@ -106,7 +106,7 @@ def plot_volume(output):
         ax.set_title(rf"$\beta={beta:.2f}$", fontsize=13)
         missing = [str(p["L"]) for p in group if p["method"] == "NS" and not np.isfinite(p["xi_L"])]
         if missing:
-            ax.text(.04, .97, "Undefined: L=" + ", ".join(missing), transform=ax.transAxes,
+            ax.text(.04, .97, "Unresolved: L=" + ", ".join(missing), transform=ax.transAxes,
                     va="top", fontsize=8, color=".35")
             lower, upper = ax.get_ylim()
             ax.set_ylim(lower, upper + .12 * (upper - lower))
@@ -124,7 +124,7 @@ def plot_volume(output):
     fig.text(.52, .918, r"NS source $\beta_0=0.70$, $\theta=0$; direct MCMC and matching Table III points", ha="center", fontsize=11)
     fig.text(.06, .065, r"Statistical $1\sigma$ errors; $\sigma_\xi=\sigma_{\xi^2}/(2\xi)$. "
              "Volume axis is logarithmic; panels use separate vertical scales.", fontsize=10)
-    fig.text(.06, .025, r"NS lines join baseline cohorts; L120 triangle is the separate 24-stream, 172800-proposal result at $\beta=1$. Undefined roots omitted.",
+    fig.text(.06, .025, r"L66/L90: 24 streams. L120 triangles: separate 32-stream, 172800-proposal cohort. Derived roots omitted if $\xi_L^2-\sigma_{\xi^2}\leq0$.",
              fontsize=10, color=".35")
     save_figure(fig, output, "xi_L_vs_volume")
 
@@ -145,7 +145,7 @@ def plot_volume(output):
         fig.legend(handles=legend_handles(method, palettes, norm), title=("Nested sampling" if method == "NS" else method),
                    loc="upper left", bbox_to_anchor=(anchor, .85), ncol=3 if method == "NS" else 5, frameon=False,
                    handlelength=1, columnspacing=.7, handletextpad=.3, fontsize=9, borderaxespad=0)
-    fig.text(.08, .07, r"L120 circle: baseline24/86400 proposals; triangle: high-proposal24/172800. "
+    fig.text(.08, .07, r"L120 circle: baseline24/86400 proposals; triangle: high-proposal32/172800. "
              r"The $L=38$ MCMC reference is at $\beta=1.00$ and is absent here.", fontsize=10)
     save_figure(fig, output, "xi_L_vs_volume_table_targets")
 

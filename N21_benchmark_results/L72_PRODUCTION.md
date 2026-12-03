@@ -49,6 +49,33 @@ working directory and a seed derived from its Slurm job ID and task
 index. The driver prints the campaign path, job IDs, results directory
 and `sacct` command. The job files request completion and failure email.
 
+## Expand the completed 24 streams to 32
+
+Sync the updated production launcher, analysis worker and summarizer to
+UBELIX. From the checkout, run:
+
+```bash
+cd /storage/homefs/lb25v444/cpn_nestsampl/CPN_topo
+bash N21_L72_ubelix_benchmark/submit_production_ubelix.sh expand
+```
+
+This reads the original production campaign on scratch and verifies
+its snapshot checksums and the six completed job directories. The
+expansion uses that snapshot's executable, simulation worker, and
+input template. Slurm starts two fresh four-stream jobs using the same
+20,000-cycle warmup, 2,048-cycle spacing, four overrelaxation sweeps,
+31,000 proposals per update, and 5,000 updates per stream. Seeds derive
+from the new Slurm job IDs and task indices.
+
+The dependent analysis reads all 32 streams from their two scratch
+campaigns. It writes the pooled depth scan, whole-stream bootstrap
+errors, and charge-versus-depth plots to a new
+`production_<analysis_job_id>/` directory. It also writes
+`fresh8_depth.csv` for a separate comparison with the archived
+24-stream estimates and saves the original and new job manifests.
+The launcher accepts the original scratch campaign path as an
+optional argument after `expand`. Raw streams stay on scratch.
+
 ## Reported UBELIX submission
 
 The submission output records six simulation jobs with four streams each.

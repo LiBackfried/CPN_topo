@@ -33,12 +33,24 @@ python_bin=$(type -P python3 || type -P python)
 "$python_bin" -c 'import numpy, scipy, matplotlib'
 step=(srun --input=none --export=ALL --ntasks=1 --cpus-per-task=1 "$python_bin")
 "${step[@]}" "$snapshot/summarize.py" "$campaign" "$output" --long-prior
-mapfile -t runs < <(awk -F '\t' 'NR>1 { print $5 }' "$campaign/jobs.tsv")
-"${step[@]}" "$snapshot/N4_volume_benchmark/scan_depth.py" "${runs[@]}" \
-    --cpn-n 21 --source-beta 0.60 --targets 0.60 0.61 --updates 2000 3500 5000 \
-    --cooling-step 25 --topology-observables --bootstrap 500 --seed 20261124 \
-    > "$output/depth.csv"
-[[ -s $output/depth.csv ]]
+mapfile -t fresh_runs < <(awk -F '\t' 'NR>1 { print $5 }' "$campaign/jobs.tsv")
+runs=("${fresh_runs[@]}")
+if [[ -f $campaign/baseline_campaign.txt ]]; then
+    mapfile -t old_runs < <(awk -F '\t' 'NR>1 { print $5 }' "$campaign/baseline_jobs.tsv")
+    runs=("${old_runs[@]}" "${fresh_runs[@]}")
+fi
+scan_depth() {
+    local dest=$1
+    shift
+    "${step[@]}" "$snapshot/N4_volume_benchmark/scan_depth.py" "$@" \
+        --cpn-n 21 --source-beta 0.60 --targets 0.60 0.61 --updates 2000 3500 5000 \
+        --cooling-step 25 --topology-observables --bootstrap 500 --seed 20261124 > "$dest"
+    [[ -s $dest ]]
+}
+scan_depth "$output/depth.csv" "${runs[@]}"
+if [[ -f $campaign/baseline_campaign.txt ]]; then
+    scan_depth "$output/fresh8_depth.csv" "${fresh_runs[@]}"
+fi
 "${step[@]}" "$snapshot/N4_volume_benchmark/plot_L120_charge_evolution.py" analyze \
     --ns "${runs[@]}" --cpn-n 21 --lattice 72 --proposals 31000 --updates 5000 \
     --source-beta 0.60 --target-beta 0.61 --cooling-step 25 --output "$plot_export"
@@ -48,7 +60,13 @@ cp "$plot_export/inputs.json" "$output/charge_depth/inputs.json"
 cp "$plot_export/selected/inputs.json" "$output/charge_depth/cohort.json"
 cp "$plot_export/selected/"*.png "$plot_export/selected/"*.pdf "$output/charge_depth/"
 printf '%s\n' "$plot_export" > "$output/charge_depth/scratch_export.txt"
-cp "$campaign/jobs.tsv" "$output/"
+if [[ -f $campaign/baseline_campaign.txt ]]; then
+    cp "$campaign/"{baseline_campaign.txt,baseline_jobs.tsv} "$output/"
+    cp "$campaign/jobs.tsv" "$output/fresh_jobs.tsv"
+    awk 'FNR==1 && NR!=1 {next} {print}' "$campaign/baseline_jobs.tsv" "$campaign/jobs.tsv" > "$output/jobs.tsv"
+else
+    cp "$campaign/jobs.tsv" "$output/"
+fi
 cp "$snapshot/"{executable.sha256,scripts.sha256} "$output/"
 if [[ -f $snapshot/build_info.txt ]]; then cp "$snapshot/build_info.txt" "$output/"; fi
 touch "$output/completed"

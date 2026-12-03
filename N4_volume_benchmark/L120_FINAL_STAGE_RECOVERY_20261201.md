@@ -15,9 +15,12 @@ The user reported successful recovery submissions on **2026-12-01**
 | Repeat failed final 100k stage | **24229114** | Four inherited streams, parent **24165979** at 200k |
 | Replacement 32-stream analysis | **24229115** | Replacement **24229114**, completed **24165984**, old24; **afterok:24229114** |
 
-MCMC reference is **22780263**. Expected analysis output is
-`N4_L120_res/streams32_p172800_analysis_24229115/`. Completion and remote
-accounting have not been independently checked. The
+MCMC reference is **22780263**. Analysis output is now pulled under
+`N4_L120_res/streams32_p172800_analysis_24229115/`, with main and charge-export
+completion markers checked on **2026-12-02**. See
+[the results review](../N4_L120_res/RESULTS_32_STREAMS_REVIEW_20261202.md).
+The copied recovery record also confirms cancellation of obsolete 24165985.
+Raw scratch histories and remote accounting were not independently queried. The
 [recovery manifest](../N4_L120_res/reported_recovery_jobs_20261201.tsv)
 records the accepted IDs, inherited seeds, depth, inputs, dependency and paths.
 The user-reported records path is:

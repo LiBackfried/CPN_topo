@@ -11,13 +11,14 @@ reusing MCMC **22780263**. Its only scheduler dependency is
 
 Recovery records/logs are under
 `N4_volume_benchmark/stream_expansion.tNmGFo/L120_nodefail_24165980_recovery/`.
-Expected output: `N4_L120_res/streams32_p172800_analysis_24229115/`.
-Submissions are user-reported; completion has not been checked. See the
+The [32-stream analysis outputs](streams32_p172800_analysis_24229115/)
+have a local completion marker and 32 distinct seeds. See the
 [recovery manifest](reported_recovery_jobs_20261201.tsv),
 [accounting record](reported_stream_expansion_status_20261201.tsv), and
 [recovery guide](../N4_volume_benchmark/L120_FINAL_STAGE_RECOVERY_20261201.md).
-The completed 24-stream results below remain the latest reviewed
-doubled-proposal cohort.
+The [32-stream results review](RESULTS_32_STREAMS_REVIEW_20261202.md)
+includes the pooled comparison and the conditional correlator
+discrepancy in the fresh eight streams.
 
 On 2026-11-30 the user reported submission of the
 [stream expansion](../N4_volume_benchmark/N4_STREAM_EXPANSION_20261130.md):

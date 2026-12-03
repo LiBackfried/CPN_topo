@@ -37,6 +37,11 @@ def write_csv(path, rows):
         writer.writerows(rows)
 
 
+def read_manifest(path):
+    with path.open(newline="") as file:
+        return list(csv.DictReader(file, delimiter="\t"))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("campaign", type=Path)
@@ -45,24 +50,33 @@ def main():
     parser.add_argument("--long-prior", action="store_true")
     args = parser.parse_args()
     campaign = args.campaign.resolve()
-    with (campaign / "jobs.tsv").open(newline="") as file:
-        manifest = list(csv.DictReader(file, delimiter="\t"))
+    manifest = read_manifest(campaign / "jobs.tsv")
+    jobs = [(campaign, job) for job in manifest]
     if args.long_prior:
         streams, warmup, spacing = 4, 20000, 2048
         require(not args.compare_observables, "The long-prior campaign has one proposal count")
-        require(len(manifest) == len({job["job_id"] for job in manifest}) == 6 and
+        baseline_file = campaign / "baseline_campaign.txt"
+        if baseline_file.is_file():
+            baseline = Path(baseline_file.read_text().strip()).resolve()
+            original = read_manifest(campaign / "baseline_jobs.tsv")
+            require(baseline != campaign and len(original) == 6 and len(manifest) == 2,
+                    "Expected six original four-stream jobs and two additional four-stream jobs")
+            jobs = [(baseline, job) for job in original] + jobs
+        else:
+            require(len(manifest) == 6, "Expected the six original four-stream production jobs")
+        require(len({job["job_id"] for _, job in jobs}) == len(jobs) and
                 all(job["proposals"] == "31000" and job["updates"] == "5000" and
-                    int(job["seed_base"]) == 300000000 + 4 * int(job["job_id"]) for job in manifest),
-                "Expected six distinct 5000-update jobs with 31000 proposals and job-specific seeds")
+                    int(job["seed_base"]) == 300000000 + 4 * int(job["job_id"]) for _, job in jobs),
+                "Expected distinct 5000-update jobs with 31000 proposals and job-specific seeds")
     else:
         streams, warmup, spacing = 10, 20, 8
         require(len(manifest) == 2 and {int(row["proposals"]) for row in manifest} == {15500, 31000},
                 "Expected two proposal-count arms")
         require(len({row["updates"] for row in manifest}) == 1, "Both arms must use the same depth")
     timings, seeds = [], set()
-    for job in manifest:
+    for job_campaign, job in jobs:
         root = Path(job["job_directory"]).resolve()
-        require(root.parent == campaign and root.name == f"job_{job['job_id']}", "Unexpected job directory")
+        require(root.parent == job_campaign and root.name == f"job_{job['job_id']}", "Unexpected job directory")
         require((root / "completed").is_file(), f"Job incomplete: {root}")
         require({p.name for p in root.glob("run_*") if p.is_dir()} == {f"run_{i}" for i in range(streams)},
                 f"Expected {streams} streams: {root}")

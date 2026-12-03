@@ -1,5 +1,13 @@
 # L66 campaign and analysis outputs
 
+An expansion from **24 to 32 streams** is prepared locally (2026-12-02):
+eight fresh streams at 26136 proposals/update and 110000 updates, followed
+by a dependent old24/fresh8/full32 analysis reusing MCMC 22587511.
+Submit both L66/L90 expansions with
+`bash N4_volume_benchmark/submit_L66_L90_24to32_ubelix.sh`.
+See [the 32-stream setup](../N4_volume_benchmark/L66_L90_32_STREAMS_20261202.md).
+No new submission has been made from this checkout.
+
 The **24-stream analysis 24165971 is pulled and complete** (checked
 2026-12-01). At beta=0.9, xi²=29.50 ± 2.13 agrees with direct MCMC
 29.82 ± 0.81; the NS error is about 23% smaller than old12. Action and

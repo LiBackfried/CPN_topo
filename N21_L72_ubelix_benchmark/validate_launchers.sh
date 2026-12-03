@@ -247,3 +247,48 @@ production_output="$project/N21_benchmark_results/production_$production_analysi
 grep -q -- '--targets 0.60 0.61 --updates 2000 3500 5000 --cooling-step 25' "$MOCK_ANALYSIS"
 grep -q -- '--cpn-n 21 --lattice 72 --proposals 31000 --updates 5000 --source-beta 0.60 --target-beta 0.61 --cooling-step 25' "$MOCK_ANALYSIS"
 echo 'PASS: 24 long-prior streams, dependent reweighting and worktree charge plots (mock Slurm).'
+
+# Expanding the completed cohort uses its saved binary, template and worker.
+printf '\n# checkout executable changed after production\n' >> "$project/cpn_ns_N21"
+printf '\n# checkout template changed after production\n' >> "$project/N21_L72_ubelix_benchmark/input.template"
+original_manifest_hash=$(sha256sum "$production/jobs.tsv")
+count=$(wc -l < "$MOCK_RECORD")
+bash N21_L72_ubelix_benchmark/submit_production_ubelix.sh expand "$production" > "$work/expansion.log"
+expansion=$(sed -n 's/^Campaign: //p' "$work/expansion.log")
+expansion_analysis=$(<"$expansion/analysis_job_id.txt")
+[[ $(wc -l < "$MOCK_RECORD") == "$((count+3))" ]]
+[[ $(wc -l < "$expansion/jobs.tsv") == 3 ]]
+[[ $(<"$expansion/baseline_campaign.txt") == "$production" ]]
+for file in cpn_ns_N21 input.template run_ubelix.sh; do
+    cmp "$expansion/snapshot/$file" "$production/snapshot/$file"
+done
+new_dependencies=$(awk -F '\t' 'NR>1 {printf ":%s", $4}' "$expansion/jobs.tsv")
+grep -F -- "--dependency=afterok$new_dependencies" "$MOCK_RECORD" |
+    grep -Fq "$expansion/snapshot/analyze_production_ubelix.sh"
+while IFS=$'\t' read -r proposals steps seeds job path; do
+    [[ $proposals == proposals ]] && continue
+    SLURM_JOB_ID=$job SLURM_NTASKS=4 bash "$expansion/snapshot/run_ubelix.sh" \
+        "$proposals" "$steps" auto "$expansion" long-prior > /dev/null
+done < "$expansion/jobs.tsv"
+all_configs=("$production"/job_*/run_*/input.conf "$expansion"/job_*/run_*/input.conf)
+[[ ${#all_configs[@]} == 32 ]]
+[[ $(awk '$1=="rng_seed" {print $2}' "${all_configs[@]}" | sort -u | wc -l) == 32 ]]
+SLURM_JOB_ID=$expansion_analysis SLURM_NTASKS=1 \
+    bash "$expansion/snapshot/analyze_production_ubelix.sh" "$expansion" < /dev/null
+expansion_output="$project/N21_benchmark_results/production_$expansion_analysis"
+[[ -f $expansion_output/completed && $(wc -l < "$expansion_output/timings.csv") == 33 ]]
+[[ $(wc -l < "$expansion_output/jobs.tsv") == 9 && -s $expansion_output/fresh8_depth.csv ]]
+[[ $(sha256sum "$production/jobs.tsv") == "$original_manifest_hash" ]]
+awk -v p="$production" -v e="$expansion" '
+    index($0,e "/snapshot/N4_volume_benchmark/scan_depth.py ") {
+        old=0; fresh=0
+        for (i=1; i<=NF; i++) {
+            if (index($i,p "/job_")==1) old++
+            if (index($i,e "/job_")==1) fresh++
+        }
+        if (old==6 && fresh==2) combined++
+        if (old==0 && fresh==2) fresh_only++
+    }
+    END {exit !(combined==1 && fresh_only==1)}
+' "$MOCK_ANALYSIS"
+echo 'PASS: eight new streams, saved executable reuse, 32 distinct seeds, pooled and fresh analyses (mock Slurm).'

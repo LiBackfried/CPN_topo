@@ -122,7 +122,7 @@ def plot_energy(output):
                    columnspacing=1.0, handletextpad=.4, borderaxespad=0)
     fig.text(.08, .085, r"Normalization: $E=2\epsilon$, $H=NVE=2NV\epsilon$, $N=4$. "
              r"The dimensionless action is $S_\beta=\beta H$.", fontsize=10)
-    fig.text(.08, .035, r"L120 circles: baseline24/86400 proposals; triangles: high-proposal24/172800 ($\beta=1$ only). Statistical $1\sigma$ errors.",
+    fig.text(.08, .035, r"L66/L90: 24 streams. L120 circles: 24 streams/86400 proposals; triangles: 32 streams/172800. Statistical $1\sigma$ errors.",
              fontsize=10, color=".35")
     for extension in ("png", "pdf", "svg"):
         path = output / f"energy_summary.{extension}"
@@ -138,7 +138,7 @@ def plot_energy(output):
         "extensive_energy_display_scale": 1e-4, "CSV_values": "unscaled",
         "uncertainty": "The same exact multiplicative factors applied to the saved statistical errors",
         "NS_error": "whole-independent-stream bootstrap",
-        "MCMC_error": "blocked jackknife, 20000-step burn-in; 128-measurement blocks except latest L120 uses 512",
+        "MCMC_error": "blocked jackknife, 20000-step burn-in; 128-measurement blocks for L22/L38, 512 for L66/L90/L120",
         "style": "Open circles/Blues for NS; open diamonds/Oranges for MCMC; gradients track volume",
     }
     (output / "energy_provenance.json").write_text(json.dumps(metadata, indent=2) + "\n", encoding="utf-8")

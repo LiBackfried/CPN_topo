@@ -1,39 +1,38 @@
 # N=4 dataset inventory
 
-Updated: 2026-11-18. All lattice sizes below mean a two-dimensional `L x L`
+Updated: 2026-12-02. All lattice sizes below mean a two-dimensional `L x L`
 lattice in the CP^3 model (`N=4`). This inventory combines saved local results,
 launchers, and previous chats. It records historical production evidence;
 current UBELIX file availability and Slurm state were not checked remotely.
 Unknown job IDs are left explicit.
 
-The completed seven-beta L22/L38/L66 analysis is now copied to
-`N4_L66_res/volume_scan.T1n611/`: analysis jobs `22622025`, `22622026`,
-`22622027`, and combined comparison `22622028`. It uses 100 selected L22
-streams, 24 L38 streams at 8,664 proposals/update, and 12 L66 streams at
-26,136 proposals/update. All seven requested betas and three direct MCMC
-references are present. The copied comparison identifies the previously
-unknown L22 MCMC job as **21347214**. See the adjacent `RESULTS_REVIEW.md`
-for numerical checks and limitations. Remote Slurm state was not queried.
+The latest copied expansion analyses are **24165971 (L66, 24 streams)**,
+**24212058 (L90, 24 streams)**, and **24229115 (L120, 32 streams at 172,800
+proposals/update)**. Each has a local completion marker, saved inputs, and a
+stream inventory with the stated number of distinct seeds. L120 also retains
+a separate 24-stream ensemble at 86,400 proposals/update. Successful recovery
+jobs replace failed stages and do not add independent streams.
 
 ## Overview
 
 | Dataset | L | Simulation beta | Independent streams/chains | Length per stream/chain | UBELIX simulation job IDs | Evidence/status |
 | --- | ---: | ---: | ---: | --- | --- | --- |
 | Main NS production, grown from 10 to 800 streams | 22 | 0.7 | 800 | 50,000 NS updates | 32 jobs, listed below | Produced; saved analyses cover all 800 streams |
-| Original NS depth study | 38 | 0.7 | 4 | 35,000 cumulative NS updates | `22097065`, `22118868`, `22119560`, `22120845`; earlier pilot ID unknown | Produced; these are successive segments of the same four streams |
-| Fresh NS, 4,332 stochastic proposals/update | 38 | 0.7 | 12 | 35,000 NS updates | `22133588`, `22133589`, `22133590` | Produced; four streams per job |
-| NS with doubled proposals, 8,664/update | 38 | 0.7 | 12 | 35,000 NS updates | `22320950`, `22320951`, `22320952` | Produced; four streams per job |
-| Additional NS with doubled proposals, 8,664/update | 38 | 0.7 | 12 | 35,000 NS updates | `22583507`, `22583508`, `22583509` | Produced; combined 24-stream analysis copied in `volume_scan.T1n611` |
-| Direct MCMC reference | 38 | 1.0 | 3 | 1,000,000 MC steps = 100,000 measurements | `22121710` | Produced; saved MCMC analyses available |
-| L66 NS, 26,136 proposals/update | 66 | 0.7 | 12 | 110,000 NS updates | `22587433`, `22587434`, `22587435` | Produced; copied campaign and seven-beta analyses available |
-| L66 direct MCMC reference | 66 | 0.9 | 3 | 1,000,000 MC steps = 100,000 measurements | `22587511` | Produced; copied MCMC binning and matched comparisons available |
+| NS, 4,332 proposals/update | 38 | 0.7 | 16 | 35,000 NS updates | Leaves `22120845`, `22133588`, `22133589`, `22133590` | Produced; original four + twelve fresh streams |
+| NS, 8,664 proposals/update | 38 | 0.7 | 24 | 35,000 NS updates | `22320950`-`22320952`, `22583507`-`22583509` | Produced; two independent twelve-stream cohorts |
+| NS, 12,996 proposals/update | 38 | 0.7 | 12 | 35,000 NS updates | `22587309`, `22587310`, `22587311` | Produced; completed analysis `22587312` |
+| NS, 26,136 proposals/update | 66 | 0.7 | 24 | 110,000 NS updates | `22587433`-`22587435`, `24165967`, `24165969`, `24165970` | Produced; completed expansion analysis `24165971` |
+| NS, 48,600 proposals/update | 90 | 0.7 | 24 | 210,000 NS updates | Leaves `22810844`-`22810846`, `24211897`, `24165975`, `24165976` | Produced; completed recovered analysis `24212058` |
+| NS, 86,400 proposals/update | 120 | 0.7 | 24 | 300,000 NS updates | Leaves `22885157`, `22904262`, `22904264`, `23350703`, `23350705`, `23350707` | Produced; baseline ensemble, analysis `23350708` |
+| NS, 172,800 proposals/update | 120 | 0.7 | 32 | 300,000 NS updates | Eight leaves listed in L120 section | Produced; completed recovered analysis `24229115` |
+| Direct MCMC references | 22, 38, 66, 90, 120 | 0.7, 1.0, 0.9, 0.95, 1.0 respectively | 3 per L | L22: 1,000,000 measurements/chain; others: 100,000 | `21347214`, `22121710`, `22587511`, `22635137`, `22780263` | Produced; individual settings and paths below |
+| Hot/cold source-initialization MC pilots | 120 | 0.7 | 4 | 10,000 MC cycles | `23502233` | Produced; completed pilot analysis `23502234` |
 | NS timing campaign, original and optimized code | 22, 38 | 0.7 | 4 per job | 200 and 2,000 NS updates | Successful campaign IDs not recovered | Completed timing report available |
-| NS timing campaign, optimized code | 66, 90, 120 | 0.7 | 4 per job | 200 and 2,000 NS updates | Successful campaign IDs not recovered | Timing pilots produced; distinct from the newly submitted L66 campaign |
-| Regular MCMC production | 22 | 0.7 | 3 | 10,000,000 MC steps = 1,000,000 measurements | `21347214` | Produced; identified and analyzed by comparison job `22622028` |
+| NS timing campaign, optimized code | 66, 90, 120 | 0.7 | 4 per job | 200 and 2,000 NS updates | Successful campaign IDs not recovered | Produced; timing pilots are distinct from physics production |
 
 NS production uses 50 live points per stream. The L=22 production has 1,500
 stochastic proposals per NS update; the original and fresh L=38 streams have
-4,332, and the doubled-proposal ensemble has 8,664. Production families above
+4,332; the additional L38 ensembles have 8,664 and 12,996. Production families above
 use theta=0. Reweighting target betas are analysis settings, not additional
 independently generated datasets.
 
@@ -148,64 +147,133 @@ and `L38_depth_combined16.csv` also remain in the checkout root.
 | 38 | Fresh, 4,332 proposals/update | `22133588`, `22133589`, `22133590` | 12 | `N4_L38_res/L38_depth_fresh12.csv` |
 | 38 | Original four + fresh twelve, 4,332 proposals/update | `22120845` plus the three IDs above | 16 total, overlapping the preceding datasets | `N4_L38_res/L38_depth_combined16.csv`, `L38_correlators_combined16.csv` |
 | 38 | Fresh, 8,664 proposals/update | `22320950`, `22320951`, `22320952` | 12 | `N4_L38_res/L38_depth_2xstoc12.csv` |
-| 38 | Additional fresh, 8,664 proposals/update | `22583507`, `22583508`, `22583509` | 12 submitted | Dependent analysis job `22583510`; outputs expected under `N4_L38_res/extra8664.m3YXfE/` |
+| 38 | Additional fresh, 8,664 proposals/update | `22583507`, `22583508`, `22583509` | 12 | Completed analysis `22583510` in `N4_L38_res/extra8664.m3YXfE/` |
+| 38 | Fresh, 12,996 proposals/update | `22587309`, `22587310`, `22587311` | 12 | Completed analysis `22587312` in `N4_L38_res/stoc12996.pXcxr0/` |
 
-The produced streams reached 35,000 updates each. Baseline-proposal scans cover
-target beta 0.8, 0.9, and 1.0; the doubled-proposal export covers target beta
-1.0. There are 28 independent L=38 NS streams in total: 4 original + 12 fresh
-at 4,332 proposals, and 12 fresh at 8,664 proposals. Continuations and pooled
-analyses do not add independent streams.
+All produced streams reached 35,000 updates each. There are **52 independent
+L38 NS streams** across three separate proposal settings: 16 at 4,332,
+24 at 8,664, and 12 at 12,996 proposals/update. Continuations and pooled
+analyses do not add independent streams. Each new job contains `run_0`-`run_3`.
 
-On 2026-11-18 the user confirmed submission of twelve additional independent
-streams in jobs `22583507`, `22583508`, and `22583509`, each requesting
-35,000 updates at 8,664 proposals per NS update. Their simulation data paths
-are `job_<ID>/run_<0..3>/` under the common UBELIX base above. If all twelve
-complete, the doubled-proposal pool will contain 24 streams and the total
-across both L=38 proposal settings will be 40 independent streams.
+`extra8664.m3YXfE/` has a completion marker and depth exports for the new12,
+previous12, pooled24, and baseline16 ensembles. `stoc12996.pXcxr0/` also has a
+completion marker, its three-job manifest, and separate depth exports for
+12,996-proposal new12, 8,664-proposal pooled24, and baseline16. These scans
+cover targets 0.8, 0.9, and 1.0. The seven-beta export for all 24 streams at
+8,664 proposals is in `N4_L66_res/volume_scan.T1n611/L38/`.
 
-Analysis job `22583510` was submitted with an `afterok` dependency on all
-three new simulation jobs. It analyzes the new twelve, previous twelve,
-combined 24 doubled-proposal streams, baseline sixteen streams, and direct
-MCMC reference. Its analysis and submission records are saved in the Git
-checkout at:
+The saved action-bin comparisons under `N4_L38_res/` reuse these streams and
+MCMC job `22121710`; different bin counts do not define new simulations.
+
+## L=66: 24-stream production
+
+All streams use source beta=0.7, 50 live points, 26,136 proposals/update,
+and 110,000 NS updates. Each job has four streams.
+
+| L | Cohort | UBELIX simulation job IDs | Streams | Completed analysis |
+| ---: | --- | --- | ---: | --- |
+| 66 | Original | `22587433`, `22587434`, `22587435` | 12 | `22587436`; copied `N4_L66_res/campaign.HP4pX0/` and `comparison_22587511/` |
+| 66 | Additional | `24165967`, `24165969`, `24165970` | 12 | `24165971`, including original12 and combined24 |
+
+The latest output is `N4_L66_res/streams24_p26136_analysis_24165971/`.
+Its completion marker, inputs and `streams.csv` confirm 24 distinct seeds.
+Targets are 0.70, 0.75, 0.80, 0.85, 0.90, 0.95, 1.00. The original twelve
+also have the earlier seven-beta analysis `22622027`. MCMC reference:
+`22587511` at beta=0.9.
+
+## L=90: 24-stream production
+
+All streams use source beta=0.7, 50 live points, 48,600 proposals/update,
+and 210,000 NS updates at final depth.
+
+| L | Cohort or segment | Simulation job history | Independent streams represented |
+| ---: | --- | --- | ---: |
+| 90 | Original depth study | `22635195` (80k) -> `22779059` (140k) -> `22810844` (210k) | 4 |
+| 90 | Two additional fresh batches | `22810845`, `22810846` (210k each) | 8 |
+| 90 | Latest fresh batches | `24211897`, `24165975`, `24165976` (210k each) | 12 |
+
+`24211897` replaces node-failed `24165974` using the same intended four
+seeds; count this batch once. Obsolete analysis `24165977` was cancelled.
+The recovered combined24 analysis is **24212058**, copied with a completion
+marker and 24 distinct seeds to
+`N4_L90_res/streams24_p48600_analysis_24212058/`. Targets are 0.90, 0.95,
+1.00; MCMC reference is `22635137` at beta=0.95.
+
+Earlier completed screening analyses are `22779028` (80k), `22803861`
+(140k), and `22810847` (original12 at 210k). The 12-stream robustness
+analysis `22974797` reuses those original streams.
+
+## L=120: separate 86,400- and 172,800-proposal ensembles
+
+Both ensembles use source beta=0.7, theta=0, 50 live points and 300,000 NS
+updates per stream. The lower-proposal ensemble has **24 streams**; the
+higher-proposal ensemble has **32 streams**. Keep the ensembles separate
+when comparing proposal counts. Within each table, all rows represent
+four streams; arrows denote successive segments of the same streams.
+
+### 86,400 proposals/update: 24 streams
+
+| L | Four-stream batch | UBELIX simulation job history | Final depth |
+| ---: | --- | --- | ---: |
+| 120 | Original | `22780262` (120k) -> `22860149` (240k) -> `22885157` (300k) | 300,000 |
+| 120 | Additional batch 1 | `22904261` (150k) -> `22904262` (300k) | 300,000 |
+| 120 | Additional batch 2 | `22904263` (150k) -> `22904264` (300k) | 300,000 |
+| 120 | Additional batch 3 | `23350702` (150k) -> `23350703` (300k) | 300,000 |
+| 120 | Additional batch 4 | `23350704` (150k) -> `23350705` (300k) | 300,000 |
+| 120 | Additional batch 5 | `23350706` (150k) -> `23350707` (300k) | 300,000 |
+
+Completed analyses: `22780264` (original4 at 120k), `22860160` (original4
+at 240k), `22885274` (original4 at 300k), `22904265` (original12 at 300k),
+and **23350708** (combined24 at 300k). The latest baseline output is
+`N4_L120_res/combined24x300_analysis_23350708/`; the baseline24 input paths
+are also recorded in the later proposal-comparison exports.
+
+### 172,800 proposals/update: 32 streams
+
+| L | Four-stream batch | UBELIX simulation job history | Final depth |
+| ---: | --- | --- | ---: |
+| 120 | Initial control batch 1 | `23502235` (100k) -> `23502236` (200k) -> `23502237` (300k) | 300,000 |
+| 120 | Initial control batch 2 | `23502238` (100k) -> `23502239` (200k) -> `23502240` (300k) | 300,000 |
+| 120 | Expansion batch 1 | `23615819` (100k) -> `23615820` (200k) -> `23615821` (300k) | 300,000 |
+| 120 | Expansion batch 2 | `23615822` (100k) -> `23615823` (200k) -> `23615824` (300k) | 300,000 |
+| 120 | Expansion batch 3 | `23615825` (100k) -> `23615826` (200k) -> `23615827` (300k) | 300,000 |
+| 120 | Expansion batch 4 | `23615828` (100k) -> `23615829` (200k) -> `23615830` (300k) | 300,000 |
+| 120 | Latest expansion batch 1 | `24165978` (100k) -> `24165979` (200k) -> `24229114` (300k) | 300,000 |
+| 120 | Latest expansion batch 2 | `24165981` (100k) -> `24165983` (200k) -> `24165984` (300k) | 300,000 |
+
+`24229114` repeats only the final 100k from completed parent `24165979`;
+it replaces node-failed `24165980`. Partial output from the failed stage
+is excluded. The replacement inherits the same four streams, so the
+ensemble contains 32 streams, not 36. Obsolete analysis `24165985` was
+cancelled; its replacement analysis is **24229115**.
+
+Completed analyses are `23502241` (initial control8 versus baseline24),
+`23615831` (expanded control24 versus baseline24), and **24229115**
+(high-proposal old24/fresh8/full32). Latest output:
+`N4_L120_res/streams32_p172800_analysis_24229115/`. Both main and charge-export
+completion markers are present; `inputs.json` and `streams.csv` identify all
+eight accepted leaf jobs and 32 distinct seeds. Targets are 0.90, 0.95, 1.00.
+The direct beta=1.0 MCMC reference remains `22780263` throughout.
+
+## Shared raw-data paths
+
+For L38/L66/L90/L120, NS raw data and checkpoints live below:
 
 ```text
-/storage/homefs/lb25v444/cpn_nestsampl/CPN_topo/N4_L38_res/extra8664.m3YXfE/
+/scratch/network/users/lb25v444/out_data/ns_N4_beta0p7_volume_benchmark/L<L>/job_<SIMULATION_ID>/run_<0..3>/
 ```
 
-That directory contains the submission manifest and retry command. Expected
-analysis outputs include `depth_fresh12.csv`, `depth_previous12.csv`,
-`depth_combined24.csv`, `depth_baseline16.csv`, `action_bins32/`, and
-`mcmc_burn20000/`. Completion of these four new jobs has not been verified.
-
-The saved 16-bin comparisons in `N4_L38_res/action_bins/stoc4332/` and
-`stoc8664/` reuse these ensembles and MCMC job `22121710`. The 32-bin
-analysis is prepared in `N4_volume_benchmark/analyze_L38_action_bins_ubelix.sh`;
-no completed `N4_L38_res/action_bins_32bins/` output was found locally.
-
-## L=66: submitted campaign
-
-On 2026-11-18 the user confirmed MCMC job `22587511`, NS simulation jobs
-`22587433`, `22587434`, `22587435`, and dependent analysis job `22587436`.
-Completion and current Slurm state have not been checked remotely. The
-three NS simulation jobs have four streams each, for twelve independent
-streams; the analysis job contributes no simulation streams.
-The intended simulation setup is N=4, L=66, source beta=0.7,
-50 live points, 26,136 proposals/update and 110,000 updates per stream.
-Reweighting targets extend through beta=1.0. The direct reference has
-beta=0.9, three chains and 100,000 raw measurements per chain.
-
-NS simulation data use
-`/scratch/network/users/lb25v444/out_data/ns_N4_beta0p7_volume_benchmark/L66/job_<ID>/run_<0..3>/`.
-MCMC data use
-`/scratch/network/users/lb25v444/out_data/mcmc_66_N4_beta0p9_3x100k/job_22587511/run_<0..2>/`.
-All L66 analysis outputs and job records belong in repository `N4_L66_res/`;
-see `N4_L66_res/README.md` and `reported_jobs_20261118.tsv` there.
+Some copied records use the `/rs_scratch/users/lb25v444/out_data/` prefix.
+Keep parent directories alongside continuation leaves: the loader follows
+`parent_run` and removes repeated checkpoint measurements. Local
+`N4_L<L>_res/` directories primarily hold copied analyses and manifests.
 
 ## Direct MCMC
 
 | L | Beta | UBELIX simulation job ID | Dataset and location | Status |
 | ---: | ---: | --- | --- | --- |
+| 120 | 1.0 | `22780263` | `/scratch/network/users/lb25v444/out_data/mcmc_120_N4_beta1p0_3x100k/job_22780263/run_<0..2>/` | Produced: three chains, 100,000 measurements each before cuts |
+| 90 | 0.95 | `22635137` | `/scratch/network/users/lb25v444/out_data/mcmc_90_N4_beta0p95_3x100k/job_22635137/run_<0..2>/` | Produced: three chains, 100,000 measurements each before cuts |
 | 66 | 0.9 | `22587511` | `/scratch/network/users/lb25v444/out_data/mcmc_66_N4_beta0p9_3x100k/job_22587511/run_<0..2>/` | Produced; copied binning and matched NS comparison available |
 | 38 | 1.0 | `22121710` | `/scratch/network/users/lb25v444/out_data/mcmc_38_N4_beta1p0_3x100k/job_22121710/run_<0..2>/` | Produced: three chains, 100,000 measurements each before cuts |
 | 22 | 0.7 | `21347214` | `/scratch/network/users/lb25v444/out_data/mcmc_22_N4_beta0p7_3x1M/job_21347214/run_<0..2>/` | Produced; copied pooled binning and NS comparison in `N4_L66_res/volume_scan.T1n611/` |
@@ -214,6 +282,43 @@ L=38 analysis copies are in `N4_L38_res/mcmc_analysis/`,
 `mcmc_analysis_burn20000/`, and `mcmc_correlators_burn20000/`. The latter two
 discard 20,000 MC steps and retain 98,000 measurements per chain. They are
 analyses of the same three chains, not additional generated datasets.
+
+The L22 reference has 10,000,000 MC steps per chain; the other four volumes
+have 1,000,000. Measurements are every ten steps. A 20,000-step burn-in cut
+retains 998,000 measurements/chain at L22 and 98,000 at the other volumes,
+before any final incomplete-block trimming.
+
+### L120 source-initialization pilot
+
+Simulation **23502233** contains four beta=0.7 MC chains of 10,000 cycles,
+with two cold and two hot starts. It is a source-prior initialization check,
+separate from direct beta=1.0 reference `22780263`. Raw path:
+`/scratch/network/users/lb25v444/out_data/mcmc_120_N4_beta0p7_initpilot/job_23502233/run_<0..3>/`.
+Completed analysis **23502234** is copied to
+`N4_L120_res/source_init_23502233_analysis_23502234/` with its completion
+marker and four seeds recorded in `inputs.json`.
+
+## Additional saved analysis products
+
+All IDs in this section are analysis jobs; they add no simulation streams.
+
+| L | Analysis job IDs | Dataset reused / local output |
+| --- | --- | --- |
+| 22, 38, 66 | `22622025`, `22622026`, `22622027`, comparison `22622028` | Completed seven-beta scan in `N4_L66_res/volume_scan.T1n611/`; 100 selected L22 streams, 24 L38 streams at 8,664 proposals, original12 L66 streams |
+| 38 | `22583510`, `22587312` | Completed additional-8,664 and 12,996-proposal comparisons under `N4_L38_res/` |
+| 90, 120 | `22974797`, `22974798` | Completed original12 robustness analyses: `N4_L90_res/robustness_steps12_22974797/`, `N4_L120_res/robustness_steps12_22974798/` |
+| 38, 66, 90, 120 | `23205440` | Completed charge-moment exports under each `N4_L<L>_res/charge_moments/job_23205440/`; older stream selections |
+| 120 | Prepare `23463724`, evaluation array `23463726`, report `23463729` | Completed baseline24 stream-count study in `N4_L120_res/stream_count24.9OJpLn/` |
+| 120 | `23600131` | Completed baseline24 versus high-proposal control8 charge histograms in `N4_L120_res/proposal_charge_distributions/job_23600131/` |
+| 120 | `24148080` | Completed charge-versus-depth exports for baseline24 and high-proposal control24 in `N4_L120_res/charge_evolution/job_24148080/` |
+| 66, 90, 120 | `24165971`, `24212058`, `24229115` | Latest completed expansion analyses; include canonical observables, old/fresh/full comparisons, depth/count checks, exact charge moments and charge histograms |
+
+Seven-beta means 0.70, 0.75, 0.80, 0.85, 0.90, 0.95, 1.00. The shared
+seven-beta comparison predates the L66 expansion, so its L66 selection is
+12 streams even though the current L66 pool has 24. Plot revisions,
+different burn-in cuts, bin/block choices, and stream subsets reuse the
+underlying datasets. A local analysis completion marker establishes that
+the export finished, not that all physics validation questions are resolved.
 
 ## Timing and local validation data
 
@@ -232,6 +337,12 @@ was subsequently reported for step `22033009.0`. These IDs describe the
 earlier unsuccessful/incomplete attempt and must not be assigned to the
 successful timing results.
 
+The later L90/L120 timing campaign used scratch directory
+`cpn_N4_L90_L120_timing.r4itZM/`. The L120 README records completed timing
+jobs `22630183`, `22630184`, `22630185`, `22630187`, `22630188`, `22630189`.
+They are timing allocations, separate from the production ensembles above;
+the per-job NS/MC workload mapping was not recovered in this update.
+
 Additional local datasets, without UBELIX job IDs:
 
 | L | Dataset | Local evidence |
@@ -241,8 +352,8 @@ Additional local datasets, without UBELIX job IDs:
 | 22, 38, 66, 90, 120 | NS optimization timing and validation; matched original/optimized timing at 22 and 38, optimized timing at all five sizes | `out_data_cpn_ns_perf/` reports/scripts and `N4_volume_benchmark/PERFORMANCE.md`; raw runs were on WSL |
 
 Short unit-test and launcher-smoke outputs are validation artifacts rather
-than independent physics production datasets. No completed physics-production
-ensemble at L=66, 90, or 120 was identified in the reviewed files or chats.
+than independent physics production datasets. Production at L66, L90 and
+L120 is now confirmed by the copied completed analyses described above.
 
 ## Sources checked
 
@@ -255,6 +366,24 @@ ensemble at L=66, 90, or 120 was identified in the reviewed files or chats.
   `analyze_L38_action_bins_ubelix.sh`: L=38 ensembles, MCMC reference, and timings.
 - Original `L38_depth_22*.csv` files in the checkout root, plus saved CSVs and
   plots under `N4_L38_res/`.
+- Completed analysis `inputs.json`, `streams.csv`, and markers in
+  `N4_L66_res/streams24_p26136_analysis_24165971/`,
+  `N4_L90_res/streams24_p48600_analysis_24212058/`, and
+  `N4_L120_res/streams32_p172800_analysis_24229115/`.
+- `N4_L38_res/extra8664.m3YXfE/new_jobs.tsv` and
+  `stoc12996.pXcxr0/new_jobs.tsv`, corresponding analysis IDs, depth CSVs,
+  and completion markers.
+- `N4_L90_res/reported_210k_jobs_20261119.tsv`, L120 `reported_*.tsv`, and
+  `N4_volume_benchmark/reported_stream_expansion_jobs_20261130.tsv`:
+  simulation ancestry and historical submission records.
+- L90/L120 `reported_recovery_jobs_20261201.tsv` and copied recovery
+  manifests: accepted replacement IDs, inherited streams and excluded failed
+  jobs. Completed exports supersede earlier submission-only status notes.
+- Per-volume READMEs and reviews, including
+  `N4_L120_res/RESULTS_32_STREAMS_REVIEW_20261202.md`.
+- Previous chat **Plan L90 and L120 benchmarks**
+  (`01a1eef9-db06-7ba1-ae19-5df0745ffbc5`): latest completed expansion and
+  recovery reports, through 2026-12-02.
 - Previous chat **Optimize N=4 nested sampling**
   (`01a1d0b4-63cf-7392-be14-bb0a253822f3`): original continuation sequence,
   completed timing report, MCMC job, and user-supplied fresh-ensemble IDs,

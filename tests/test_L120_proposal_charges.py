@@ -31,6 +31,26 @@ def export_fixture(output, extra_edges=False, changed_mc=False):
 
 
 class ProposalChargeTests(unittest.TestCase):
+    def test_new_32_stream_export_is_selected_at_reference_beta(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            export_fixture(root/'baseline24')
+            control = root/'expanded/charge_distributions'
+            export_fixture(control)
+            metadata = json.loads((control/'inputs.json').read_text())
+            metadata.update(NS_streams=32, targets=[.9, .95, 1.])
+            (control/'inputs.json').write_text(json.dumps(metadata))
+            with (control/'charge_distributions.csv').open(newline='') as handle:
+                rows = list(csv.DictReader(handle))
+            with (control/'charge_distributions.csv').open('w', newline='') as handle:
+                writer = csv.DictWriter(handle, fieldnames=list(rows[0]))
+                writer.writeheader()
+                writer.writerows(rows + [dict(row, beta=.9) for row in rows if row['method']=='NS'])
+            plot.render(root, root/'plots', control=control)
+            provenance = json.loads((root/'plots/plot_inputs.json').read_text())
+            self.assertEqual(set(provenance), {'baseline24', 'control32'})
+            self.assertEqual(provenance['control32']['path'], str((control/'charge_distributions.csv').resolve()))
+
     def test_overlay_accepts_extra_empty_tail_bins_and_exports_all_charges(self):
         with TemporaryDirectory() as tmp:
             root=Path(tmp)

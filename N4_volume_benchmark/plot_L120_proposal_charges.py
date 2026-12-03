@@ -33,21 +33,27 @@ def histogram_vectors(rows):
     return {r['bin_center']:(r['probability'], r['standard_error']) for r in rows}
 
 
-def render(root, output, floor=1e-6):
+def render(root, output, floor=1e-6, control=None):
     if not 0 < floor < 1:
         raise ValueError("Probability floor must be between zero and one")
     control_name='control24' if (root/'control24').is_dir() else 'control8'
     control_count=24 if control_name=='control24' else 8
-    cohorts = {name:read_histograms([root/name/"charge_distributions.csv"])
-               for name in ("baseline24", control_name)}
+    if control is not None:
+        control_count = int(json.loads((control/'inputs.json').read_text(encoding='utf-8'))['NS_streams'])
+        control_name = f'control{control_count}'
+    folders = {'baseline24':root/'baseline24', control_name:control or root/control_name}
+    cohorts = {name:[r for r in read_histograms([folder/'charge_distributions.csv']) if r['beta']==1.]
+               for name,folder in folders.items()}
     for name, rows in cohorts.items():
-        metadata = json.loads((root/name/'inputs.json').read_text(encoding='utf-8'))
+        metadata = json.loads((folders[name]/'inputs.json').read_text(encoding='utf-8'))
         count, proposals = (24,86400) if name=='baseline24' else (control_count,172800)
-        expected = dict(L=120,cpn_n=4,source_beta=.7,theta=0,targets=[1.],updates=300000,
+        expected = dict(L=120,cpn_n=4,source_beta=.7,theta=0,updates=300000,
                         NS_streams=count,proposals=proposals,cooling_step=50,
                         MCMC_beta=1.,burn_in_MC_steps=20000,block_size_measurements=512)
         if any(metadata.get(key)!=value for key,value in expected.items()):
             raise ValueError(f'Unexpected histogram provenance: {name}')
+        if 1. not in metadata['targets']:
+            raise ValueError(f'Missing beta=1 histogram target: {name}')
         if {(r['L'],r['beta']) for r in rows} != {(120,1.)}:
             raise ValueError(f"Expected L120 beta=1 distributions: {name}")
         if {r['method'] for r in rows} != {'NS','MCMC'}:
@@ -93,8 +99,8 @@ def render(root, output, floor=1e-6):
         for suffix in ('png','pdf'):
             fig.savefig(output/f"L120_{charge}_proposal_comparison.{suffix}",dpi=180)
         plt.close(fig)
-    save_json(output/'plot_inputs.json', {name:{'path':str((root/name/'charge_distributions.csv').resolve()),
-               'sha256':hashlib.sha256((root/name/'charge_distributions.csv').read_bytes()).hexdigest()}
+    save_json(output/'plot_inputs.json', {name:{'path':str((folders[name]/'charge_distributions.csv').resolve()),
+               'sha256':hashlib.sha256((folders[name]/'charge_distributions.csv').read_bytes()).hexdigest()}
                for name in cohorts})
 
 
@@ -152,6 +158,7 @@ def main():
     plot = sub.add_parser('plot')
     plot.add_argument('root',type=Path)
     plot.add_argument('--output',type=Path)
+    plot.add_argument('--control',type=Path,help='Completed newer high-proposal histogram directory, e.g. the 32-stream export')
     args = parser.parse_args()
     try:
         if args.mode=='analyze':
@@ -159,7 +166,7 @@ def main():
                 raise ValueError('Use at least two bootstraps and a nonnegative seed')
             analyze(args)
         else:
-            render(args.root,args.output or args.root/'comparison')
+            render(args.root,args.output or args.root/'comparison',control=args.control)
     except (OSError,ValueError,KeyError) as exc:
         parser.error(str(exc))
 
