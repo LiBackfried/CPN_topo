@@ -1,0 +1,7 @@
+L	role	job_id	directory	dependency	seed_base	cumulative_updates
+66	fresh1	24393417	/scratch/network/users/lb25v444/out_data/ns_N4_beta0p7_volume_benchmark/L66/job_24393417	-	1009780009	110000
+66	fresh2	24393418	/scratch/network/users/lb25v444/out_data/ns_N4_beta0p7_volume_benchmark/L66/job_24393418	-	1815876510	110000
+66	analysis	24393419	/storage/homefs/lb25v444/cpn_nestsampl/CPN_topo/N4_L66_res/streams32_p26136_analysis_24393419	afterok:24393417:24393418	-	110000
+90	fresh1	24393420	/scratch/network/users/lb25v444/out_data/ns_N4_beta0p7_volume_benchmark/L90/job_24393420	-	1881772867	210000
+90	fresh2	24393421	/scratch/network/users/lb25v444/out_data/ns_N4_beta0p7_volume_benchmark/L90/job_24393421	-	1126957375	210000
+90	analysis	24393422	/storage/homefs/lb25v444/cpn_nestsampl/CPN_topo/N4_L90_res/streams32_p48600_analysis_24393422	afterok:24393420:24393421	-	210000

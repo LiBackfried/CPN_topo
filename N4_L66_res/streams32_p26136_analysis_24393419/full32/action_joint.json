@@ -1,0 +1,10 @@
+{
+  "max_abs_z": 1.610899020935808,
+  "joint_bootstrap_p": 0.7142857142857143,
+  "simultaneous_95_critical_z": 3.0229626547523987,
+  "ns_bootstrap_replicates": 200,
+  "joint_replicates": 1000,
+  "p_resolution": 0.000999000999000999,
+  "scope": "Action-bin probabilities only; fixed edges; separate family from the correlator diagnostic.",
+  "caveat": "Approximate centered bootstrap; requires independent NS streams and sufficiently long MCMC blocks. Grid rows are correlated; do not select the smallest p as a global test."
+}
