@@ -1,12 +1,30 @@
 # L66 campaign and analysis outputs
 
-An expansion from **24 to 32 streams** is prepared locally (2026-12-02):
-eight fresh streams at 26136 proposals/update and 110000 updates, followed
-by a dependent old24/fresh8/full32 analysis reusing MCMC 22587511.
-Submit both L66/L90 expansions with
-`bash N4_volume_benchmark/submit_L66_L90_24to32_ubelix.sh`.
+An expansion from **32 to 44 streams** is prepared locally (2026-12-07):
+12 fresh streams at 26136 proposals/update and 110000 updates, followed
+by dependent old32/fresh12/full44 analysis reusing MCMC 22587511.
+Submit all three volumes with `bash N4_volume_benchmark/submit_N4_32to44_ubelix.sh`.
+See [the 44-stream setup](../N4_volume_benchmark/N4_44_STREAMS_20261207.md).
+No new jobs have been submitted from this checkout.
+
+The **32-stream analysis 24393419 is pulled and complete**, checked
+2026-12-04. At beta=0.9, xi²=**29.78 ± 1.68** agrees with MCMC
+**29.82 ± 0.81**. Pooled diagnostics do not flag a discrepancy, but fresh8
+susceptibility is 4.23 reported combined SE below MCMC and its action-bin
+diagnostic has p=0.024. Depth is stable from 100k to 110k. See
+[the 32-stream review](../N4_volume_benchmark/L66_L90_32_STREAMS_REVIEW_20261204.md#l66).
+
+On 2026-12-03 the user reported submission of jobs **24393417/24393418**,
+adding eight fresh streams at 26136 proposals/update and 110000 updates,
+bringing L66 to **32 streams**. Analysis **24393419** was queued with
+`afterok:24393417:24393418`, comparing old24/fresh8/full32 and reusing
+MCMC **22587511**. Campaign records/logs are in
+`N4_volume_benchmark/streams32.GAkWqc/`; pulled output is
+`N4_L66_res/streams32_p26136_analysis_24393419/`.
+See [the submission manifest](../N4_volume_benchmark/reported_L66_L90_32_stream_jobs_20261203.tsv).
 See [the 32-stream setup](../N4_volume_benchmark/L66_L90_32_STREAMS_20261202.md).
-No new submission has been made from this checkout.
+Main and charge-export completion markers have now been checked locally;
+remote accounting was not queried.
 
 The **24-stream analysis 24165971 is pulled and complete** (checked
 2026-12-01). At beta=0.9, xi²=29.50 ± 2.13 agrees with direct MCMC

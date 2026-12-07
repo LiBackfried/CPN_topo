@@ -173,7 +173,7 @@ def decorate(fig, palettes, norm, title):
     fig.text(.065, .12, r"Unresolved $\xi_L$ and $L/\xi_L$ omitted where $\xi_L^2-\sigma_{\xi^2}\leq0$: $L=38$, $\beta=0.70$; $L=66$, $\beta=0.70,\,0.75$.", fontsize=10)
     fig.text(.065, .078, r"Statistical $1\sigma$ errors: NS stream bootstrap; MCMC blocked jackknife. "
              r"$\sigma_{\xi}=\sigma_{\xi^2}/(2\xi)$; $\sigma_{L/\xi}=L\sigma_{\xi}/\xi^2$.", fontsize=10)
-    fig.text(.065, .035, r"L66/L90: 24 streams each. L120 circles: 24 streams, 86400 proposals; triangles: 32 streams, 172800 proposals. Cohorts remain separate.",
+    fig.text(.065, .035, r"L66/L90: 32 streams each. L120 circles: 24 streams, 86400 proposals; triangles: 32 streams, 172800 proposals. Cohorts remain separate.",
              fontsize=9, color="0.35")
 
 
@@ -220,7 +220,7 @@ def plot_summary(output):
         "source_beta": .7, "theta": 0,
         "scope": "Main seven-beta L22/L38/L66 scans and deepest saved L90/L120 prefixes; earlier L22 narrow-beta studies excluded.",
         "NS_points": sum(p["method"] == "NS" for p in points), "MCMC_points": 5,
-        "cohorts": "L66/L90 expanded24; L120 baseline24 at 86400 proposals and separate expanded32 at 172800, each at beta=.90,.95,1.00",
+        "cohorts": "L66/L90 expanded32; L120 baseline24 at 86400 proposals and separate expanded32 at 172800, each at beta=.90,.95,1.00",
         "xi_resolution": "Derived xi and L/xi omitted when xi_squared minus its standard error is nonpositive; raw xi_squared retained in CSV",
         "xi_uncertainty": "First-order propagation from xi_squared for every volume and method",
         "MCMC_burn_in_MC_steps": 20000,

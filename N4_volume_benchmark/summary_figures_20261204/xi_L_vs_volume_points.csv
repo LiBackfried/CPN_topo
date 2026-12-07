@@ -1,0 +1,41 @@
+method,L,V,beta,xi_L,xi_L_se,status,cohort,streams,stochastic_proposals,input_file
+NS,22,484,0.7,1.6423367878640764,0.09186257211483836,plotted,baseline,100,1500,N4_L66_res\volume_scan.T1n611\volume_comparison.csv
+NS,22,484,0.75,2.266811645374345,0.044525616257934685,plotted,baseline,100,1500,N4_L66_res\volume_scan.T1n611\volume_comparison.csv
+NS,22,484,0.8,3.0370389038127144,0.03257771573635671,plotted,baseline,100,1500,N4_L66_res\volume_scan.T1n611\volume_comparison.csv
+NS,22,484,0.85,4.083373231951927,0.030133800979261244,plotted,baseline,100,1500,N4_L66_res\volume_scan.T1n611\volume_comparison.csv
+NS,22,484,0.9,5.648838047303893,0.034957126096700555,plotted,baseline,100,1500,N4_L66_res\volume_scan.T1n611\volume_comparison.csv
+NS,22,484,0.95,7.198489524614477,0.032960689033454844,plotted,baseline,100,1500,N4_L66_res\volume_scan.T1n611\volume_comparison.csv
+NS,22,484,1.0,8.425973832291978,0.02799229762633812,plotted,baseline,100,1500,N4_L66_res\volume_scan.T1n611\volume_comparison.csv
+NS,38,1444,0.7,nan,nan,unresolved_xi_omitted,baseline,24,8664,N4_L66_res\volume_scan.T1n611\volume_comparison.csv
+NS,38,1444,0.75,2.1915455609676235,0.24508287819959,plotted,baseline,24,8664,N4_L66_res\volume_scan.T1n611\volume_comparison.csv
+NS,38,1444,0.8,2.9745167414514984,0.11646396723499494,plotted,baseline,24,8664,N4_L66_res\volume_scan.T1n611\volume_comparison.csv
+NS,38,1444,0.85,4.084172526938594,0.10536651718871477,plotted,baseline,24,8664,N4_L66_res\volume_scan.T1n611\volume_comparison.csv
+NS,38,1444,0.9,5.4798217464694154,0.0973280092979618,plotted,baseline,24,8664,N4_L66_res\volume_scan.T1n611\volume_comparison.csv
+NS,38,1444,0.95,7.37822612912452,0.10926851706863358,plotted,baseline,24,8664,N4_L66_res\volume_scan.T1n611\volume_comparison.csv
+NS,38,1444,1.0,10.273977852391035,0.14761311526245596,plotted,baseline,24,8664,N4_L66_res\volume_scan.T1n611\volume_comparison.csv
+MCMC,22,484,0.7,1.7817170412475922,0.006006400451009565,plotted,MCMC,3,,N4_L66_res\volume_scan.T1n611\volume_comparison.csv
+MCMC,38,1444,1.0,10.3656810439065,0.020903282528815792,plotted,MCMC,3,,N4_L66_res\volume_scan.T1n611\volume_comparison.csv
+MCMC,66,4356,0.9,5.461217259470724,0.07459057435093469,plotted,MCMC,3,,N4_L66_res\streams32_p26136_analysis_24393419\observables.csv
+MCMC,90,8100,0.95,7.413353579757198,0.10444537421952771,plotted,MCMC,3,,N4_L90_res\streams32_p48600_analysis_24393422\observables.csv
+NS,120,14400,0.9,4.770930675288259,0.6946626723417264,plotted,baseline,24,86400,N4_L120_res\combined24x300_analysis_23350708\depth.csv
+NS,120,14400,0.95,7.333759290994618,0.609370111087258,plotted,baseline,24,86400,N4_L120_res\combined24x300_analysis_23350708\depth.csv
+NS,120,14400,1.0,9.122470819045773,0.48953090269640176,plotted,baseline,24,86400,N4_L120_res\combined24x300_analysis_23350708\depth.csv
+MCMC,120,14400,1.0,9.939328275615253,0.14890117405030556,plotted,MCMC,3,,N4_L120_res\streams32_p172800_analysis_24229115\observables.csv
+NS,66,4356,0.7,nan,nan,unresolved_xi_omitted,baseline,32,26136,N4_L66_res\streams32_p26136_analysis_24393419\observables.csv
+NS,66,4356,0.75,nan,nan,unresolved_xi_omitted,baseline,32,26136,N4_L66_res\streams32_p26136_analysis_24393419\observables.csv
+NS,66,4356,0.8,3.0003778266424703,0.3671526147206897,plotted,baseline,32,26136,N4_L66_res\streams32_p26136_analysis_24393419\observables.csv
+NS,66,4356,0.85,4.140040942160346,0.19172120959091712,plotted,baseline,32,26136,N4_L66_res\streams32_p26136_analysis_24393419\observables.csv
+NS,66,4356,0.9,5.457263410276965,0.15378780101336081,plotted,baseline,32,26136,N4_L66_res\streams32_p26136_analysis_24393419\observables.csv
+NS,66,4356,0.95,7.509907699871891,0.1286734726333388,plotted,baseline,32,26136,N4_L66_res\streams32_p26136_analysis_24393419\observables.csv
+NS,66,4356,1.0,9.987861312991907,0.1479483828092252,plotted,baseline,32,26136,N4_L66_res\streams32_p26136_analysis_24393419\observables.csv
+NS,90,8100,0.9,5.655713965445184,0.35669131864273945,plotted,baseline,32,48600,N4_L90_res\streams32_p48600_analysis_24393422\observables.csv
+NS,90,8100,0.95,6.990811802467508,0.25114250653259135,plotted,baseline,32,48600,N4_L90_res\streams32_p48600_analysis_24393422\observables.csv
+NS,90,8100,1.0,9.970006433816062,0.25111022560171564,plotted,baseline,32,48600,N4_L90_res\streams32_p48600_analysis_24393422\observables.csv
+NS,120,14400,0.9,4.597804302491746,0.6169122523852711,plotted,L120_172800,32,172800,N4_L120_res\streams32_p172800_analysis_24229115\observables.csv
+NS,120,14400,0.95,7.5211623580512805,0.41994612253041824,plotted,L120_172800,32,172800,N4_L120_res\streams32_p172800_analysis_24229115\observables.csv
+NS,120,14400,1.0,10.020077511759535,0.3327246243214288,plotted,L120_172800,32,172800,N4_L120_res\streams32_p172800_analysis_24229115\observables.csv
+Table III,22,484,0.7,1.7842,0.0059,plotted,Table III,,,N4_L66_res\reference_targets.csv
+Table III,38,1444,0.8,3.039,0.012,plotted,Table III,,,N4_L66_res\reference_targets.csv
+Table III,66,4356,0.9,5.398,0.022,plotted,Table III,,,N4_L66_res\reference_targets.csv
+Table III,90,8100,0.95,7.314,0.033,plotted,Table III,,,N4_L66_res\reference_targets.csv
+Table III,120,14400,1.0,9.997,0.045,plotted,Table III,,,N4_L66_res\reference_targets.csv

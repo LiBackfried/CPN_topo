@@ -23,6 +23,34 @@
 #include<time.h>
 #include<string.h>
 
+#ifdef CPN_NS_L150_PILOT
+/* Inspect a separate configuration so cooling does not change the live set. */
+static void measure_initial_live_set(CPN_Conf *aux, Geometry const *geo, CPN_Param const *param)
+{
+	FILE *output = fopen("initial_live.csv", "w");
+	if (output == NULL)
+	{
+		perror("initial_live.csv");
+		exit(EXIT_FAILURE);
+	}
+	fputs("live_index,epsilon,q_u\n", output);
+	for (int i = 0; i < param->d_N_live_pt; ++i)
+	{
+		load_live_proposal(aux, param, i);
+		double const epsilon = energy_density(aux, geo, param);
+		for (int step = 0; step < 25; ++step)
+			cooling(aux, geo, param);
+		fprintf(output, "%d,%.17g,%.17g\n", i, epsilon, topo_charge(aux, geo, param, 0));
+	}
+	int const write_failed = ferror(output);
+	if (fclose(output) != 0 || write_failed)
+	{
+		fprintf(stderr, "Failed to write initial_live.csv.\n");
+		exit(EXIT_FAILURE);
+	}
+}
+#endif
+
 void real_main(char *input_file_name) 
 {
 	// can we modify the CPN_Live_Conf in such a way, that it contains the path or so? => save and load the configs s.t. we can have a lot of consecutive live points
@@ -79,11 +107,33 @@ void real_main(char *input_file_name)
 	// initialize ensemble of live points, fill live energies and dead param => single output conf contains current dead
 	// if heatbath nested sampling, initialize the live points according to the heatbath prior distribution
 	time(&i_start_date);
+#ifdef CPN_NS_L150_PILOT
+	struct timespec init_start, init_finish;
+	if (clock_gettime(CLOCK_MONOTONIC, &init_start) != 0)
+	{
+		perror("clock_gettime");
+		exit(EXIT_FAILURE);
+	}
+#endif
 	i_start_time=clock();
 	init_single_CPN_live(&conf, &live_param, &dead_param, &param, &geo, &rng_state);
 	time(&i_finish_date);
 	i_finish_time=clock();
+#ifdef CPN_NS_L150_PILOT
+	if (clock_gettime(CLOCK_MONOTONIC, &init_finish) != 0)
+	{
+		perror("clock_gettime");
+		exit(EXIT_FAILURE);
+	}
+#endif
 	fprintf(stdout, "#Heatbath init. time: %.10lf s\n", ((double)(i_finish_time-i_start_time))/CLOCKS_PER_SEC );
+#ifdef CPN_NS_L150_PILOT
+	fprintf(stdout, "#Heatbath init wall time: %.9f s\n",
+			(double)(init_finish.tv_sec - init_start.tv_sec)
+			+ 1.0e-9 * (double)(init_finish.tv_nsec - init_start.tv_nsec));
+	if (param.d_start == 1)
+		measure_initial_live_set(&aux_conf, &geo, &param);
+#endif
 	// printf("managed so far\n");
 
 	/****

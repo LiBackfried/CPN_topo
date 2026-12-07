@@ -1,13 +1,32 @@
 # L90 screening campaign
 
-An expansion from **24 to 32 streams** is prepared locally (2026-12-02):
-eight fresh streams at 48600 proposals/update and 210000 updates, followed
-by a dependent old24/fresh8/full32 analysis reusing MCMC 22635137. The old
-pool includes successful replacement 24211897 and excludes failed 24165974.
-Submit both L66/L90 expansions with
-`bash N4_volume_benchmark/submit_L66_L90_24to32_ubelix.sh`.
+An expansion from **32 to 44 streams** is prepared locally (2026-12-07):
+12 fresh streams at 48600 proposals/update and 210000 updates, followed
+by dependent old32/fresh12/full44 analysis reusing MCMC 22635137.
+The old pool includes successful replacement 24211897.
+Submit all three volumes with `bash N4_volume_benchmark/submit_N4_32to44_ubelix.sh`.
+See [the 44-stream setup](../N4_volume_benchmark/N4_44_STREAMS_20261207.md).
+No new jobs have been submitted from this checkout.
+
+The **32-stream analysis 24393422 is pulled and complete**, checked
+2026-12-04. At beta=0.95, xi²=**48.87 ± 3.51**, versus MCMC
+**54.96 ± 1.55** (1.59 combined SE). Pooled diagnostics do not flag a
+discrepancy, but fresh8 gives xi²=35.09 ± 6.52 and a conditional-correlator
+joint p=0.015. Depth is stable from 180k to 210k. See
+[the 32-stream review](../N4_volume_benchmark/L66_L90_32_STREAMS_REVIEW_20261204.md#l90).
+
+On 2026-12-03 the user reported submission of jobs **24393420/24393421**,
+adding eight fresh streams at 48600 proposals/update and 210000 updates,
+bringing L90 to **32 streams**. Analysis **24393422** was queued with
+`afterok:24393420:24393421`, comparing old24/fresh8/full32 and reusing
+MCMC **22635137**. The old pool includes replacement **24211897** and excludes
+failed 24165974. Campaign records/logs are in
+`N4_volume_benchmark/streams32.GAkWqc/`; pulled output is
+`N4_L90_res/streams32_p48600_analysis_24393422/`.
+See [the submission manifest](../N4_volume_benchmark/reported_L66_L90_32_stream_jobs_20261203.tsv).
 See [the 32-stream setup](../N4_volume_benchmark/L66_L90_32_STREAMS_20261202.md).
-No new submission has been made from this checkout.
+Main and charge-export completion markers have now been checked locally;
+remote accounting was not queried.
 
 The recovered **24-stream analysis 24212058 is pulled and complete**
 (checked 2026-12-01). At beta=0.95, xi²=53.10 ± 3.72 agrees with MCMC

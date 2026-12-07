@@ -1,15 +1,27 @@
 # CP³ volume and reweighting benchmark on UBELIX
 
-To expand the completed L66/L90 ensembles from **24 to 32 streams each**,
-run `bash N4_volume_benchmark/submit_L66_L90_24to32_ubelix.sh` after syncing
-the updated checkout to UBELIX. It submits eight fresh streams per volume
-and a separate dependent analysis for each. See
-[the 32-stream setup](L66_L90_32_STREAMS_20261202.md) for parameters, records
-and guarded analysis retries. This new campaign is prepared locally only.
+To expand the completed L66/L90/L120 ensembles from **32 to 44 streams each**,
+sync the updated files to UBELIX and run
+`bash N4_volume_benchmark/submit_N4_32to44_ubelix.sh`.
+It adds 12 independent streams per volume and queues separate dependent
+old32/fresh12/full44 analyses. See
+[the 44-stream setup](N4_44_STREAMS_20261207.md) for parameters, records and
+guarded analysis retries. This new campaign is prepared locally only.
 
-The summary figures now use the expanded L66/L90 (24 streams each) and
+The user reported submission of the L66/L90 expansion from **24 to 32 streams
+each** on **2026-12-03**, under `streams32.GAkWqc`. Fresh jobs are
+**24393417/24393418** for L66 and **24393420/24393421** for L90; dependent
+analyses are **24393419/24393422**, respectively. Both are now pulled and
+complete (checked 2026-12-04). See
+[the results review](L66_L90_32_STREAMS_REVIEW_20261204.md),
+[the 32-stream setup](L66_L90_32_STREAMS_20261202.md) for parameters, records
+and guarded analysis retries, and [the submission manifest](reported_L66_L90_32_stream_jobs_20261203.tsv)
+for seeds and dependencies. Raw scratch histories and remote accounting were
+not queried; do not rerun the submission helper to monitor this campaign.
+
+The summary figures now use the expanded L66/L90 (32 streams each) and
 L120 (32 streams, 172800 proposals) analyses. See
-[the 2026-12-02 figures and availability report](summary_figures_20261202/UPDATED_DATA_STATUS.md)
+[the 2026-12-04 figures and availability report](summary_figures_20261204/UPDATED_DATA_STATUS.md)
 for updated correlation lengths, susceptibilities, energies, charge moments,
 distributions, and reproduction commands. The L120 86400-proposal baseline
 remains separately marked in the canonical comparison.

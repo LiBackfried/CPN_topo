@@ -39,3 +39,14 @@ n4_32_stream_plan() {
     esac
     old_count=24 fresh_count=8 batches=2 total_count=32
 }
+
+# Third expansion: 32 completed streams plus twelve fresh streams per volume.
+n4_44_stream_plan() {
+    case $1 in
+        66) n4_32_stream_plan "$1" || return; old_ids+=(24393417 24393418) ;;
+        90) n4_32_stream_plan "$1" || return; old_ids+=(24393420 24393421) ;;
+        120) n4_expansion_plan "$1" || return; old_ids+=(24229114 24165984) ;;
+        *) echo 'Expected L=66,90,120 for the 32-to44 expansion.' >&2; return 1 ;;
+    esac
+    old_count=32 fresh_count=12 batches=3 total_count=44 analysis_time=12:00:00
+}

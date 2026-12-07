@@ -10,12 +10,15 @@
 #SBATCH --no-requeue
 set -euo pipefail
 fail() { echo "$*" >&2; exit 1; }
-[[ $# -ge 3 && ${SLURM_JOB_ID:-} =~ ^[0-9]+$ && ${SLURM_NTASKS:-} == 1 && ${SLURM_CPUS_PER_TASK:-} == 1 ]] || fail 'Submit with sbatch: [--to32] L FRESH_LEAF_IDS...'
+[[ $# -ge 3 && ${SLURM_JOB_ID:-} =~ ^[0-9]+$ && ${SLURM_NTASKS:-} == 1 && ${SLURM_CPUS_PER_TASK:-} == 1 ]] || fail 'Submit with sbatch: [--to32|--to44] L FRESH_LEAF_IDS...'
 repo=$(git -C "${SLURM_SUBMIT_DIR:?Submit from CPN_topo.}" rev-parse --show-toplevel)
 cd "$repo"
 source N4_volume_benchmark/n4_stream_expansion_plan.sh
 analysis_seed=20261130
-if [[ $1 == --to32 ]]; then
+if [[ $1 == --to44 ]]; then
+    shift; [[ $# -ge 4 ]] || fail 'Expected --to44 L THREE_FRESH_LEAF_IDS'
+    n4_44_stream_plan "$1"; analysis_seed=20261207
+elif [[ $1 == --to32 ]]; then
     shift; [[ $# -ge 3 ]] || fail 'Expected --to32 L FRESH_LEAF_IDS...'
     n4_32_stream_plan "$1"; analysis_seed=20261202
 else
@@ -46,6 +49,7 @@ results=$(cd "$repo/N4_L${L}_res" && pwd -P)
 [[ $results == "$repo/N4_L${L}_res" ]] || fail 'Results must resolve inside their volume directory.'
 output="$results/streams${total_count}_p${proposals}_analysis_$SLURM_JOB_ID"
 counts=(8 12 16); if ((total_count==32)); then counts=(8 16 24); fi
+if ((total_count==44)); then counts=(8 16 24 32); fi
 srun --export=ALL --ntasks=1 --cpus-per-task=1 "$python_exec" -u N4_volume_benchmark/analyze_stream_expansion.py \
     --old "${old[@]}" --fresh "${fresh[@]}" --mcmc "$mc" --output "$output" \
     --lattice "$L" --proposals "$proposals" --updates "$depth" --expected-old "$old_count" --expected-fresh "$fresh_count" \

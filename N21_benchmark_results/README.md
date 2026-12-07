@@ -224,3 +224,6 @@ shows substantial chain-to-chain variation.
 The [L=72 24-stream results](L72_PRODUCTION_RESULTS.md) use the longer
 initialization and include the β=0.61 depth and charge analysis.
 [Campaign setup](L72_PRODUCTION.md)
+
+[L=150 staged NS pilot](L150_STAGED_NS.md) tests β₀=0.60 reweighting
+toward β=0.70–0.75.

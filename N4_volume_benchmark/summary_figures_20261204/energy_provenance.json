@@ -1,0 +1,63 @@
+{
+  "inputs": [
+    {
+      "path": "N4_L66_res\\volume_scan.T1n611\\volume_comparison.csv",
+      "sha256": "ea5a5d335d914425ef87f621ecd02a985da8d65be467b0abc4215f806ad6b857"
+    },
+    {
+      "path": "N4_L90_res\\combined210_ns22810844_analysis_22810847\\depth.csv",
+      "sha256": "23c3dd79134f9104d5ed86b344cd17a22d70035a5d8aa25eecbbf0ba200730ac"
+    },
+    {
+      "path": "N4_L90_res\\combined210_ns22810844_analysis_22810847\\mcmc_burn20000\\binning.csv",
+      "sha256": "709fbacac5e8581a519ac0c6f42d96044f532c201c57fad09aa713ed167d03e7"
+    },
+    {
+      "path": "N4_L120_res\\combined24x300_analysis_23350708\\depth.csv",
+      "sha256": "b36558520b1674e5b521482dd335f27c932fe1522142ccec017a409006b671a4"
+    },
+    {
+      "path": "N4_L120_res\\combined24x300_analysis_23350708\\mcmc_burn20000\\binning.csv",
+      "sha256": "2b4ca46b0a307b5fe029eeed65a89b25242d9ab86c62fbdda1dc66a6c632f00d"
+    },
+    {
+      "path": "N4_L66_res\\streams32_p26136_analysis_24393419\\observables.csv",
+      "sha256": "3f1c0841ed94ec1f994803951903699f2307a33a00a4b02d289275e3ee061389"
+    },
+    {
+      "path": "N4_L66_res\\streams32_p26136_analysis_24393419\\inputs.json",
+      "sha256": "f0c6f46d4640da2f807c751a1db0c03cb7108b678f74f1f4290c136abfba58c2"
+    },
+    {
+      "path": "N4_L90_res\\streams32_p48600_analysis_24393422\\observables.csv",
+      "sha256": "7ebf43d30b1a3b21e92f34e5928fb2af97eff1d86b9e0cf26e77e9b412352a9c"
+    },
+    {
+      "path": "N4_L90_res\\streams32_p48600_analysis_24393422\\inputs.json",
+      "sha256": "dbcb71f6982211fc4b8a4a131efde6fde170d5f6c3a1431e70ae390ab835f225"
+    },
+    {
+      "path": "N4_L120_res\\streams32_p172800_analysis_24229115\\observables.csv",
+      "sha256": "6c029cf124197625470a768762972be85aecf728d3061a11e71e7bd19b204bb8"
+    },
+    {
+      "path": "N4_L120_res\\streams32_p172800_analysis_24229115\\inputs.json",
+      "sha256": "66caa4a744ebdc6383939f8c4e6d104783bdef60d2f98a7c37053a0e3c5f566a"
+    }
+  ],
+  "NS_points": 30,
+  "MCMC_points": 5,
+  "source_beta": 0.7,
+  "theta": 0,
+  "cpn_n": 4,
+  "definitions": {
+    "mean_energy": "2*mean_action_density",
+    "mean_extensive_energy": "2*N*V*mean_action_density"
+  },
+  "extensive_energy_display_scale": 0.0001,
+  "CSV_values": "unscaled",
+  "uncertainty": "The same exact multiplicative factors applied to the saved statistical errors",
+  "NS_error": "whole-independent-stream bootstrap",
+  "MCMC_error": "blocked jackknife, 20000-step burn-in; 128-measurement blocks for L22/L38, 512 for L66/L90/L120",
+  "style": "Open circles/Blues for NS; open diamonds/Oranges for MCMC; gradients track volume"
+}

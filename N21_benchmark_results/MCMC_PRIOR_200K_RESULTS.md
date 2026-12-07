@@ -49,6 +49,7 @@ per chain at spacing 2,048. A 50-point window at spacing 4,096 spans
 These point estimates support **2,048 cycles at L=72** and **4,096 cycles
 at L=150** as provisional pilot spacings. Confirmation requires checking
 the actual live sets and the residual dependence in topology.
+[L=150 charge autocorrelation plot](mcmc_L150-prior_23568480/charge_autocorrelation.png)
 
 ## Burn-in and agreement across chains
 

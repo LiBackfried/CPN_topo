@@ -1,0 +1,64 @@
+{
+  "inputs": [
+    {
+      "path": "N4_L66_res\\volume_scan.T1n611\\volume_comparison.csv",
+      "sha256": "ea5a5d335d914425ef87f621ecd02a985da8d65be467b0abc4215f806ad6b857"
+    },
+    {
+      "path": "N4_L90_res\\combined210_ns22810844_analysis_22810847\\mcmc_burn20000\\binning.csv",
+      "sha256": "709fbacac5e8581a519ac0c6f42d96044f532c201c57fad09aa713ed167d03e7"
+    },
+    {
+      "path": "N4_L120_res\\combined24x300_analysis_23350708\\mcmc_burn20000\\binning.csv",
+      "sha256": "2b4ca46b0a307b5fe029eeed65a89b25242d9ab86c62fbdda1dc66a6c632f00d"
+    },
+    {
+      "path": "N4_L22_res\\charge_moments\\job_23205440\\charge_moments.csv",
+      "sha256": "56c0a83972c33097fa94c84c3da5a01058c9689f4f74b4e9614d0bfea26b708c"
+    },
+    {
+      "path": "N4_L22_res\\charge_moments\\job_23205440\\inputs.json",
+      "sha256": "ed8f7d429cea86f4695a07c852873e7edcebef9b9793dda98b211c2604892188"
+    },
+    {
+      "path": "N4_L38_res\\charge_moments\\job_23205440\\charge_moments.csv",
+      "sha256": "f167579c21c24e8b080c266925092114abb000bfbb108730d83590feac9a92ac"
+    },
+    {
+      "path": "N4_L38_res\\charge_moments\\job_23205440\\inputs.json",
+      "sha256": "940f0585e361a8099c93181af80fd6f60d609ba22d5e886ff7d709b298d50a05"
+    },
+    {
+      "path": "N4_L66_res\\streams32_p26136_analysis_24393419\\charge_moments.csv",
+      "sha256": "62ac6b922384208d4ff6f61947798e14aeda16d91312e910c5479fab531e0068"
+    },
+    {
+      "path": "N4_L66_res\\streams32_p26136_analysis_24393419\\inputs.json",
+      "sha256": "f0c6f46d4640da2f807c751a1db0c03cb7108b678f74f1f4290c136abfba58c2"
+    },
+    {
+      "path": "N4_L90_res\\streams32_p48600_analysis_24393422\\charge_moments.csv",
+      "sha256": "e22009379eb9cc402684973c5f59e39e301e5a87f66387953a694c45e08f30ba"
+    },
+    {
+      "path": "N4_L90_res\\streams32_p48600_analysis_24393422\\inputs.json",
+      "sha256": "dbcb71f6982211fc4b8a4a131efde6fde170d5f6c3a1431e70ae390ab835f225"
+    },
+    {
+      "path": "N4_L120_res\\streams32_p172800_analysis_24229115\\charge_moments.csv",
+      "sha256": "f88ca489a3b3cc71163e799e399b739e16d5b3219e4e9abf79e32161046abe50"
+    },
+    {
+      "path": "N4_L120_res\\streams32_p172800_analysis_24229115\\inputs.json",
+      "sha256": "66caa4a744ebdc6383939f8c4e6d104783bdef60d2f98a7c37053a0e3c5f566a"
+    }
+  ],
+  "points": 192,
+  "source_beta": 0.7,
+  "theta": 0,
+  "NS_error": "whole-independent-stream bootstrap",
+  "MCMC_error": "blocked jackknife; 20000 MC steps discarded; 128-measurement blocks for L22/L38, 512 for L66/L90/L120",
+  "unavailable": [],
+  "notes": "No second moments inferred from means. No charge values supplied by screenshot Table III.",
+  "update_status": "Exact expanded-cohort charge moments: L66/L90 32 streams, L120 32 streams/172800 proposals. Baseline24/86400 L120 moments remain missing."
+}

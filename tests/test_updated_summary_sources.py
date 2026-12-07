@@ -57,17 +57,17 @@ class UpdatedSummarySourceTests(unittest.TestCase):
             (folder / "completed").touch()
             (folder / "inputs.json").write_text(json.dumps(dict(
                 L=90, cpn_n=4, source_beta=.7, theta=0, proposals=48600, updates=210000,
-                NS_streams=24, targets=[.95], MCMC_beta=.95, block_size_measurements=512)))
+                NS_streams=32, targets=[.95], MCMC_beta=.95, block_size_measurements=512)))
             (folder / "observables.csv").write_text(
                 "subset,streams,beta,observable,estimate,bootstrap_se,mcmc_mean,mcmc_se\n"
-                "old12,12,0.95,xi_L_squared,60,9,55,2\n"
-                "full24,24,0.95,xi_L_squared,53,4,55,2\n")
+                "old24,24,0.95,xi_L_squared,53,4,55,2\n"
+                "full32,32,0.95,xi_L_squared,49,3.5,55,2\n")
             points = [dict(method="NS", L=90, beta=.95, xi_L_squared=60),
                       dict(method="MCMC", L=90, beta=.95, xi_L_squared=55)]
             with patch.multiple(sources, REPO=root, HIGH_ROOT=root / "absent"):
                 sources.add_high_proposal_point(points, [], ("xi_L_squared",))
             ns, = [p for p in points if p["method"] == "NS"]
-            self.assertEqual((ns["xi_L_squared"], ns["streams"], ns["cohort"]), (53, 24, "baseline"))
+            self.assertEqual((ns["xi_L_squared"], ns["streams"], ns["cohort"]), (49, 32, "baseline"))
 
     def test_incomplete_new_analysis_is_not_used(self):
         with TemporaryDirectory() as tmp:

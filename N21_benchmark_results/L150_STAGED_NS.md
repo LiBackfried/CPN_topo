@@ -1,0 +1,91 @@
+# N=21 L=150 reweighting from β₀=0.60
+
+All NS streams start in the β₀=0.60, θ=0 prior. The campaign tests
+whether those streams reach β=0.70–0.75 at a practical depth.
+
+## Stages
+
+| Stage | Cumulative NS updates per stream | New updates | Purpose |
+| --- | ---: | ---: | --- |
+| Pilot | 500 | 500 | Measure live-point initialization and NS loop times |
+| First continuation | 5,000 | 4,500 | Check early depth and stream weight diagnostics |
+| Second continuation | 20,000 | 15,000 | Revisit stability and target weight concentration |
+| Third continuation | 50,000 | 30,000 | Assess the reach of β₀=0.60 at greater depth |
+
+The four independent hot starts each use 50 live points, 20,000 cycles of
+warmup, spacing 4,096 cycles, four overrelaxation sweeps, and 67,500
+proposals per NS update. Each initial live set costs 224,800 MC cycles
+with the current initializer. The pilot records its exact wall time and
+measures the initial live-point energy and Q_U after 25 cooling sweeps.
+[MCMC spacing evidence](MCMC_PRIOR_200K_RESULTS.md) · [Local loop timing](../N21_volume_benchmark_20261124/REPORT.md)
+
+The listed continuation depths are planning checkpoints. Use the
+measured cost and depth diagnostics to choose whether to submit the
+next stage. The launcher accepts other cumulative depths if needed.
+
+## Submit on UBELIX
+
+Sync the L150 launchers, the updated N=21 build helper, and the updated
+`src/cpn_ns.c` to the UBELIX checkout. Build and submit the pilot:
+
+```bash
+cd /storage/homefs/lb25v444/cpn_nestsampl/CPN_topo
+bash N21_L72_ubelix_benchmark/build_N21_ubelix.sh l150
+bash N21_L150_ubelix_benchmark/submit_ubelix.sh pilot
+```
+
+The helper builds `cpn_ns_L150_N21` privately. The campaign snapshots
+this executable and the analysis. Each submission uses four one-core
+simulation tasks and one dependent analysis. The pilot requests 40 hours.
+The earlier MCMC rate of 0.557 s/cycle projects about 35 hours for the
+initializer alone. The pilot measures the actual time.
+The continuation default is 12 hours, and `NS_WALLTIME` overrides it.
+The driver prints the simulation job ID, dependent analysis ID and
+the scratch campaign path.
+
+For each continuation, set `campaign` to the printed scratch campaign
+path, `parent_job` to the most recent completed simulation job ID, and
+`depth` to the next cumulative total:
+
+```bash
+depth=5000
+bash N21_L150_ubelix_benchmark/submit_ubelix.sh continue "$campaign" "$parent_job" "$depth"
+```
+
+Use the returned simulation ID as the parent for a later 20,000- or
+50,000-update stage. The worker copies the parent live configurations,
+live energies and RNG state into a fresh job directory. It records the
+parent for each stream. The analysis joins each lineage and removes the
+repeated checkpoint measurement. Failed jobs can be retried from the
+last completed parent.
+
+If only the analysis needs a retry, set `simulation_job` to the completed
+simulation ID:
+
+```bash
+bash N21_L150_ubelix_benchmark/submit_ubelix.sh analyze "$campaign" "$simulation_job"
+```
+
+## Interpret each stage
+
+The analysis writes aggregate outputs to
+`N21_benchmark_results/L150_stage_<analysis_job_id>/`. The scratch
+campaign holds the configurations and raw streams.
+
+- `timing.csv` reports initialization, loop and process wall time
+  separately. `initial_live_summary.csv` gives the original live-point
+  estimates for energy and charge by stream.
+- `depth.csv` reweights to β=0.60, 0.61, 0.62, 0.64, 0.66, 0.68, and
+  0.70 through 0.75 in 0.01 steps. It uses the stage prefixes with common
+  energy support across all four streams and 200 paired whole-stream
+  bootstrap replicates. If none have common support, the analysis still
+  saves the timings and reports the coverage gap.
+- `REPORT.md` shows the deepest prefix's target weight in the last
+  tenth of retained ranks and its weight concentration across streams.
+
+Look for target weight away from the deepest sampled edge, contribution
+from several streams, and stable estimates of energy, ξ_L² and
+susceptibility across consecutive depths. These are empirical coverage
+checks. The four-stream uncertainty estimates are exploratory. Direct
+MCMC at a target coupling can check the reweighted observables after
+the coverage diagnostics stabilize.

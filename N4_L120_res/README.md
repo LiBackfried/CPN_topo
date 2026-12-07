@@ -1,5 +1,14 @@
 # L120 screening campaign
 
+An expansion from **32 to 44 high-proposal streams** is prepared locally
+(2026-12-07): 12 fresh streams at 172800 proposals/update and 300000 updates,
+in three four-stream batches with three 100k stages each. Dependent analysis
+compares old32/fresh12/full44 and reuses MCMC 22780263. The old pool includes
+successful recovery 24229114; the 86400-proposal cohort remains separate.
+Submit all three volumes with `bash N4_volume_benchmark/submit_N4_32to44_ubelix.sh`.
+See [the 44-stream setup](../N4_volume_benchmark/N4_44_STREAMS_20261207.md).
+No new jobs have been submitted from this checkout.
+
 On 2026-12-01 the user reported submission of **replacement 24229114**:
 four inherited streams repeat only the final 100k updates from completed
 200k parent **24165979**, reaching 300k. This replaces failed final-stage

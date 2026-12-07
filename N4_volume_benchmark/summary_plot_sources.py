@@ -6,10 +6,10 @@ import math
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
-OUTPUT = REPO / "N4_volume_benchmark/summary_figures_20261202"
+OUTPUT = REPO / "N4_volume_benchmark/summary_figures_20261204"
 UPDATED_ANALYSES = {
-    66: "N4_L66_res/streams24_p26136_analysis_24165971",
-    90: "N4_L90_res/streams24_p48600_analysis_24212058",
+    66: "N4_L66_res/streams32_p26136_analysis_24393419",
+    90: "N4_L90_res/streams32_p48600_analysis_24393422",
     120: "N4_L120_res/streams32_p172800_analysis_24229115",
 }
 HIGH_ROOT = REPO / UPDATED_ANALYSES[120]

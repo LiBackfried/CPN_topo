@@ -124,7 +124,7 @@ def plot_volume(output):
     fig.text(.52, .918, r"NS source $\beta_0=0.70$, $\theta=0$; direct MCMC and matching Table III points", ha="center", fontsize=11)
     fig.text(.06, .065, r"Statistical $1\sigma$ errors; $\sigma_\xi=\sigma_{\xi^2}/(2\xi)$. "
              "Volume axis is logarithmic; panels use separate vertical scales.", fontsize=10)
-    fig.text(.06, .025, r"L66/L90: 24 streams. L120 triangles: separate 32-stream, 172800-proposal cohort. Derived roots omitted if $\xi_L^2-\sigma_{\xi^2}\leq0$.",
+    fig.text(.06, .025, r"L66/L90: 32 streams. L120 triangles: separate 32-stream, 172800-proposal cohort. Derived roots omitted if $\xi_L^2-\sigma_{\xi^2}\leq0$.",
              fontsize=10, color=".35")
     save_figure(fig, output, "xi_L_vs_volume")
 
