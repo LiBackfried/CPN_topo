@@ -1,0 +1,77 @@
+N4 44-stream campaign records: /storage/homefs/lb25v444/cpn_nestsampl/CPN_topo/N4_volume_benchmark/streams44.7xxO6u
+sbatch: --------------------------------------------------
+sbatch: This job generates no costs!
+sbatch: --------------------------------------------------
+Submitted L66 batch 1 stage 1: 24595651, four streams, 110000 cumulative updates, seed base 1877924522
+sbatch: --------------------------------------------------
+sbatch: This job generates no costs!
+sbatch: --------------------------------------------------
+Submitted L66 batch 2 stage 1: 24595652, four streams, 110000 cumulative updates, seed base 468813322
+sbatch: --------------------------------------------------
+sbatch: This job generates no costs!
+sbatch: --------------------------------------------------
+Submitted L66 batch 3 stage 1: 24595653, four streams, 110000 cumulative updates, seed base 1182534937
+sbatch: --------------------------------------------------
+sbatch: This job generates no costs!
+sbatch: --------------------------------------------------
+Queued L66 analysis 24595654: 32 old + 12 fresh streams; leaves 24595651 24595652 24595653, MCMC 22587511
+Scheduler dependency: afterok:24595651:24595652:24595653; records: /storage/homefs/lb25v444/cpn_nestsampl/CPN_topo/N4_volume_benchmark/streams44.7xxO6u/jobs.tsv
+sbatch: --------------------------------------------------
+sbatch: This job generates no costs!
+sbatch: --------------------------------------------------
+Submitted L90 batch 1 stage 1: 24595655, four streams, 210000 cumulative updates, seed base 607720151
+sbatch: --------------------------------------------------
+sbatch: This job generates no costs!
+sbatch: --------------------------------------------------
+Submitted L90 batch 2 stage 1: 24595656, four streams, 210000 cumulative updates, seed base 201695944
+sbatch: --------------------------------------------------
+sbatch: This job generates no costs!
+sbatch: --------------------------------------------------
+Submitted L90 batch 3 stage 1: 24595657, four streams, 210000 cumulative updates, seed base 696445440
+sbatch: --------------------------------------------------
+sbatch: This job generates no costs!
+sbatch: --------------------------------------------------
+Queued L90 analysis 24595658: 32 old + 12 fresh streams; leaves 24595655 24595656 24595657, MCMC 22635137
+Scheduler dependency: afterok:24595655:24595656:24595657; records: /storage/homefs/lb25v444/cpn_nestsampl/CPN_topo/N4_volume_benchmark/streams44.7xxO6u/jobs.tsv
+sbatch: --------------------------------------------------
+sbatch: This job generates no costs!
+sbatch: --------------------------------------------------
+Submitted L120 batch 1 stage 1: 24595659, four streams, 100000 cumulative updates, seed base 1007643262
+sbatch: --------------------------------------------------
+sbatch: This job generates no costs!
+sbatch: --------------------------------------------------
+Submitted L120 batch 1 stage 2: 24595660, four streams, 200000 cumulative updates, seed base 1007643262
+sbatch: --------------------------------------------------
+sbatch: This job generates no costs!
+sbatch: --------------------------------------------------
+Submitted L120 batch 1 stage 3: 24595661, four streams, 300000 cumulative updates, seed base 1007643262
+sbatch: --------------------------------------------------
+sbatch: This job generates no costs!
+sbatch: --------------------------------------------------
+Submitted L120 batch 2 stage 1: 24595662, four streams, 100000 cumulative updates, seed base 528674414
+sbatch: --------------------------------------------------
+sbatch: This job generates no costs!
+sbatch: --------------------------------------------------
+Submitted L120 batch 2 stage 2: 24595663, four streams, 200000 cumulative updates, seed base 528674414
+sbatch: --------------------------------------------------
+sbatch: This job generates no costs!
+sbatch: --------------------------------------------------
+Submitted L120 batch 2 stage 3: 24595664, four streams, 300000 cumulative updates, seed base 528674414
+sbatch: --------------------------------------------------
+sbatch: This job generates no costs!
+sbatch: --------------------------------------------------
+Submitted L120 batch 3 stage 1: 24595665, four streams, 100000 cumulative updates, seed base 330014916
+sbatch: --------------------------------------------------
+sbatch: This job generates no costs!
+sbatch: --------------------------------------------------
+Submitted L120 batch 3 stage 2: 24595666, four streams, 200000 cumulative updates, seed base 330014916
+sbatch: --------------------------------------------------
+sbatch: This job generates no costs!
+sbatch: --------------------------------------------------
+Submitted L120 batch 3 stage 3: 24595667, four streams, 300000 cumulative updates, seed base 330014916
+sbatch: --------------------------------------------------
+sbatch: This job generates no costs!
+sbatch: --------------------------------------------------
+Queued L120 analysis 24595668: 32 old + 12 fresh streams; leaves 24595661 24595664 24595667, MCMC 22780263
+Scheduler dependency: afterok:24595661:24595664:24595667; records: /storage/homefs/lb25v444/cpn_nestsampl/CPN_topo/N4_volume_benchmark/streams44.7xxO6u/jobs.tsv
+Records, seeds, logs and analysis retry commands: /storage/homefs/lb25v444/cpn_nestsampl/CPN_topo/N4_volume_benchmark/streams44.7xxO6u

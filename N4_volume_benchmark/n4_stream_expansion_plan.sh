@@ -50,3 +50,15 @@ n4_44_stream_plan() {
     esac
     old_count=32 fresh_count=12 batches=3 total_count=44 analysis_time=12:00:00
 }
+
+# Fourth expansion: retain all completed 44 streams and add twelve per volume.
+n4_56_stream_plan() {
+    n4_44_stream_plan "$1" || return
+    case $L in
+        66) old_ids+=(24595651 24595652 24595653) ;;
+        90) old_ids+=(24595655 24595656 24595657) ;;
+        120) old_ids+=(24595661 24595664 24595667) ;;
+    esac
+    old_count=44 fresh_count=12 batches=3 total_count=56 analysis_mem=8G
+    if ((L==120)); then analysis_mem=12G; fi
+}

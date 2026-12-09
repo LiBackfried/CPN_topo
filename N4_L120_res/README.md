@@ -1,13 +1,34 @@
 # L120 screening campaign
 
-An expansion from **32 to 44 high-proposal streams** is prepared locally
-(2026-12-07): 12 fresh streams at 172800 proposals/update and 300000 updates,
+An expansion from **44 to 56 high-proposal streams** is prepared locally
+(2026-12-09): 12 fresh streams at 172800 proposals/update and 300000 updates,
 in three four-stream batches with three 100k stages each. Dependent analysis
-compares old32/fresh12/full44 and reuses MCMC 22780263. The old pool includes
-successful recovery 24229114; the 86400-proposal cohort remains separate.
-Submit all three volumes with `bash N4_volume_benchmark/submit_N4_32to44_ubelix.sh`.
-See [the 44-stream setup](../N4_volume_benchmark/N4_44_STREAMS_20261207.md).
+compares old44/fresh12/full56 and reuses MCMC 22780263. The old pool retains
+recovery 24229114; the separate 86400-proposal cohort is not merged.
+Submit all three volumes with `bash N4_volume_benchmark/submit_N4_44to56_ubelix.sh`.
+See [the 56-stream setup](../N4_volume_benchmark/N4_56_STREAMS_20261209.md).
 No new jobs have been submitted from this checkout.
+
+The **44-stream analysis 24595668 is pulled and complete**, checked
+2026-12-09. At beta=1, xi²=**99.34 ± 5.45**, versus MCMC **98.79 ± 2.96**.
+All five directly compared pooled observables are within one combined SE;
+pooled action/conditional joint p values are 0.414/0.484. The latest fresh12
+also agrees, and depth is stable from 270k to 300k. See
+[the 44-stream review](../N4_volume_benchmark/N4_44_STREAMS_REVIEW_20261209.md#l120).
+
+On 2026-12-07 the user reported submission of three four-stream batches:
+**24595659 → 24595660 → 24595661**, **24595662 → 24595663 → 24595664**, and
+**24595665 → 24595666 → 24595667**. Each reaches 300000 updates at 172800
+proposals/update, adding 12 fresh streams for an eventual **44-stream** pool.
+Analysis **24595668** depends on leaves **24595661/24595664/24595667**,
+compares old32/fresh12/full44 and reuses MCMC **22780263**. The old pool
+retains recovery 24229114; the 86400-proposal cohort remains separate.
+Records/logs: `N4_volume_benchmark/streams44.7xxO6u/`; pulled output:
+`N4_L120_res/streams44_p172800_analysis_24595668/`.
+See [the submission manifest](../N4_volume_benchmark/reported_N4_44_stream_jobs_20261207.tsv).
+See [the 44-stream setup](../N4_volume_benchmark/N4_44_STREAMS_20261207.md).
+Main and charge-export completion markers have now been checked locally;
+raw scratch histories and remote accounting were not queried.
 
 On 2026-12-01 the user reported submission of **replacement 24229114**:
 four inherited streams repeat only the final 100k updates from completed

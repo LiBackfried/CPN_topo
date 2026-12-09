@@ -1,12 +1,31 @@
 # L90 screening campaign
 
-An expansion from **32 to 44 streams** is prepared locally (2026-12-07):
+An expansion from **44 to 56 streams** is prepared locally (2026-12-09):
 12 fresh streams at 48600 proposals/update and 210000 updates, followed
-by dependent old32/fresh12/full44 analysis reusing MCMC 22635137.
-The old pool includes successful replacement 24211897.
-Submit all three volumes with `bash N4_volume_benchmark/submit_N4_32to44_ubelix.sh`.
-See [the 44-stream setup](../N4_volume_benchmark/N4_44_STREAMS_20261207.md).
+by dependent old44/fresh12/full56 analysis reusing MCMC 22635137.
+All completed streams, including recovery 24211897, remain in the old pool.
+Submit all three volumes with `bash N4_volume_benchmark/submit_N4_44to56_ubelix.sh`.
+See [the 56-stream setup](../N4_volume_benchmark/N4_56_STREAMS_20261209.md).
 No new jobs have been submitted from this checkout.
+
+The **44-stream analysis 24595658 is pulled and complete**, checked
+2026-12-09. At beta=0.95, xi²=**51.04 ± 3.42**, versus MCMC **54.96 ± 1.55**
+(1.04 combined SE). Pooled action/conditional joint p values are 0.105/0.329.
+Fresh12's canonical observables agree, with a borderline conditional Gk
+feature (joint p=0.048). Depth is stable from 180k to 210k. See
+[the 44-stream review](../N4_volume_benchmark/N4_44_STREAMS_REVIEW_20261209.md#l90).
+
+On 2026-12-07 the user reported submission of **24595655/24595656/24595657**:
+12 fresh streams at 48600 proposals/update and 210000 updates, for an
+eventual **44-stream** ensemble. Analysis **24595658** depends on all three,
+compares old32/fresh12/full44 and reuses MCMC **22635137**. The old pool
+retains successful replacement 24211897. Records/logs:
+`N4_volume_benchmark/streams44.7xxO6u/`; pulled output:
+`N4_L90_res/streams44_p48600_analysis_24595658/`.
+See [the submission manifest](../N4_volume_benchmark/reported_N4_44_stream_jobs_20261207.tsv).
+See [the 44-stream setup](../N4_volume_benchmark/N4_44_STREAMS_20261207.md).
+Main and charge-export completion markers have now been checked locally;
+raw scratch histories and remote accounting were not queried.
 
 The **32-stream analysis 24393422 is pulled and complete**, checked
 2026-12-04. At beta=0.95, xi²=**48.87 ± 3.51**, versus MCMC

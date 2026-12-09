@@ -23,6 +23,48 @@ The listed continuation depths are planning checkpoints. Use the
 measured cost and depth diagnostics to choose whether to submit the
 next stage. The launcher accepts other cumulative depths if needed.
 
+## UBELIX job record
+
+| Stage | Simulation job | Dependent analysis job | Cumulative updates per stream | Recorded status |
+| --- | ---: | ---: | ---: | --- |
+| Timing pilot | 24595691 | 24595692 | 500 | Analysis complete |
+
+- Scratch campaign `/scratch/network/users/lb25v444/out_data/ns_N21_L150_b060.XNlKjLhM`
+- Analysis output `/storage/homefs/lb25v444/cpn_nestsampl/CPN_topo/N21_benchmark_results/L150_stage_24595692`
+
+```bash
+sacct -j 24595691,24595692 --format=JobID,JobName,State,ExitCode,Elapsed,AllocCPUS,MaxRSS
+```
+
+## Pilot results
+
+All four streams completed. On AMD EPYC 7742, median live-point
+initialization took 6.09 h (5.96–6.22 h), and median NS loop time was
+0.997 s/update (0.808–1.195 s/update). The longest process took 6.39 h.
+The loop ran 2.09 times slower than the 0.4765 s/update local smoke
+benchmark, measured on a different machine. The earlier 35 h
+initializer projection used the timing of a regular MCMC run that
+measured and cooled configurations every cycle. The measured NS
+initializer has a different workload.
+[Pilot timings](L150_stage_24595692/timing.csv) · [Local benchmark](../N21_volume_benchmark_20261124/REPORT.md)
+
+At the source β=0.60, the pilot gives ⟨E⟩/(NV) = 1.716930(180) and
+10⁴χₜ = 9.30(62), consistent with the direct MCMC values 1.7167245(76)
+and 9.312(256). Across the 200 initial live points, mean Q_U was 0.21
+and mean Q_U² was 22.17. These checks use the charge at 25 cooling sweeps.
+[Initial live sets](L150_stage_24595692/initial_live_summary.csv) · [Direct MCMC](MCMC_PRIOR_200K_RESULTS.md)
+
+At the common energy cutoff ε ≈ 0.853789 (−log X = 9.055), the final
+tenth of retained points carries 85.1% of the weight at β=0.61 and
+essentially all of it at β=0.70–0.75. In the target range, the largest
+stream contributes 46.4–54.7% of the weight and the quadrature ESS
+falls from 13.9 to 8.9. The 500-update pilot leaves the target range
+unresolved and provides a timing basis for the 5,000-update checkpoint.
+The extra 4,500 updates project to 1.25 h at the median pilot rate or
+1.49 h at the slowest pilot rate, excluding checkpoint loading and
+assuming a comparable loop rate at greater depth.
+[Analysis report](L150_stage_24595692/REPORT.md) · [Coverage diagnostics](L150_stage_24595692/depth.csv)
+
 ## Submit on UBELIX
 
 Sync the L150 launchers, the updated N=21 build helper, and the updated
@@ -36,9 +78,7 @@ bash N21_L150_ubelix_benchmark/submit_ubelix.sh pilot
 
 The helper builds `cpn_ns_L150_N21` privately. The campaign snapshots
 this executable and the analysis. Each submission uses four one-core
-simulation tasks and one dependent analysis. The pilot requests 40 hours.
-The earlier MCMC rate of 0.557 s/cycle projects about 35 hours for the
-initializer alone. The pilot measures the actual time.
+simulation tasks and one dependent analysis. A fresh pilot requests 40 hours.
 The continuation default is 12 hours, and `NS_WALLTIME` overrides it.
 The driver prints the simulation job ID, dependent analysis ID and
 the scratch campaign path.

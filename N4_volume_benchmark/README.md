@@ -1,12 +1,23 @@
 # CP³ volume and reweighting benchmark on UBELIX
 
-To expand the completed L66/L90/L120 ensembles from **32 to 44 streams each**,
-sync the updated files to UBELIX and run
-`bash N4_volume_benchmark/submit_N4_32to44_ubelix.sh`.
-It adds 12 independent streams per volume and queues separate dependent
-old32/fresh12/full44 analyses. See
+To expand L66/L90/L120 from **44 to 56 streams each**, sync the updated
+files to UBELIX and run `bash N4_volume_benchmark/submit_N4_44to56_ubelix.sh`.
+It adds twelve independent streams per volume and queues separate
+old44/fresh12/full56 analyses. See
+[the 56-stream setup](N4_56_STREAMS_20261209.md) for parameters, resources,
+records and guarded analysis retries. This new campaign is prepared locally only.
+
+The user reported submission of the L66/L90/L120 expansion from **32 to 44
+streams each** on **2026-12-07**, under `streams44.7xxO6u`. It adds 12
+independent streams per volume. Dependent old32/fresh12/full44 analyses are
+**24595654** (L66), **24595658** (L90), and **24595668** (L120). All three
+are now pulled and complete (checked 2026-12-09); see
+[the 44-stream results review](N4_44_STREAMS_REVIEW_20261209.md). See
 [the 44-stream setup](N4_44_STREAMS_20261207.md) for parameters, records and
-guarded analysis retries. This new campaign is prepared locally only.
+guarded analysis retries and [the submission manifest](reported_N4_44_stream_jobs_20261207.tsv)
+for all jobs, seeds and dependencies. Raw scratch histories and remote
+accounting were not queried; do not rerun the submission helper to monitor
+this campaign.
 
 The user reported submission of the L66/L90 expansion from **24 to 32 streams
 each** on **2026-12-03**, under `streams32.GAkWqc`. Fresh jobs are

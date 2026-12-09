@@ -1,11 +1,29 @@
 # L66 campaign and analysis outputs
 
-An expansion from **32 to 44 streams** is prepared locally (2026-12-07):
+An expansion from **44 to 56 streams** is prepared locally (2026-12-09):
 12 fresh streams at 26136 proposals/update and 110000 updates, followed
-by dependent old32/fresh12/full44 analysis reusing MCMC 22587511.
-Submit all three volumes with `bash N4_volume_benchmark/submit_N4_32to44_ubelix.sh`.
-See [the 44-stream setup](../N4_volume_benchmark/N4_44_STREAMS_20261207.md).
+by dependent old44/fresh12/full56 analysis reusing MCMC 22587511.
+Submit all three volumes with `bash N4_volume_benchmark/submit_N4_44to56_ubelix.sh`.
+See [the 56-stream setup](../N4_volume_benchmark/N4_56_STREAMS_20261209.md).
 No new jobs have been submitted from this checkout.
+
+The **44-stream analysis 24595654 is pulled and complete**, checked
+2026-12-09. At beta=0.9, xi²=**28.97 ± 1.46**, versus MCMC **29.82 ± 0.81**.
+Pooled action/conditional joint p values are 0.516/0.672; fresh12's integrated
+Gk remains high at 2.83 marginal combined SE (full44: 1.95 SE). The latest
+fresh susceptibility agrees with MCMC. Depth is stable from 100k to 110k.
+See [the 44-stream review](../N4_volume_benchmark/N4_44_STREAMS_REVIEW_20261209.md#l66).
+
+On 2026-12-07 the user reported submission of **24595651/24595652/24595653**:
+12 fresh streams at 26136 proposals/update and 110000 updates, for an
+eventual **44-stream** ensemble. Analysis **24595654** depends on all three,
+compares old32/fresh12/full44 and reuses MCMC **22587511**. Records/logs:
+`N4_volume_benchmark/streams44.7xxO6u/`; pulled output:
+`N4_L66_res/streams44_p26136_analysis_24595654/`.
+See [the submission manifest](../N4_volume_benchmark/reported_N4_44_stream_jobs_20261207.tsv).
+See [the 44-stream setup](../N4_volume_benchmark/N4_44_STREAMS_20261207.md).
+Main and charge-export completion markers have now been checked locally;
+raw scratch histories and remote accounting were not queried.
 
 The **32-stream analysis 24393419 is pulled and complete**, checked
 2026-12-04. At beta=0.9, xi²=**29.78 ± 1.68** agrees with MCMC
