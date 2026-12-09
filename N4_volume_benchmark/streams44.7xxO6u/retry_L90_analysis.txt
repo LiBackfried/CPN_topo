@@ -1,0 +1,1 @@
+env NS_SCRATCH=/scratch/network/users/lb25v444/out_data bash /storage/homefs/lb25v444/cpn_nestsampl/CPN_topo/N4_volume_benchmark/retry_N4_streams44_analysis_ubelix.sh 90 /storage/homefs/lb25v444/cpn_nestsampl/CPN_topo/N4_volume_benchmark/streams44.7xxO6u
