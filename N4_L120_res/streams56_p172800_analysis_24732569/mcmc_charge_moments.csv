@@ -1,0 +1,7 @@
+method,L,beta,observable,estimate,standard_error,input_file
+MCMC,120,1.0,mean_Q_U,0.0022155868237347417,0.005769966743848594,/storage/homefs/lb25v444/cpn_nestsampl/CPN_topo/N4_L120_res/streams56_p172800_analysis_24732569/inputs.json
+MCMC,120,1.0,mean_Q_U_squared,7.364896924083769,0.02043501850986553,/storage/homefs/lb25v444/cpn_nestsampl/CPN_topo/N4_L120_res/streams56_p172800_analysis_24732569/inputs.json
+MCMC,120,1.0,mean_Q_z,0.0020860602094240626,0.005763788659910763,/storage/homefs/lb25v444/cpn_nestsampl/CPN_topo/N4_L120_res/streams56_p172800_analysis_24732569/inputs.json
+MCMC,120,1.0,mean_Q_z_squared,7.360206697207679,0.020406285475418905,/storage/homefs/lb25v444/cpn_nestsampl/CPN_topo/N4_L120_res/streams56_p172800_analysis_24732569/inputs.json
+MCMC,120,1.0,mean_Q_plaquette,0.002149763227902658,0.005757135083089342,/storage/homefs/lb25v444/cpn_nestsampl/CPN_topo/N4_L120_res/streams56_p172800_analysis_24732569/inputs.json
+MCMC,120,1.0,mean_Q_plaquette_squared,7.339507503714675,0.02037062693182244,/storage/homefs/lb25v444/cpn_nestsampl/CPN_topo/N4_L120_res/streams56_p172800_analysis_24732569/inputs.json
