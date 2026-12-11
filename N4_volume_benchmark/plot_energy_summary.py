@@ -122,7 +122,7 @@ def plot_energy(output):
                    columnspacing=1.0, handletextpad=.4, borderaxespad=0)
     fig.text(.08, .085, r"Normalization: $E=2\epsilon$, $H=NVE=2NV\epsilon$, $N=4$. "
              r"The dimensionless action is $S_\beta=\beta H$.", fontsize=10)
-    fig.text(.08, .035, r"L66/L90: 32 streams. L120 circles: 24 streams/86400 proposals; triangles: 32 streams/172800. Statistical $1\sigma$ errors.",
+    fig.text(.08, .035, r"L66/L90: 56 streams. L120 circles: 24 streams/86400 proposals; triangles: 56 streams/172800. Statistical $1\sigma$ errors.",
              fontsize=10, color=".35")
     for extension in ("png", "pdf", "svg"):
         path = output / f"energy_summary.{extension}"

@@ -1,0 +1,10 @@
+{
+  "baseline24": {
+    "path": "C:\\Liane\\00_Doktorat\\PhD_projects\\CPN_NestSamp\\CPN_topo\\N4_L120_res\\proposals172800_24streams_analysis_23615831\\charge_distributions\\baseline24\\charge_distributions.csv",
+    "sha256": "e4e2925636c2293aa8d53c24aa6157d3b89ce96ffcdb4adb19a1ef0826ba2746"
+  },
+  "control56": {
+    "path": "C:\\Liane\\00_Doktorat\\PhD_projects\\CPN_NestSamp\\CPN_topo\\N4_L120_res\\streams56_p172800_analysis_24732569\\charge_distributions\\charge_distributions.csv",
+    "sha256": "6aeb1076c2cee3b01948dbf7506dd4525a8eba8ccb4043da2eff62f8779aad08"
+  }
+}

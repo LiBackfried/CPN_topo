@@ -3,7 +3,8 @@
 set -euo pipefail
 fixture_dir=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)
 source "$fixture_dir/test_N4_44_stream_launchers.sh"
-for file in submit_N4_44to56_ubelix.sh retry_N4_streams56_analysis_ubelix.sh; do
+for file in submit_N4_44to56_ubelix.sh retry_N4_streams56_analysis_ubelix.sh \
+    submit_N4_staged_expansion_ubelix.sh retry_N4_staged_analysis_ubelix.sh; do
     cp "$repo/N4_volume_benchmark/$file" "$project/N4_volume_benchmark/"
     bash -n "$project/N4_volume_benchmark/$file"
 done

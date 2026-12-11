@@ -1,13 +1,17 @@
 # L120 screening campaign
 
-An expansion from **44 to 56 high-proposal streams** is prepared locally
-(2026-12-09): 12 fresh streams at 172800 proposals/update and 300000 updates,
-in three four-stream batches with three 100k stages each. Dependent analysis
-compares old44/fresh12/full56 and reuses MCMC 22780263. The old pool retains
-recovery 24229114; the separate 86400-proposal cohort is not merged.
-Submit all three volumes with `bash N4_volume_benchmark/submit_N4_44to56_ubelix.sh`.
+On 2026-12-09 the user reported submission of three four-stream batches:
+**24732560 → 24732561 → 24732562**, **24732563 → 24732564 → 24732565**, and
+**24732566 → 24732567 → 24732568**. Each reaches 300000 updates at 172800
+proposals/update, adding 12 streams for an eventual **56-stream** pool.
+Analysis **24732569** depends on leaves **24732562/24732565/24732568**,
+compares old44/fresh12/full56 and reuses MCMC **22780263**. The old pool
+retains recovery 24229114; the 86400-proposal cohort remains separate.
+Records/logs: `N4_volume_benchmark/streams56.BRN4Gw/`; expected output:
+`N4_L120_res/streams56_p172800_analysis_24732569/`.
+See [the submission manifest](../N4_volume_benchmark/reported_N4_56_stream_jobs_20261209.tsv).
 See [the 56-stream setup](../N4_volume_benchmark/N4_56_STREAMS_20261209.md).
-No new jobs have been submitted from this checkout.
+Submissions are user-reported; completion has not been checked.
 
 The **44-stream analysis 24595668 is pulled and complete**, checked
 2026-12-09. At beta=1, xi²=**99.34 ± 5.45**, versus MCMC **98.79 ± 2.96**.

@@ -124,7 +124,7 @@ def plot_volume(output):
     fig.text(.52, .918, r"NS source $\beta_0=0.70$, $\theta=0$; direct MCMC and matching Table III points", ha="center", fontsize=11)
     fig.text(.06, .065, r"Statistical $1\sigma$ errors; $\sigma_\xi=\sigma_{\xi^2}/(2\xi)$. "
              "Volume axis is logarithmic; panels use separate vertical scales.", fontsize=10)
-    fig.text(.06, .025, r"L66/L90: 32 streams. L120 triangles: separate 32-stream, 172800-proposal cohort. Derived roots omitted if $\xi_L^2-\sigma_{\xi^2}\leq0$.",
+    fig.text(.06, .025, r"L66/L90: 56 streams. L120 triangles: 56 streams, 172800 proposals. Derived roots omitted if $\xi_L^2-\sigma_{\xi^2}\leq0$.",
              fontsize=10, color=".35")
     save_figure(fig, output, "xi_L_vs_volume")
 
@@ -145,7 +145,7 @@ def plot_volume(output):
         fig.legend(handles=legend_handles(method, palettes, norm), title=("Nested sampling" if method == "NS" else method),
                    loc="upper left", bbox_to_anchor=(anchor, .85), ncol=3 if method == "NS" else 5, frameon=False,
                    handlelength=1, columnspacing=.7, handletextpad=.3, fontsize=9, borderaxespad=0)
-    fig.text(.08, .07, r"L120 circle: baseline24/86400 proposals; triangle: high-proposal32/172800. "
+    fig.text(.08, .07, r"L120 circle: 24 streams/86400 proposals; triangle: 56 streams/172800. "
              r"The $L=38$ MCMC reference is at $\beta=1.00$ and is absent here.", fontsize=10)
     save_figure(fig, output, "xi_L_vs_volume_table_targets")
 

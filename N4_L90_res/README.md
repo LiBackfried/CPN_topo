@@ -1,12 +1,15 @@
 # L90 screening campaign
 
-An expansion from **44 to 56 streams** is prepared locally (2026-12-09):
-12 fresh streams at 48600 proposals/update and 210000 updates, followed
-by dependent old44/fresh12/full56 analysis reusing MCMC 22635137.
-All completed streams, including recovery 24211897, remain in the old pool.
-Submit all three volumes with `bash N4_volume_benchmark/submit_N4_44to56_ubelix.sh`.
+On 2026-12-09 the user reported submission of **24732556/24732557/24732558**:
+12 fresh streams at 48600 proposals/update and 210000 updates, for an
+eventual **56-stream** pool. Analysis **24732559** depends on all three,
+compares old44/fresh12/full56 and reuses MCMC **22635137**. The old pool
+retains recovery 24211897. Records/logs:
+`N4_volume_benchmark/streams56.BRN4Gw/`; expected output:
+`N4_L90_res/streams56_p48600_analysis_24732559/`.
+See [the submission manifest](../N4_volume_benchmark/reported_N4_56_stream_jobs_20261209.tsv).
 See [the 56-stream setup](../N4_volume_benchmark/N4_56_STREAMS_20261209.md).
-No new jobs have been submitted from this checkout.
+Submissions are user-reported; completion has not been checked.
 
 The **44-stream analysis 24595658 is pulled and complete**, checked
 2026-12-09. At beta=0.95, xi²=**51.04 ± 3.42**, versus MCMC **54.96 ± 1.55**

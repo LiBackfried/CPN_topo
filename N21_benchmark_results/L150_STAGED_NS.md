@@ -8,8 +8,8 @@ whether those streams reach β=0.70–0.75 at a practical depth.
 | Stage | Cumulative NS updates per stream | New updates | Purpose |
 | --- | ---: | ---: | --- |
 | Pilot | 500 | 500 | Measure live-point initialization and NS loop times |
-| First continuation | 5,000 | 4,500 | Check early depth and stream weight diagnostics |
-| Second continuation | 20,000 | 15,000 | Revisit stability and target weight concentration |
+| First continuation | 10,000 | 9,500 | Check early depth and stream weight diagnostics |
+| Second continuation | 20,000 | 10,000 | Revisit stability and target weight concentration |
 | Third continuation | 50,000 | 30,000 | Assess the reach of β₀=0.60 at greater depth |
 
 The four independent hot starts each use 50 live points, 20,000 cycles of
@@ -28,12 +28,16 @@ next stage. The launcher accepts other cumulative depths if needed.
 | Stage | Simulation job | Dependent analysis job | Cumulative updates per stream | Recorded status |
 | --- | ---: | ---: | ---: | --- |
 | Timing pilot | 24595691 | 24595692 | 500 | Analysis complete |
+| First continuation | 24732621 | 24732622 | 10,000 | Analysis complete |
 
 - Scratch campaign `/scratch/network/users/lb25v444/out_data/ns_N21_L150_b060.XNlKjLhM`
-- Analysis output `/storage/homefs/lb25v444/cpn_nestsampl/CPN_topo/N21_benchmark_results/L150_stage_24595692`
+- Pilot analysis output `/storage/homefs/lb25v444/cpn_nestsampl/CPN_topo/N21_benchmark_results/L150_stage_24595692`
+- First continuation uses the checkpoints from simulation `24595691`. The launcher resolved the scratch path to `/rs_scratch/users/lb25v444/out_data/ns_N21_L150_b060.XNlKjLhM`.
+- First continuation analysis output `/storage/homefs/lb25v444/cpn_nestsampl/CPN_topo/N21_benchmark_results/L150_stage_24732622`
 
 ```bash
 sacct -j 24595691,24595692 --format=JobID,JobName,State,ExitCode,Elapsed,AllocCPUS,MaxRSS
+sacct -j 24732621,24732622 --format=JobID,JobName,State,ExitCode,Elapsed,AllocCPUS,MaxRSS
 ```
 
 ## Pilot results
@@ -59,11 +63,37 @@ tenth of retained points carries 85.1% of the weight at β=0.61 and
 essentially all of it at β=0.70–0.75. In the target range, the largest
 stream contributes 46.4–54.7% of the weight and the quadrature ESS
 falls from 13.9 to 8.9. The 500-update pilot leaves the target range
-unresolved and provides a timing basis for the 5,000-update checkpoint.
-The extra 4,500 updates project to 1.25 h at the median pilot rate or
-1.49 h at the slowest pilot rate, excluding checkpoint loading and
+unresolved and provides a timing basis for the 10,000-update checkpoint.
+The extra 9,500 updates project to 2.63 h at the median pilot rate or
+3.15 h at the slowest pilot rate, excluding checkpoint loading and
 assuming a comparable loop rate at greater depth.
 [Analysis report](L150_stage_24595692/REPORT.md) · [Coverage diagnostics](L150_stage_24595692/depth.csv)
+
+## Results at 10,000 updates per stream
+
+All four streams completed the extra 9,500 updates. Median checkpoint
+loading took 0.18 s. The median NS loop time rose from 0.997 to
+1.264 s/update on AMD EPYC 7742, about 27% above the pilot rate. The
+four rates ranged from 0.978 to 1.330 s/update. The longest process
+took 3 h 31 min. Another 10,000 updates to reach the 20,000 checkpoint
+would take about 3.5–3.7 h at the observed median and slowest rates,
+assuming comparable loop timings.
+[Continuation timings](L150_stage_24732622/timing.csv)
+
+The common cutoff moved from ε = 0.853789 at −log X = 9.055 to
+ε = 0.833981 at −log X = 198.32. At β=0.61, the final tenth of
+the retained ranks now carries about 5 × 10⁻¹³ of the sampled target
+weight. This puts the sampled weight well inside the available range.
+The 500-update prefix was cutoff dominated, so the next depth is
+needed for a stability comparison. The four-stream estimate
+ξ_L² = 9 ± 27 is still unresolved.
+
+At β=0.62, the final tenth still carries 98.9% of the target weight.
+At β=0.70–0.75, it carries essentially all of it. All four streams
+contribute at those targets, with the largest stream carrying
+28.1–30.1%, so the main issue seen here is the common energy cutoff.
+The 20,000-update checkpoint is the next test of depth at β₀=0.60.
+[Continuation report](L150_stage_24732622/REPORT.md) · [Depth comparison](L150_stage_24732622/depth.csv)
 
 ## Submit on UBELIX
 
@@ -88,7 +118,7 @@ path, `parent_job` to the most recent completed simulation job ID, and
 `depth` to the next cumulative total:
 
 ```bash
-depth=5000
+depth=10000
 bash N21_L150_ubelix_benchmark/submit_ubelix.sh continue "$campaign" "$parent_job" "$depth"
 ```
 

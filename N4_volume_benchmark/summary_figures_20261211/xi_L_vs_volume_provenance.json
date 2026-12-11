@@ -1,0 +1,105 @@
+{
+  "inputs": [
+    {
+      "path": "N4_L66_res\\volume_scan.T1n611\\volume_comparison.csv",
+      "sha256": "ea5a5d335d914425ef87f621ecd02a985da8d65be467b0abc4215f806ad6b857"
+    },
+    {
+      "path": "N4_L90_res\\combined210_ns22810844_analysis_22810847\\depth.csv",
+      "sha256": "23c3dd79134f9104d5ed86b344cd17a22d70035a5d8aa25eecbbf0ba200730ac"
+    },
+    {
+      "path": "N4_L90_res\\combined210_ns22810844_analysis_22810847\\mcmc_burn20000\\binning.csv",
+      "sha256": "709fbacac5e8581a519ac0c6f42d96044f532c201c57fad09aa713ed167d03e7"
+    },
+    {
+      "path": "N4_L120_res\\combined24x300_analysis_23350708\\depth.csv",
+      "sha256": "b36558520b1674e5b521482dd335f27c932fe1522142ccec017a409006b671a4"
+    },
+    {
+      "path": "N4_L120_res\\combined24x300_analysis_23350708\\mcmc_burn20000\\binning.csv",
+      "sha256": "2b4ca46b0a307b5fe029eeed65a89b25242d9ab86c62fbdda1dc66a6c632f00d"
+    },
+    {
+      "path": "N4_L66_res\\streams56_p26136_analysis_24732555\\observables.csv",
+      "sha256": "5976004f2e1b8941924c2df71bab561193050e7856d0786d02776cd8a74ea5ed"
+    },
+    {
+      "path": "N4_L66_res\\streams56_p26136_analysis_24732555\\inputs.json",
+      "sha256": "3bfe0675a60c4622ba6dfc1712c79ebe5607b73b96cb1b053307b913687ae37c"
+    },
+    {
+      "path": "N4_L90_res\\streams56_p48600_analysis_24732559\\observables.csv",
+      "sha256": "ddee95924841990189913c269c308c8873b02ceb627670ee03d6b40ef59bef03"
+    },
+    {
+      "path": "N4_L90_res\\streams56_p48600_analysis_24732559\\inputs.json",
+      "sha256": "f5756a8f87ad697392dd92e9020616d35e65754fe3e49f89aa553d3c115f23eb"
+    },
+    {
+      "path": "N4_L120_res\\streams56_p172800_analysis_24732569\\observables.csv",
+      "sha256": "36522a0603979a7f347973821a1582a234975f722858d2e62dafea9ac9636ef4"
+    },
+    {
+      "path": "N4_L120_res\\streams56_p172800_analysis_24732569\\inputs.json",
+      "sha256": "de43d96ad10d28c15706a115df81a7ac5d558405ebd8efc3d54374e47becf88d"
+    },
+    {
+      "path": "N4_L66_res\\reference_targets.csv",
+      "sha256": "4559d32c31307412b8cbfad71dc732a731f9fe57210b85ad081ef11506ceee93"
+    }
+  ],
+  "source_beta": 0.7,
+  "theta": 0,
+  "volume": "V=L^2; logarithmic x axis",
+  "fixed_beta_panels": [
+    0.7,
+    0.75,
+    0.8,
+    0.85,
+    0.9,
+    0.95,
+    1.0
+  ],
+  "NS_points": 30,
+  "MCMC_points": 5,
+  "table_reference_points": 5,
+  "undefined_NS_points_omitted": [
+    {
+      "L": 38,
+      "beta": 0.7
+    },
+    {
+      "L": 66,
+      "beta": 0.7
+    },
+    {
+      "L": 66,
+      "beta": 0.75
+    }
+  ],
+  "xi_uncertainty": "First-order propagation from xi_squared; reference uncertainties as tabulated",
+  "matched_target_pairs": [
+    {
+      "L": 22,
+      "beta": 0.7
+    },
+    {
+      "L": 38,
+      "beta": 0.8
+    },
+    {
+      "L": 66,
+      "beta": 0.9
+    },
+    {
+      "L": 90,
+      "beta": 0.95
+    },
+    {
+      "L": 120,
+      "beta": 1.0
+    }
+  ],
+  "style": "Open circles/Blues for NS; open diamonds/Oranges for MCMC; open squares/Greens for Table III; gradients track volume"
+}

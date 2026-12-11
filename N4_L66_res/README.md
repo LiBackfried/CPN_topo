@@ -1,11 +1,14 @@
 # L66 campaign and analysis outputs
 
-An expansion from **44 to 56 streams** is prepared locally (2026-12-09):
-12 fresh streams at 26136 proposals/update and 110000 updates, followed
-by dependent old44/fresh12/full56 analysis reusing MCMC 22587511.
-Submit all three volumes with `bash N4_volume_benchmark/submit_N4_44to56_ubelix.sh`.
+On 2026-12-09 the user reported submission of **24732552/24732553/24732554**:
+12 fresh streams at 26136 proposals/update and 110000 updates, for an
+eventual **56-stream** pool. Analysis **24732555** depends on all three,
+compares old44/fresh12/full56 and reuses MCMC **22587511**. Records/logs:
+`N4_volume_benchmark/streams56.BRN4Gw/`; expected output:
+`N4_L66_res/streams56_p26136_analysis_24732555/`.
+See [the submission manifest](../N4_volume_benchmark/reported_N4_56_stream_jobs_20261209.tsv).
 See [the 56-stream setup](../N4_volume_benchmark/N4_56_STREAMS_20261209.md).
-No new jobs have been submitted from this checkout.
+Submissions are user-reported; completion has not been checked.
 
 The **44-stream analysis 24595654 is pulled and complete**, checked
 2026-12-09. At beta=0.9, xi²=**28.97 ± 1.46**, versus MCMC **29.82 ± 0.81**.

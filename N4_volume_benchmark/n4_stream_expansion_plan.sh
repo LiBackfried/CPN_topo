@@ -62,3 +62,15 @@ n4_56_stream_plan() {
     old_count=44 fresh_count=12 batches=3 total_count=56 analysis_mem=8G
     if ((L==120)); then analysis_mem=12G; fi
 }
+
+# Retain all fourteen completed four-stream leaves per volume.
+n4_72_stream_plan() {
+    n4_56_stream_plan "$1" || return
+    case $L in
+        66) old_ids+=(24732552 24732553 24732554) ;;
+        90) old_ids+=(24732556 24732557 24732558) ;;
+        120) old_ids+=(24732562 24732565 24732568) ;;
+    esac
+    old_count=56 fresh_count=16 batches=4 total_count=72 analysis_mem=12G
+    if ((L==120)); then analysis_mem=16G; fi
+}

@@ -169,7 +169,7 @@ def plot_charges(output):
     missing = [a for a in availability if a["points"] == 0]
     ns_lattices = sorted({p["L"] for p in points if p["method"] == "NS"})
     fig.text(.08, .105, "NS volumes included: " + ", ".join(str(lattice) for lattice in ns_lattices)
-             + ". L66/L90: 32 streams each; L120: 32 streams, 172800 proposals (triangles).", fontsize=10)
+             + ". L66/L90: 56 streams each; L120: 56 streams, 172800 proposals (triangles).", fontsize=10)
     fig.text(.08, .065, "L120 moments use the expanded high-proposal ensemble; baseline24/86400 exact moment exports remain unavailable.", fontsize=10)
     fig.text(.08, .025, r"Statistical $1\sigma$ errors: NS whole-stream bootstrap; MCMC blocked jackknife. "
              r"Second moments average the measured $Q^2$.", fontsize=10, color="0.35")
@@ -182,7 +182,7 @@ def plot_charges(output):
         "MCMC_error": "blocked jackknife; 20000 MC steps discarded; 128-measurement blocks for L22/L38, 512 for L66/L90/L120",
         "unavailable": [a for a in availability if a["points"] == 0],
         "notes": "No second moments inferred from means. No charge values supplied by screenshot Table III.",
-        "update_status": "Exact expanded-cohort charge moments: L66/L90 32 streams, L120 32 streams/172800 proposals. Baseline24/86400 L120 moments remain missing.",
+        "update_status": "Exact full56 charge moments: L66/L90 56 streams, L120 56 streams/172800 proposals. Baseline24/86400 L120 moments remain missing.",
     }
     (output / "charge_moments_provenance.json").write_text(json.dumps(metadata, indent=2) + "\n", encoding="utf-8")
     print(f"Saved charge plots and {len(points)} exported estimates to {output}")

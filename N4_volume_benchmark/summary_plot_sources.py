@@ -6,11 +6,11 @@ import math
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
-OUTPUT = REPO / "N4_volume_benchmark/summary_figures_20261204"
+OUTPUT = REPO / "N4_volume_benchmark/summary_figures_20261211"
 UPDATED_ANALYSES = {
-    66: "N4_L66_res/streams32_p26136_analysis_24393419",
-    90: "N4_L90_res/streams32_p48600_analysis_24393422",
-    120: "N4_L120_res/streams32_p172800_analysis_24229115",
+    66: "N4_L66_res/streams56_p26136_analysis_24732555",
+    90: "N4_L90_res/streams56_p48600_analysis_24732559",
+    120: "N4_L120_res/streams56_p172800_analysis_24732569",
 }
 HIGH_ROOT = REPO / UPDATED_ANALYSES[120]
 HIGH_COHORT = "L120_172800"

@@ -1,17 +1,25 @@
 # N=4 dataset inventory
 
-Updated: 2026-12-02. All lattice sizes below mean a two-dimensional `L x L`
+Updated: 2026-12-11. All lattice sizes below mean a two-dimensional `L x L`
 lattice in the CP^3 model (`N=4`). This inventory combines saved local results,
 launchers, and previous chats. It records historical production evidence;
 current UBELIX file availability and Slurm state were not checked remotely.
 Unknown job IDs are left explicit.
 
-The latest copied expansion analyses are **24165971 (L66, 24 streams)**,
-**24212058 (L90, 24 streams)**, and **24229115 (L120, 32 streams at 172,800
-proposals/update)**. Each has a local completion marker, saved inputs, and a
-stream inventory with the stated number of distinct seeds. L120 also retains
-a separate 24-stream ensemble at 86,400 proposals/update. Successful recovery
-jobs replace failed stages and do not add independent streams.
+The latest completed analyses have **56 streams per volume**: **24732555**
+(L66), **24732559** (L90), and **24732569** (L120, 172,800 proposals/update).
+The main and charge-export completion markers are present, and the seed
+inventories match the submitted campaign. L120 has a separate **24-stream
+ensemble at 86,400 proposals/update**. Successful recovery jobs replace failed
+stages and do not add independent streams.
+
+See the [2026-12-11 summary figures](N4_volume_benchmark/summary_figures_20261211/)
+for [correlation lengths and susceptibility](N4_volume_benchmark/summary_figures_20261211/correlation_length_susceptibility.pdf),
+[energies](N4_volume_benchmark/summary_figures_20261211/energy_summary.pdf),
+[charge moments](N4_volume_benchmark/summary_figures_20261211/charge_moments.pdf),
+and [charge distributions](N4_volume_benchmark/summary_figures_20261211/charge_distributions/).
+The [72-stream expansion](N4_volume_benchmark/N4_72_STREAMS_20261211.md) is
+prepared locally. The completed inventory below remains at 56 streams per expanded volume.
 
 ## Overview
 
@@ -21,10 +29,10 @@ jobs replace failed stages and do not add independent streams.
 | NS, 4,332 proposals/update | 38 | 0.7 | 16 | 35,000 NS updates | Leaves `22120845`, `22133588`, `22133589`, `22133590` | Produced; original four + twelve fresh streams |
 | NS, 8,664 proposals/update | 38 | 0.7 | 24 | 35,000 NS updates | `22320950`-`22320952`, `22583507`-`22583509` | Produced; two independent twelve-stream cohorts |
 | NS, 12,996 proposals/update | 38 | 0.7 | 12 | 35,000 NS updates | `22587309`, `22587310`, `22587311` | Produced; completed analysis `22587312` |
-| NS, 26,136 proposals/update | 66 | 0.7 | 24 | 110,000 NS updates | `22587433`-`22587435`, `24165967`, `24165969`, `24165970` | Produced; completed expansion analysis `24165971` |
-| NS, 48,600 proposals/update | 90 | 0.7 | 24 | 210,000 NS updates | Leaves `22810844`-`22810846`, `24211897`, `24165975`, `24165976` | Produced; completed recovered analysis `24212058` |
+| NS, 26,136 proposals/update | 66 | 0.7 | 56 | 110,000 NS updates | 14 leaves in L66 section | Completed analysis `24732555` |
+| NS, 48,600 proposals/update | 90 | 0.7 | 56 | 210,000 NS updates | 14 leaves in L90 section | Completed analysis `24732559` |
 | NS, 86,400 proposals/update | 120 | 0.7 | 24 | 300,000 NS updates | Leaves `22885157`, `22904262`, `22904264`, `23350703`, `23350705`, `23350707` | Produced; baseline ensemble, analysis `23350708` |
-| NS, 172,800 proposals/update | 120 | 0.7 | 32 | 300,000 NS updates | Eight leaves listed in L120 section | Produced; completed recovered analysis `24229115` |
+| NS, 172,800 proposals/update | 120 | 0.7 | 56 | 300,000 NS updates | 14 leaves in L120 high-proposal section | Completed analysis `24732569` |
 | Direct MCMC references | 22, 38, 66, 90, 120 | 0.7, 1.0, 0.9, 0.95, 1.0 respectively | 3 per L | L22: 1,000,000 measurements/chain; others: 100,000 | `21347214`, `22121710`, `22587511`, `22635137`, `22780263` | Produced; individual settings and paths below |
 | Hot/cold source-initialization MC pilots | 120 | 0.7 | 4 | 10,000 MC cycles | `23502233` | Produced; completed pilot analysis `23502234` |
 | NS timing campaign, original and optimized code | 22, 38 | 0.7 | 4 per job | 200 and 2,000 NS updates | Successful campaign IDs not recovered | Completed timing report available |
@@ -165,7 +173,7 @@ cover targets 0.8, 0.9, and 1.0. The seven-beta export for all 24 streams at
 The saved action-bin comparisons under `N4_L38_res/` reuse these streams and
 MCMC job `22121710`; different bin counts do not define new simulations.
 
-## L=66: 24-stream production
+## L=66: 56-stream production
 
 All streams use source beta=0.7, 50 live points, 26,136 proposals/update,
 and 110,000 NS updates. Each job has four streams.
@@ -174,14 +182,17 @@ and 110,000 NS updates. Each job has four streams.
 | ---: | --- | --- | ---: | --- |
 | 66 | Original | `22587433`, `22587434`, `22587435` | 12 | `22587436`; copied `N4_L66_res/campaign.HP4pX0/` and `comparison_22587511/` |
 | 66 | Additional | `24165967`, `24165969`, `24165970` | 12 | `24165971`, including original12 and combined24 |
+| 66 | 24 → 32 | `24393417`, `24393418` | 8 | `24393419` |
+| 66 | 32 → 44 | `24595651`, `24595652`, `24595653` | 12 | `24595654` |
+| 66 | 44 → 56 | `24732552`, `24732553`, `24732554` | 12 | **`24732555`** |
 
-The latest output is `N4_L66_res/streams24_p26136_analysis_24165971/`.
-Its completion marker, inputs and `streams.csv` confirm 24 distinct seeds.
+The latest output is [analysis 24732555](N4_L66_res/streams56_p26136_analysis_24732555/).
+Its inputs and `streams.csv` identify all 56 distinct seeds.
 Targets are 0.70, 0.75, 0.80, 0.85, 0.90, 0.95, 1.00. The original twelve
 also have the earlier seven-beta analysis `22622027`. MCMC reference:
 `22587511` at beta=0.9.
 
-## L=90: 24-stream production
+## L=90: 56-stream production
 
 All streams use source beta=0.7, 50 live points, 48,600 proposals/update,
 and 210,000 NS updates at final depth.
@@ -190,14 +201,20 @@ and 210,000 NS updates at final depth.
 | ---: | --- | --- | ---: |
 | 90 | Original depth study | `22635195` (80k) -> `22779059` (140k) -> `22810844` (210k) | 4 |
 | 90 | Two additional fresh batches | `22810845`, `22810846` (210k each) | 8 |
-| 90 | Latest fresh batches | `24211897`, `24165975`, `24165976` (210k each) | 12 |
+| 90 | 12 → 24 | `24211897`, `24165975`, `24165976` (210k each) | 12 |
+| 90 | 24 → 32 | `24393420`, `24393421` | 8 |
+| 90 | 32 → 44 | `24595655`, `24595656`, `24595657` | 12 |
+| 90 | 44 → 56 | `24732556`, `24732557`, `24732558` | 12 |
 
 `24211897` replaces node-failed `24165974` using the same intended four
 seeds; count this batch once. Obsolete analysis `24165977` was cancelled.
 The recovered combined24 analysis is **24212058**, copied with a completion
 marker and 24 distinct seeds to
-`N4_L90_res/streams24_p48600_analysis_24212058/`. Targets are 0.90, 0.95,
-1.00; MCMC reference is `22635137` at beta=0.95.
+`N4_L90_res/streams24_p48600_analysis_24212058/`. The 32- and 44-stream
+analyses are `24393422` and `24595658`. The latest output is
+[analysis 24732559](N4_L90_res/streams56_p48600_analysis_24732559/) with
+56 distinct seeds. Targets are 0.90, 0.95, 1.00. MCMC reference: `22635137`
+at beta=0.95.
 
 Earlier completed screening analyses are `22779028` (80k), `22803861`
 (140k), and `22810847` (original12 at 210k). The 12-stream robustness
@@ -207,7 +224,7 @@ analysis `22974797` reuses those original streams.
 
 Both ensembles use source beta=0.7, theta=0, 50 live points and 300,000 NS
 updates per stream. The lower-proposal ensemble has **24 streams**; the
-higher-proposal ensemble has **32 streams**. Keep the ensembles separate
+higher-proposal ensemble has **56 streams**. Keep the ensembles separate
 when comparing proposal counts. Within each table, all rows represent
 four streams; arrows denote successive segments of the same streams.
 
@@ -228,7 +245,7 @@ and **23350708** (combined24 at 300k). The latest baseline output is
 `N4_L120_res/combined24x300_analysis_23350708/`; the baseline24 input paths
 are also recorded in the later proposal-comparison exports.
 
-### 172,800 proposals/update: 32 streams
+### 172,800 proposals/update: 56 streams
 
 | L | Four-stream batch | UBELIX simulation job history | Final depth |
 | ---: | --- | --- | ---: |
@@ -238,22 +255,29 @@ are also recorded in the later proposal-comparison exports.
 | 120 | Expansion batch 2 | `23615822` (100k) -> `23615823` (200k) -> `23615824` (300k) | 300,000 |
 | 120 | Expansion batch 3 | `23615825` (100k) -> `23615826` (200k) -> `23615827` (300k) | 300,000 |
 | 120 | Expansion batch 4 | `23615828` (100k) -> `23615829` (200k) -> `23615830` (300k) | 300,000 |
-| 120 | Latest expansion batch 1 | `24165978` (100k) -> `24165979` (200k) -> `24229114` (300k) | 300,000 |
-| 120 | Latest expansion batch 2 | `24165981` (100k) -> `24165983` (200k) -> `24165984` (300k) | 300,000 |
+| 120 | 24 → 32, batch 1 | `24165978` (100k) -> `24165979` (200k) -> `24229114` (300k) | 300,000 |
+| 120 | 24 → 32, batch 2 | `24165981` (100k) -> `24165983` (200k) -> `24165984` (300k) | 300,000 |
+| 120 | 32 → 44, batch 1 | `24595659` → `24595660` → `24595661` | 300,000 |
+| 120 | 32 → 44, batch 2 | `24595662` → `24595663` → `24595664` | 300,000 |
+| 120 | 32 → 44, batch 3 | `24595665` → `24595666` → `24595667` | 300,000 |
+| 120 | 44 → 56, batch 1 | `24732560` → `24732561` → `24732562` | 300,000 |
+| 120 | 44 → 56, batch 2 | `24732563` → `24732564` → `24732565` | 300,000 |
+| 120 | 44 → 56, batch 3 | `24732566` → `24732567` → `24732568` | 300,000 |
 
 `24229114` repeats only the final 100k from completed parent `24165979`;
 it replaces node-failed `24165980`. Partial output from the failed stage
 is excluded. The replacement inherits the same four streams, so the
-ensemble contains 32 streams, not 36. Obsolete analysis `24165985` was
+32-stream expansion counts that batch once. Obsolete analysis `24165985` was
 cancelled; its replacement analysis is **24229115**.
 
 Completed analyses are `23502241` (initial control8 versus baseline24),
-`23615831` (expanded control24 versus baseline24), and **24229115**
-(high-proposal old24/fresh8/full32). Latest output:
-`N4_L120_res/streams32_p172800_analysis_24229115/`. Both main and charge-export
-completion markers are present; `inputs.json` and `streams.csv` identify all
-eight accepted leaf jobs and 32 distinct seeds. Targets are 0.90, 0.95, 1.00.
-The direct beta=1.0 MCMC reference remains `22780263` throughout.
+`23615831` (expanded control24 versus baseline24), `24229115`
+(high-proposal old24/fresh8/full32), `24595668` (full44), and
+[24732569](N4_L120_res/streams56_p172800_analysis_24732569/) (full56).
+The latest analysis has both completion markers and lists fourteen accepted
+leaf jobs and 56 distinct seeds. The added three-stage batches above reach
+100k, 200k, and 300k. Targets are 0.90, 0.95, 1.00. The direct beta=1.0 MCMC
+reference remains `22780263` for both proposal cohorts.
 
 ## Shared raw-data paths
 
@@ -311,11 +335,11 @@ All IDs in this section are analysis jobs; they add no simulation streams.
 | 120 | Prepare `23463724`, evaluation array `23463726`, report `23463729` | Completed baseline24 stream-count study in `N4_L120_res/stream_count24.9OJpLn/` |
 | 120 | `23600131` | Completed baseline24 versus high-proposal control8 charge histograms in `N4_L120_res/proposal_charge_distributions/job_23600131/` |
 | 120 | `24148080` | Completed charge-versus-depth exports for baseline24 and high-proposal control24 in `N4_L120_res/charge_evolution/job_24148080/` |
-| 66, 90, 120 | `24165971`, `24212058`, `24229115` | Latest completed expansion analyses; include canonical observables, old/fresh/full comparisons, depth/count checks, exact charge moments and charge histograms |
+| 66, 90, 120 | `24732555`, `24732559`, `24732569` | Completed old44/fresh12/full56 analyses with canonical observables, action and conditional correlator diagnostics, depth and stream-count checks, exact charge moments and histograms |
 
 Seven-beta means 0.70, 0.75, 0.80, 0.85, 0.90, 0.95, 1.00. The shared
 seven-beta comparison predates the L66 expansion, so its L66 selection is
-12 streams even though the current L66 pool has 24. Plot revisions,
+12 streams even though the current L66 pool has 56. Plot revisions,
 different burn-in cuts, bin/block choices, and stream subsets reuse the
 underlying datasets. A local analysis completion marker establishes that
 the export finished, not that all physics validation questions are resolved.
@@ -367,9 +391,11 @@ L120 is now confirmed by the copied completed analyses described above.
 - Original `L38_depth_22*.csv` files in the checkout root, plus saved CSVs and
   plots under `N4_L38_res/`.
 - Completed analysis `inputs.json`, `streams.csv`, and markers in
-  `N4_L66_res/streams24_p26136_analysis_24165971/`,
-  `N4_L90_res/streams24_p48600_analysis_24212058/`, and
-  `N4_L120_res/streams32_p172800_analysis_24229115/`.
+  `N4_L66_res/streams56_p26136_analysis_24732555/`,
+  `N4_L90_res/streams56_p48600_analysis_24732559/`, and
+  `N4_L120_res/streams56_p172800_analysis_24732569/`.
+- [56-stream job and seed manifest](N4_volume_benchmark/reported_N4_56_stream_jobs_20261209.tsv)
+  and [44-stream results review](N4_volume_benchmark/N4_44_STREAMS_REVIEW_20261209.md).
 - `N4_L38_res/extra8664.m3YXfE/new_jobs.tsv` and
   `stoc12996.pXcxr0/new_jobs.tsv`, corresponding analysis IDs, depth CSVs,
   and completion markers.

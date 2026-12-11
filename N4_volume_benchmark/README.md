@@ -1,11 +1,19 @@
 # CP³ volume and reweighting benchmark on UBELIX
 
-To expand L66/L90/L120 from **44 to 56 streams each**, sync the updated
-files to UBELIX and run `bash N4_volume_benchmark/submit_N4_44to56_ubelix.sh`.
-It adds twelve independent streams per volume and queues separate
-old44/fresh12/full56 analyses. See
+The [56-to-72-stream expansion](N4_72_STREAMS_20261211.md) is prepared for
+L66, L90 and the L120 172,800-proposal ensemble. It adds sixteen streams
+per volume in four independent batches and retains all 56 existing streams.
+
+The user reported submission of the L66/L90/L120 expansion from **44 to 56
+streams each** on **2026-12-09**, under `streams56.BRN4Gw`. It adds twelve
+independent streams per volume. Dependent old44/fresh12/full56 analyses are
+**24732555** (L66), **24732559** (L90), and **24732569** (L120). See
 [the 56-stream setup](N4_56_STREAMS_20261209.md) for parameters, resources,
-records and guarded analysis retries. This new campaign is prepared locally only.
+records and guarded analysis retries and
+[the submission manifest](reported_N4_56_stream_jobs_20261209.tsv) for jobs,
+seeds and dependencies. The pulled analyses and charge exports have completion
+markers for all three volumes. Do not rerun the submission helper to monitor
+this campaign.
 
 The user reported submission of the L66/L90/L120 expansion from **32 to 44
 streams each** on **2026-12-07**, under `streams44.7xxO6u`. It adds 12
@@ -30,12 +38,25 @@ and guarded analysis retries, and [the submission manifest](reported_L66_L90_32_
 for seeds and dependencies. Raw scratch histories and remote accounting were
 not queried; do not rerun the submission helper to monitor this campaign.
 
-The summary figures now use the expanded L66/L90 (32 streams each) and
-L120 (32 streams, 172800 proposals) analyses. See
-[the 2026-12-04 figures and availability report](summary_figures_20261204/UPDATED_DATA_STATUS.md)
-for updated correlation lengths, susceptibilities, energies, charge moments,
-distributions, and reproduction commands. The L120 86400-proposal baseline
-remains separately marked in the canonical comparison.
+The [2026-12-11 summary figures](summary_figures_20261211/) use the pooled
+56-stream results at L66, L90 and L120 (172800 proposals). They include
+correlation lengths, susceptibilities, energies, charge moments and charge
+distributions. The L120 baseline with 24 streams and 86400 proposals appears
+as a separate series in the canonical figures and the beta=1 proposal
+comparison. The earlier [2026-12-04 figures](summary_figures_20261204/UPDATED_DATA_STATUS.md)
+are the 32-stream snapshot.
+
+To regenerate the figures from the copied results, use `fpaction2` from the
+repository root:
+
+```powershell
+python N4_volume_benchmark/plot_physics_summary.py
+python N4_volume_benchmark/plot_energy_summary.py
+python N4_volume_benchmark/plot_xi_vs_volume.py
+python N4_volume_benchmark/plot_charge_moments.py
+python N4_volume_benchmark/plot_charge_distributions.py plot
+python N4_volume_benchmark/plot_L120_proposal_charges.py plot N4_L120_res/proposals172800_24streams_analysis_23615831/charge_distributions --control N4_L120_res/streams56_p172800_analysis_24732569/charge_distributions --output N4_volume_benchmark/summary_figures_20261211/charge_distributions/L120_proposal_comparison
+```
 
 The user reported submission of the L66/L90 expansion to **24 streams each**
 and the L120 172800-proposal expansion to **32 streams** on 2026-11-30.
