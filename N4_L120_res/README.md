@@ -1,5 +1,13 @@
 # L120 screening campaign
 
+On 2026-12-11 the user reported four new four-stream batches at 172,800
+proposals/update. Their final leaves are **24881411, 24881414, 24881417,
+and 24881420**. Analysis **24881421** will compare old56, fresh16, and
+full72. User-provided accounting on 2026-12-13 shows batch 4 stage 2
+(`24881419`) failed and blocked stage 3 (`24881420`) and the analysis.
+The 86,400-proposal ensemble is separate.
+[72-stream campaign and recovery](../N4_volume_benchmark/N4_72_STREAMS_20261211.md#l120-batch-4-dependency-report-2026-12-13)
+
 On 2026-12-09 the user reported submission of three four-stream batches:
 **24732560 → 24732561 → 24732562**, **24732563 → 24732564 → 24732565**, and
 **24732566 → 24732567 → 24732568**. Each reaches 300000 updates at 172800
@@ -7,11 +15,11 @@ proposals/update, adding 12 streams for an eventual **56-stream** pool.
 Analysis **24732569** depends on leaves **24732562/24732565/24732568**,
 compares old44/fresh12/full56 and reuses MCMC **22780263**. The old pool
 retains recovery 24229114; the 86400-proposal cohort remains separate.
-Records/logs: `N4_volume_benchmark/streams56.BRN4Gw/`; expected output:
+Records/logs: `N4_volume_benchmark/streams56.BRN4Gw/`; pulled output:
 `N4_L120_res/streams56_p172800_analysis_24732569/`.
 See [the submission manifest](../N4_volume_benchmark/reported_N4_56_stream_jobs_20261209.tsv).
 See [the 56-stream setup](../N4_volume_benchmark/N4_56_STREAMS_20261209.md).
-Submissions are user-reported; completion has not been checked.
+The main and charge-export completion markers are present locally.
 
 The **44-stream analysis 24595668 is pulled and complete**, checked
 2026-12-09. At beta=1, xi²=**99.34 ± 5.45**, versus MCMC **98.79 ± 2.96**.

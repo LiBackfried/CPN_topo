@@ -18,8 +18,12 @@ for [correlation lengths and susceptibility](N4_volume_benchmark/summary_figures
 [energies](N4_volume_benchmark/summary_figures_20261211/energy_summary.pdf),
 [charge moments](N4_volume_benchmark/summary_figures_20261211/charge_moments.pdf),
 and [charge distributions](N4_volume_benchmark/summary_figures_20261211/charge_distributions/).
-The [72-stream expansion](N4_volume_benchmark/N4_72_STREAMS_20261211.md) is
-prepared locally. The completed inventory below remains at 56 streams per expanded volume.
+The user reported submitting the [72-stream expansion](N4_volume_benchmark/N4_72_STREAMS_20261211.md)
+on 2026-12-11 under `streams72.9GBhYW`. Analysis IDs are **24881403** (L66),
+**24881408** (L90), and **24881421** (L120, 172,800 proposals/update). See the
+[job and seed manifest](N4_volume_benchmark/reported_N4_72_stream_jobs_20261211.tsv).
+Completion has not been checked. The completed inventory remains at 56 streams
+per expanded volume.
 
 ## Overview
 

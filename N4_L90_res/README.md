@@ -1,15 +1,20 @@
 # L90 screening campaign
 
+On 2026-12-11 the user reported four new four-stream batches
+**24881404–24881407**. Analysis **24881408** will compare old56, fresh16,
+and full72. Completion has not been checked.
+[72-stream campaign record](../N4_volume_benchmark/N4_72_STREAMS_20261211.md)
+
 On 2026-12-09 the user reported submission of **24732556/24732557/24732558**:
 12 fresh streams at 48600 proposals/update and 210000 updates, for an
 eventual **56-stream** pool. Analysis **24732559** depends on all three,
 compares old44/fresh12/full56 and reuses MCMC **22635137**. The old pool
 retains recovery 24211897. Records/logs:
-`N4_volume_benchmark/streams56.BRN4Gw/`; expected output:
+`N4_volume_benchmark/streams56.BRN4Gw/`; pulled output:
 `N4_L90_res/streams56_p48600_analysis_24732559/`.
 See [the submission manifest](../N4_volume_benchmark/reported_N4_56_stream_jobs_20261209.tsv).
 See [the 56-stream setup](../N4_volume_benchmark/N4_56_STREAMS_20261209.md).
-Submissions are user-reported; completion has not been checked.
+The main and charge-export completion markers are present locally.
 
 The **44-stream analysis 24595658 is pulled and complete**, checked
 2026-12-09. At beta=0.95, xi²=**51.04 ± 3.42**, versus MCMC **54.96 ± 1.55**

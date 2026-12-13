@@ -29,15 +29,19 @@ next stage. The launcher accepts other cumulative depths if needed.
 | --- | ---: | ---: | ---: | --- |
 | Timing pilot | 24595691 | 24595692 | 500 | Analysis complete |
 | First continuation | 24732621 | 24732622 | 10,000 | Analysis complete |
+| Second continuation | 24881442 | 24881443 | 20,000 | Submitted |
 
 - Scratch campaign `/scratch/network/users/lb25v444/out_data/ns_N21_L150_b060.XNlKjLhM`
 - Pilot analysis output `/storage/homefs/lb25v444/cpn_nestsampl/CPN_topo/N21_benchmark_results/L150_stage_24595692`
 - First continuation uses the checkpoints from simulation `24595691`. The launcher resolved the scratch path to `/rs_scratch/users/lb25v444/out_data/ns_N21_L150_b060.XNlKjLhM`.
 - First continuation analysis output `/storage/homefs/lb25v444/cpn_nestsampl/CPN_topo/N21_benchmark_results/L150_stage_24732622`
+- Second continuation resumes simulation `24732621` in the same scratch campaign and adds 10,000 updates per stream.
+- Second continuation analysis output `/storage/homefs/lb25v444/cpn_nestsampl/CPN_topo/N21_benchmark_results/L150_stage_24881443`
 
 ```bash
 sacct -j 24595691,24595692 --format=JobID,JobName,State,ExitCode,Elapsed,AllocCPUS,MaxRSS
 sacct -j 24732621,24732622 --format=JobID,JobName,State,ExitCode,Elapsed,AllocCPUS,MaxRSS
+sacct -j 24881442,24881443 --format=JobID,JobName,State,ExitCode,Elapsed,AllocCPUS,MaxRSS
 ```
 
 ## Pilot results

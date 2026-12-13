@@ -1,8 +1,10 @@
 # CP³ volume and reweighting benchmark on UBELIX
 
-The [56-to-72-stream expansion](N4_72_STREAMS_20261211.md) is prepared for
-L66, L90 and the L120 172,800-proposal ensemble. It adds sixteen streams
-per volume in four independent batches and retains all 56 existing streams.
+The user reported submitting the [56-to-72-stream expansion](N4_72_STREAMS_20261211.md)
+on 2026-12-11 under `streams72.9GBhYW`. The analysis jobs are **24881403**
+(L66), **24881408** (L90), and **24881421** (L120, 172,800 proposals/update).
+The [submission manifest](reported_N4_72_stream_jobs_20261211.tsv) records
+all jobs, dependencies, and seeds. Completion has not been checked.
 
 The user reported submission of the L66/L90/L120 expansion from **44 to 56
 streams each** on **2026-12-09**, under `streams56.BRN4Gw`. It adds twelve
