@@ -29,7 +29,7 @@ next stage. The launcher accepts other cumulative depths if needed.
 | --- | ---: | ---: | ---: | --- |
 | Timing pilot | 24595691 | 24595692 | 500 | Analysis complete |
 | First continuation | 24732621 | 24732622 | 10,000 | Analysis complete |
-| Second continuation | 24881442 | 24881443 | 20,000 | Submitted |
+| Second continuation | 24881442 | 24881443 | 20,000 | Analysis complete |
 
 - Scratch campaign `/scratch/network/users/lb25v444/out_data/ns_N21_L150_b060.XNlKjLhM`
 - Pilot analysis output `/storage/homefs/lb25v444/cpn_nestsampl/CPN_topo/N21_benchmark_results/L150_stage_24595692`
@@ -98,6 +98,32 @@ contribute at those targets, with the largest stream carrying
 28.1–30.1%, so the main issue seen here is the common energy cutoff.
 The 20,000-update checkpoint is the next test of depth at β₀=0.60.
 [Continuation report](L150_stage_24732622/REPORT.md) · [Depth comparison](L150_stage_24732622/depth.csv)
+
+## Results at 20,000 updates per stream
+
+All four streams completed the extra 10,000 updates. On AMD EPYC 7742,
+the median NS loop rate was 0.979 s/update (0.857–1.026 across streams).
+The longest process took 2 h 51 min. The 30,000 additional updates to
+reach 50,000 project to 8.2–8.5 h at this stage's median and slowest
+rates, or 11.1 h at the slowest rate from the previous continuation.
+[Continuation timings](L150_stage_24881443/timing.csv)
+
+The common cutoff fell from ε = 0.833981 to 0.823812, and −log X
+increased from 198.32 to 397.755. The final-tenth weight is the
+fraction of the sampled target weight carried by the deepest
+10% of retained points.
+
+| Target β | Final-tenth weight at 10,000 | Final-tenth weight at 20,000 | Depth comparison |
+| ---: | ---: | ---: | --- |
+| 0.61 | Negligible | Negligible | Action density, ξ_L² and χₜ agree to numerical precision across the two prefixes. ξ_L² = 9 ± 27 remains imprecise. |
+| 0.62 | 98.9% | 0.038% | The sampled weight has moved into the interior. The action density shifted from 0.834284 to 0.829987, so stability needs a deeper comparison. |
+| 0.64–0.75 | Essentially 100% | Essentially 100% | The target weight remains concentrated at the common cutoff. |
+
+At β=0.70–0.75 the largest stream contributes 29.5–31.0% of the
+target weight. The common cutoff still limits reweighting to that
+range. The 50,000-update stage is the next planned depth test from
+the same β₀=0.60 checkpoints.
+[Continuation report](L150_stage_24881443/REPORT.md) · [Depth comparison](L150_stage_24881443/depth.csv)
 
 ## Submit on UBELIX
 

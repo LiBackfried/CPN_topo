@@ -27,7 +27,7 @@ fi
 [[ $role == run && $# == 7 && $SLURM_NTASKS == 4 ]]
 lattice=$4 beta=$5 steps=$6 stride=$7
 case "$mode:$lattice:$beta:$stride" in
-    L72-b061:72:0.61:10|L72-b060:72:0.60:1|L150-timing:150:0.60:1|L150-prior:150:0.60:1) ;;
+    L72-b061:72:0.61:10|L72-b060:72:0.60:1|L150-timing:150:0.60:1|L150-prior:150:0.60:1|L150-b075:150:0.75:20) ;;
     *) echo 'Mismatch between mode and simulation parameters.' >&2; exit 1 ;;
 esac
 [[ $steps =~ ^[1-9][0-9]{0,6}$ ]] && (( steps % stride == 0 ))

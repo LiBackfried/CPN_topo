@@ -2,9 +2,12 @@
 
 The user reported submitting the [56-to-72-stream expansion](N4_72_STREAMS_20261211.md)
 on 2026-12-11 under `streams72.9GBhYW`. The analysis jobs are **24881403**
-(L66), **24881408** (L90), and **24881421** (L120, 172,800 proposals/update).
-The [submission manifest](reported_N4_72_stream_jobs_20261211.tsv) records
-all jobs, dependencies, and seeds. Completion has not been checked.
+(L66), **24881408** (L90), and **24994627** (L120, 172,800 proposals/update).
+The L120 [batch 4 recovery](reported_N4_72_L120_recovery_jobs_20261213.tsv)
+supersedes the original analysis `24881421`. The [submission manifest](reported_N4_72_stream_jobs_20261211.tsv)
+records the original jobs, dependencies, and seeds. L66 and L90 are pulled
+and complete; see the [72-stream results](N4_72_STREAMS_20261211.md#pulled-l66-and-l90-results-checked-2026-12-13).
+The L120 replacement analysis has not been pulled or verified.
 
 The user reported submission of the L66/L90/L120 expansion from **44 to 56
 streams each** on **2026-12-09**, under `streams56.BRN4Gw`. It adds twelve

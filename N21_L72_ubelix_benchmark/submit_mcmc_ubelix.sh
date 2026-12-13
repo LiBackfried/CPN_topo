@@ -3,24 +3,25 @@
 set -euo pipefail
 export LC_ALL=C
 fail() { echo "$*" >&2; exit 1; }
-[[ $# -ge 1 && $# -le 2 ]] || fail "Usage: bash $0 {L72-b061|L72-b060|L150-timing|L150-prior} [MC_CYCLES]"
+[[ $# -ge 1 && $# -le 2 ]] || fail "Usage: bash $0 {L72-b061|L72-b060|L150-timing|L150-prior|L150-b075} [MC_CYCLES]"
 mode=$1
 case $mode in
     L72-b061) lattice=72; beta=0.61; stride=10; default_steps=200000; wall=08:00:00 ;;
     L72-b060) lattice=72; beta=0.60; stride=1;  default_steps=200000; wall=08:00:00 ;;
     L150-timing) lattice=150; beta=0.60; stride=1; default_steps=2000; wall=01:00:00 ;;
     L150-prior) lattice=150; beta=0.60; stride=1; default_steps=200000; wall=1-16:00:00 ;;
+    L150-b075) lattice=150; beta=0.75; stride=20; default_steps=12000; wall=03:00:00 ;;
     *) fail "Unknown MCMC mode: $mode" ;;
 esac
 steps=${2:-$default_steps}
 wall=${MCMC_WALLTIME:-$wall}
 [[ $steps =~ ^[1-9][0-9]{0,6}$ ]] && (( steps % stride == 0 )) ||
     fail "MC cycles must be positive and divisible by measurement stride ($stride)."
-if [[ $mode == L72-b061 ]]; then
-    (( steps >= 25000 )) || fail 'The target reference needs at least 25,000 cycles for its burn-in scan.'
-elif [[ $mode != L150-timing ]]; then
-    (( steps >= 6000 )) || fail 'The prior analysis needs at least 6,000 cycles for its burn-in and spacing checks.'
-fi
+case $mode in
+    L72-b061) (( steps >= 25000 )) || fail 'The target reference needs at least 25,000 cycles for its burn-in scan.' ;;
+    L150-b075) (( steps >= 8000 )) || fail 'The energy scan needs at least 8,000 cycles for its burn-in and late windows.' ;;
+    L72-b060|L150-prior) (( steps >= 6000 )) || fail 'The prior analysis needs at least 6,000 cycles for its burn-in and spacing checks.' ;;
+esac
 repo=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)
 setup="$repo/N21_L72_ubelix_benchmark"
 scratch=${NS_SCRATCH:-/scratch/network/users/lb25v444/out_data}

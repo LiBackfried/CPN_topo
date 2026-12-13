@@ -1,11 +1,12 @@
 # L120 screening campaign
 
-On 2026-12-11 the user reported four new four-stream batches at 172,800
-proposals/update. Their final leaves are **24881411, 24881414, 24881417,
-and 24881420**. Analysis **24881421** will compare old56, fresh16, and
-full72. User-provided accounting on 2026-12-13 shows batch 4 stage 2
-(`24881419`) failed and blocked stage 3 (`24881420`) and the analysis.
-The 86,400-proposal ensemble is separate.
+The 72-stream campaign adds four four-stream batches at 172,800
+proposals/update. Batch 4 stage 2 (`24881419`) failed at launch. On 2026-12-13
+the user reported submitting replacement stages **24994625 → 24994626**
+from checkpoint `24881418`, with the same four seeds. Analysis **24994627**
+supersedes `24881421` and will compare old56, fresh16, and full72 using leaves
+`24881411`, `24881414`, `24881417`, and `24994626`. Completion has not been
+checked. The 86,400-proposal ensemble is separate.
 [72-stream campaign and recovery](../N4_volume_benchmark/N4_72_STREAMS_20261211.md#l120-batch-4-dependency-report-2026-12-13)
 
 On 2026-12-09 the user reported submission of three four-stream batches:

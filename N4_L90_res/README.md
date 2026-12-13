@@ -1,8 +1,9 @@
 # L90 screening campaign
 
 On 2026-12-11 the user reported four new four-stream batches
-**24881404–24881407**. Analysis **24881408** will compare old56, fresh16,
-and full72. Completion has not been checked.
+**24881404–24881407**. Analysis **24881408** is pulled and complete, with
+all 72 seeds verified. At beta=0.95 the pooled xi² is **54.30 ± 2.26**,
+versus MCMC **54.96 ± 1.55**. The fresh16 conditional test has p=0.220.
 [72-stream campaign record](../N4_volume_benchmark/N4_72_STREAMS_20261211.md)
 
 On 2026-12-09 the user reported submission of **24732556/24732557/24732558**:

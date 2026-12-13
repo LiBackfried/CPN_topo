@@ -18,6 +18,7 @@ all with hot starts (`start 1`) to match the NS prior initialization.
 | `L72-b060` | 72 | 0.60 | Four hot | 200,000 | 1 cycle |
 | `L150-timing` | 150 | 0.60 | Four hot | 2,000 | 1 cycle |
 | `L150-prior` | 150 | 0.60 | Four hot | 200,000 | 1 cycle |
+| `L150-b075` | 150 | 0.75 | Four hot | 12,000 | 20 cycles |
 
 The β=0.61 reference samples the same finite-volume ensemble as the
 near-source reweighting target. Compare its blocked estimates of energy,
@@ -59,6 +60,26 @@ the wall request. Submit the long L=150 prior run with
 ```bash
 bash N21_L72_ubelix_benchmark/submit_mcmc_ubelix.sh L150-prior 200000
 ```
+
+## L=150 target energy range at β=0.75
+
+Use the existing `cpn_N21` to run four short chains at β=0.75, θ=0.
+The simulation requests three hours and the analysis runs on successful
+completion of all four chains.
+
+```bash
+bash N21_L72_ubelix_benchmark/submit_mcmc_ubelix.sh L150-b075
+```
+
+The worktree directory `N21_benchmark_results/mcmc_L150-b075_<analysis_id>/`
+contains `energy_range.csv` with empirical action-density quantiles for
+each chain and the pooled measurements after 4,000 burn-in cycles. The
+table includes the two disjoint halves of the retained measurements to
+check for residual energy drift. Compare the median and 5–95% interval
+of ε with the latest common NS cutoff (ε = 0.823812 at 20,000 updates).
+The short run is designed to locate the target energy range. Raw
+measurements stay on scratch.
+[L=150 NS campaign](L150_STAGED_NS.md)
 
 ## Reported UBELIX submissions
 
