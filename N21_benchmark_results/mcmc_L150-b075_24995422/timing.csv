@@ -1,0 +1,5 @@
+chain,start,seed,lattice,beta,node,cpu_model,cycles,measurement_stride,elapsed_seconds,seconds_per_cycle,user_seconds,system_seconds,max_rss_kib
+run_0,hot,199981684,150,0.75,bnode022,AMD EPYC 7742 64-Core Processor,12000,20,1573.09,0.13109083333333332,1560.29,0.22,27648
+run_1,hot,199981685,150,0.75,bnode022,AMD EPYC 7742 64-Core Processor,12000,20,1699.56,0.14163,1683.92,0.28,27648
+run_2,hot,199981686,150,0.75,bnode022,AMD EPYC 7742 64-Core Processor,12000,20,1573.56,0.13113,1560.91,0.21,27648
+run_3,hot,199981687,150,0.75,bnode022,AMD EPYC 7742 64-Core Processor,12000,20,1696.7,0.14139166666666667,1680.93,0.25,27648

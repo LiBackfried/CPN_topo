@@ -1,0 +1,4 @@
+role	job_id	parent_job_id	dependency	directory
+stage2	24994625	24881418	-	/scratch/network/users/lb25v444/out_data/ns_N4_beta0p7_volume_benchmark/L120/job_24994625
+stage3	24994626	24994625	afterok:24994625	/scratch/network/users/lb25v444/out_data/ns_N4_beta0p7_volume_benchmark/L120/job_24994626
+analysis	24994627	-	afterok:24994626	/storage/homefs/lb25v444/cpn_nestsampl/CPN_topo/N4_L120_res/streams72_p172800_analysis_24994627
