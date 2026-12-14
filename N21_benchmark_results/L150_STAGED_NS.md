@@ -30,6 +30,7 @@ next stage. The launcher accepts other cumulative depths if needed.
 | Timing pilot | 24595691 | 24595692 | 500 | Analysis complete |
 | First continuation | 24732621 | 24732622 | 10,000 | Analysis complete |
 | Second continuation | 24881442 | 24881443 | 20,000 | Analysis complete |
+| Third continuation | 24995405 | 24995406 | 50,000 | Analysis complete |
 
 - Scratch campaign `/scratch/network/users/lb25v444/out_data/ns_N21_L150_b060.XNlKjLhM`
 - Pilot analysis output `/storage/homefs/lb25v444/cpn_nestsampl/CPN_topo/N21_benchmark_results/L150_stage_24595692`
@@ -37,11 +38,14 @@ next stage. The launcher accepts other cumulative depths if needed.
 - First continuation analysis output `/storage/homefs/lb25v444/cpn_nestsampl/CPN_topo/N21_benchmark_results/L150_stage_24732622`
 - Second continuation resumes simulation `24732621` in the same scratch campaign and adds 10,000 updates per stream.
 - Second continuation analysis output `/storage/homefs/lb25v444/cpn_nestsampl/CPN_topo/N21_benchmark_results/L150_stage_24881443`
+- Third continuation resumes simulation `24881442` in the same scratch campaign and adds 30,000 updates per stream. The submission requested 16 hours of wall time.
+- Third continuation analysis output `/storage/homefs/lb25v444/cpn_nestsampl/CPN_topo/N21_benchmark_results/L150_stage_24995406`
 
 ```bash
 sacct -j 24595691,24595692 --format=JobID,JobName,State,ExitCode,Elapsed,AllocCPUS,MaxRSS
 sacct -j 24732621,24732622 --format=JobID,JobName,State,ExitCode,Elapsed,AllocCPUS,MaxRSS
 sacct -j 24881442,24881443 --format=JobID,JobName,State,ExitCode,Elapsed,AllocCPUS,MaxRSS
+sacct -j 24995405,24995406 --format=JobID,JobName,State,ExitCode,Elapsed,AllocCPUS,MaxRSS
 ```
 
 ## Pilot results
@@ -124,6 +128,30 @@ target weight. The common cutoff still limits reweighting to that
 range. The 50,000-update stage is the next planned depth test from
 the same β₀=0.60 checkpoints.
 [Continuation report](L150_stage_24881443/REPORT.md) · [Depth comparison](L150_stage_24881443/depth.csv)
+
+## Results at 50,000 updates per stream
+
+All four streams completed the extra 30,000 updates. Median loop time
+was 0.833 s/update (0.795–0.840 s/update across streams), and the
+longest process took 7 h. The common energy cutoff fell from
+ε = 0.823812 at 20,000 updates to ε = 0.803896 at 50,000 updates
+(−log X = 996.32).
+[Continuation timings](L150_stage_24995406/timing.csv)
+
+| Target β | Final-tenth weight at 50,000 | Depth comparison |
+| ---: | ---: | --- |
+| 0.61 | Negligible | The estimates are stable from 10,000 through 50,000 updates. |
+| 0.62 | Negligible | The estimates are stable from 20,000 to 50,000. The action density stays at 0.829987(178), and ξ_L² = 10.0 ± 14.7 remains imprecise. |
+| 0.64 | 99.71% | The action density shifts from 0.823876 to 0.804491 and stays near the cutoff. |
+| 0.66–0.75 | Essentially 100% | The sampled weight remains concentrated at the cutoff. |
+
+The direct β=0.75 MCMC run gives a median ε of 0.681471 and a
+5th–95th percentile interval of 0.679869–0.683160. All 1,600
+post-burn-in MCMC measurements lie below the common NS cutoff.
+The highest observed MCMC energy density, ε = 0.684632, is still
+0.119264 below it. At this depth, the β₀=0.60 NS run misses the
+energy range sampled directly at β=0.75.
+[Depth comparison](L150_stage_24995406/depth.csv) · [Direct MCMC energy range](mcmc_L150-b075_24995422/energy_range.csv)
 
 ## Submit on UBELIX
 

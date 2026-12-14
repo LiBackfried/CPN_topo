@@ -1,5 +1,8 @@
 # N=4: L22/L38/L66 volume comparison over beta
 
+For the current five-volume comparison and the jobs that fill the missing
+target couplings, see [Common-beta comparison for the current ensembles](#common-beta-comparison-for-the-current-ensembles).
+
 To include L66, run from the UBELIX repository root:
 
 ```bash
@@ -281,3 +284,56 @@ python N4_volume_benchmark/plot_volume_betas.py \
 Run memory-intensive analysis under Slurm. The last command is for plot
 regeneration; it also loads the MCMC data if supplied. Use an allocation with
 adequate memory, or omit MCMC arguments to regenerate an NS-only plot.
+## Common-beta comparison for the current ensembles
+
+The [2026-12-14 comparison](common_beta_comparison_20261214/) plots observables
+against `V = L^2` at fixed target beta. It uses the saved L22 (100 streams)
+and L38 (24 streams at 8,664 proposals) scans and the completed 72-stream
+analyses at L66, L90 and L120. The L120 24-stream, 86,400-proposal baseline is
+shown as a separate marker. The direct MCMC points appear only at their
+simulated betas.
+
+| Cohort | Available target betas | Missing from the common grid |
+| --- | --- | --- |
+| L22, L38, L66 | 0.70, 0.75, 0.80, 0.85, 0.90, 0.95, 1.00 | None |
+| L90, 72 streams | 0.90, 0.95, 1.00 | 0.70, 0.75, 0.80, 0.85 |
+| L120, 72 streams / 172,800 proposals | 0.90, 0.95, 1.00 | 0.70, 0.75, 0.80, 0.85 |
+| L120, 24 streams / 86,400 proposals | 0.90, 0.95, 1.00 | 0.70, 0.75, 0.80, 0.85 |
+
+To fill the grid, sync the analysis files and submit these three independent
+jobs from the UBELIX repository root. They read the existing NS histories
+from scratch and perform no new simulations. Set `NS_SCRATCH` if the histories
+use a different scratch root.
+
+```bash
+sbatch --mem=12G N4_volume_benchmark/reweight_N4_common_betas_ubelix.sh 90
+sbatch N4_volume_benchmark/reweight_N4_common_betas_ubelix.sh 120-high
+sbatch --mem=8G N4_volume_benchmark/reweight_N4_common_betas_ubelix.sh 120-baseline
+```
+
+The worker checks the completed leaves, stream count, proposal count and
+exact cumulative depth. The analysis follows continuation ancestry, uses the
+common energy support, and reweights with `H=2*N*V*epsilon` from source
+beta 0.70. It evaluates all seven betas with 200 common whole-stream
+bootstrap draws within each cohort and exports coverage diagnostics in
+`beta_scan.csv`. Its output directories are:
+
+```text
+N4_L90_res/common_betas72_p48600_analysis_<L90_JOB_ID>/
+N4_L120_res/common_betas72_p172800_analysis_<L120_HIGH_JOB_ID>/
+N4_L120_res/common_betas24_p86400_analysis_<L120_BASELINE_JOB_ID>/
+```
+
+After pulling the completed directories, generate the expanded comparison
+locally. Replace the placeholder IDs in this example with the returned IDs.
+
+```text
+python N4_volume_benchmark/plot_common_beta_volumes.py --output N4_volume_benchmark/common_beta_comparison_full --reweighted N4_L90_res/common_betas72_p48600_analysis_<L90_JOB_ID> N4_L120_res/common_betas72_p172800_analysis_<L120_HIGH_JOB_ID> N4_L120_res/common_betas24_p86400_analysis_<L120_BASELINE_JOB_ID>
+```
+
+The comparison checks that the reweighted runs reproduce the previously
+exported point estimates at overlapping betas and match the original stream
+selection. It draws a panel set only at betas with NS data for all five main
+volumes. The CSV retains `xi_L_squared` even where `xi_L/L` is unresolved.
+Review the NS coverage diagnostics and use the direct MCMC points as separate
+checks at their own couplings.

@@ -146,6 +146,23 @@ class VolumeScanTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "8664 stochastic proposals"):
                 analyze([root / "raw"], 3, 123, root / "output", 38, 8664, 2)
 
+    def test_canonical_reweighting_preserves_leaf_order_and_checks_every_depth(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            make_ns(root / "raw", 90, 48600)
+            leaves = [root / "raw/run_2", root / "raw/run_1"]
+            with self.assertRaisesRegex(ValueError, "exactly 210000 updates"):
+                analyze(leaves, 3, 123, root / "incomplete", 90, 48600, 2,
+                        expected_depth=210000, preserve_run_order=True)
+            self.assertFalse((root / "incomplete/beta_scan.csv").exists())
+            analyze(leaves, 3, 123, root / "complete", 90, 48600, 2,
+                    expected_depth=40, preserve_run_order=True)
+            metadata = json.loads((root / "complete/inputs.json").read_text())
+            self.assertEqual([Path(p) for p in metadata["runs"]], leaves)
+            with (root / "complete/beta_scan.csv").open(newline="") as f:
+                rows = list(csv.DictReader(f))
+            self.assertEqual(tuple(float(row["target_beta"]) for row in rows), BETAS)
+
     def test_l66_scan_and_three_volume_comparison_preserve_unresolved_xi(self):
         with TemporaryDirectory() as tmp:
             root = Path(tmp)

@@ -5,9 +5,9 @@ on 2026-12-11 under `streams72.9GBhYW`. The analysis jobs are **24881403**
 (L66), **24881408** (L90), and **24994627** (L120, 172,800 proposals/update).
 The L120 [batch 4 recovery](reported_N4_72_L120_recovery_jobs_20261213.tsv)
 supersedes the original analysis `24881421`. The [submission manifest](reported_N4_72_stream_jobs_20261211.tsv)
-records the original jobs, dependencies, and seeds. L66 and L90 are pulled
-and complete; see the [72-stream results](N4_72_STREAMS_20261211.md#pulled-l66-and-l90-results-checked-2026-12-13).
-The L120 replacement analysis has not been pulled or verified.
+records the original jobs, dependencies, and seeds. All three analyses are
+pulled and complete. See the [L66/L90 results](N4_72_STREAMS_20261211.md#pulled-l66-and-l90-results-checked-2026-12-13)
+and [L120 results](N4_72_STREAMS_20261211.md#pulled-l120-results-checked-2026-12-14).
 
 The user reported submission of the L66/L90/L120 expansion from **44 to 56
 streams each** on **2026-12-09**, under `streams56.BRN4Gw`. It adds twelve
@@ -43,13 +43,20 @@ and guarded analysis retries, and [the submission manifest](reported_L66_L90_32_
 for seeds and dependencies. Raw scratch histories and remote accounting were
 not queried; do not rerun the submission helper to monitor this campaign.
 
-The [2026-12-11 summary figures](summary_figures_20261211/) use the pooled
-56-stream results at L66, L90 and L120 (172800 proposals). They include
+The [2026-12-14 summary figures](summary_figures_20261214/) use the pooled
+72-stream results at L66, L90 and L120 (172800 proposals). They include
 correlation lengths, susceptibilities, energies, charge moments and charge
 distributions. The L120 baseline with 24 streams and 86400 proposals appears
 as a separate series in the canonical figures and the beta=1 proposal
-comparison. The earlier [2026-12-04 figures](summary_figures_20261204/UPDATED_DATA_STATUS.md)
-are the 32-stream snapshot.
+comparison. The [2026-12-11 figures](summary_figures_20261211/) preserve the
+56-stream snapshot, and the [2026-12-04 figures](summary_figures_20261204/UPDATED_DATA_STATUS.md)
+preserve the 32-stream snapshot.
+
+The [fixed-beta volume figures](common_beta_comparison_20261214/) compare
+all five volumes at beta 0.90, 0.95 and 1.00. See the
+[common-beta reweighting guide](VOLUME_BETA_SCAN.md#common-beta-comparison-for-the-current-ensembles)
+for the prepared jobs that fill the lower couplings at L90 and in both
+L120 cohorts.
 
 To regenerate the figures from the copied results, use `fpaction2` from the
 repository root:
@@ -60,7 +67,7 @@ python N4_volume_benchmark/plot_energy_summary.py
 python N4_volume_benchmark/plot_xi_vs_volume.py
 python N4_volume_benchmark/plot_charge_moments.py
 python N4_volume_benchmark/plot_charge_distributions.py plot
-python N4_volume_benchmark/plot_L120_proposal_charges.py plot N4_L120_res/proposals172800_24streams_analysis_23615831/charge_distributions --control N4_L120_res/streams56_p172800_analysis_24732569/charge_distributions --output N4_volume_benchmark/summary_figures_20261211/charge_distributions/L120_proposal_comparison
+python N4_volume_benchmark/plot_L120_proposal_charges.py plot N4_L120_res/proposals172800_24streams_analysis_23615831/charge_distributions --control N4_L120_res/streams72_p172800_analysis_24994627/charge_distributions --output N4_volume_benchmark/summary_figures_20261214/charge_distributions/L120_proposal_comparison
 ```
 
 The user reported submission of the L66/L90 expansion to **24 streams each**

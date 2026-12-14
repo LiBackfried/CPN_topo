@@ -1,0 +1,55 @@
+{
+  "plotted_betas": [
+    0.9,
+    0.95,
+    1.0
+  ],
+  "sources": [
+    {
+      "path": "C:\\Liane\\00_Doktorat\\PhD_projects\\CPN_NestSamp\\CPN_topo\\N4_L66_res\\volume_scan.T1n611\\volume_comparison.csv",
+      "sha256": "ea5a5d335d914425ef87f621ecd02a985da8d65be467b0abc4215f806ad6b857"
+    },
+    {
+      "path": "C:\\Liane\\00_Doktorat\\PhD_projects\\CPN_NestSamp\\CPN_topo\\N4_L90_res\\combined210_ns22810844_analysis_22810847\\depth.csv",
+      "sha256": "23c3dd79134f9104d5ed86b344cd17a22d70035a5d8aa25eecbbf0ba200730ac"
+    },
+    {
+      "path": "C:\\Liane\\00_Doktorat\\PhD_projects\\CPN_NestSamp\\CPN_topo\\N4_L90_res\\combined210_ns22810844_analysis_22810847\\mcmc_burn20000\\binning.csv",
+      "sha256": "709fbacac5e8581a519ac0c6f42d96044f532c201c57fad09aa713ed167d03e7"
+    },
+    {
+      "path": "C:\\Liane\\00_Doktorat\\PhD_projects\\CPN_NestSamp\\CPN_topo\\N4_L120_res\\combined24x300_analysis_23350708\\depth.csv",
+      "sha256": "b36558520b1674e5b521482dd335f27c932fe1522142ccec017a409006b671a4"
+    },
+    {
+      "path": "C:\\Liane\\00_Doktorat\\PhD_projects\\CPN_NestSamp\\CPN_topo\\N4_L120_res\\combined24x300_analysis_23350708\\mcmc_burn20000\\binning.csv",
+      "sha256": "2b4ca46b0a307b5fe029eeed65a89b25242d9ab86c62fbdda1dc66a6c632f00d"
+    },
+    {
+      "path": "C:\\Liane\\00_Doktorat\\PhD_projects\\CPN_NestSamp\\CPN_topo\\N4_L66_res\\streams72_p26136_analysis_24881403\\observables.csv",
+      "sha256": "c93e123d97ad137b51c9b0615e4e998f3c185e12a95257c064e126571edca3df"
+    },
+    {
+      "path": "C:\\Liane\\00_Doktorat\\PhD_projects\\CPN_NestSamp\\CPN_topo\\N4_L66_res\\streams72_p26136_analysis_24881403\\inputs.json",
+      "sha256": "52ebe27bf5243cdcbd417b875395a8bce6fcf432a4facd1c3d8cbd05278339cc"
+    },
+    {
+      "path": "C:\\Liane\\00_Doktorat\\PhD_projects\\CPN_NestSamp\\CPN_topo\\N4_L90_res\\streams72_p48600_analysis_24881408\\observables.csv",
+      "sha256": "5415db00df3b84f9d35f832d0e0903580570b22233d2fbf48b290d71fc109154"
+    },
+    {
+      "path": "C:\\Liane\\00_Doktorat\\PhD_projects\\CPN_NestSamp\\CPN_topo\\N4_L90_res\\streams72_p48600_analysis_24881408\\inputs.json",
+      "sha256": "e6cf6701d8ada6560cd06496a32e0ea574961cc32291a03871367e07c74cd9d3"
+    },
+    {
+      "path": "C:\\Liane\\00_Doktorat\\PhD_projects\\CPN_NestSamp\\CPN_topo\\N4_L120_res\\streams72_p172800_analysis_24994627\\observables.csv",
+      "sha256": "6ec7a75872d61c8549d73d83f2210cd7bc47b4942a37758bf7626301eca06ebf"
+    },
+    {
+      "path": "C:\\Liane\\00_Doktorat\\PhD_projects\\CPN_NestSamp\\CPN_topo\\N4_L120_res\\streams72_p172800_analysis_24994627\\inputs.json",
+      "sha256": "c4cdeded7a255ddbf8765b742d65eb4cccfedb804dda2d8f09ad7a9af2bb00ea"
+    }
+  ],
+  "reference": "Direct MCMC only at its simulated beta; Table III excluded",
+  "xi_L_over_L": "Propagated from xi squared; omitted if xi squared minus SE is nonpositive"
+}

@@ -48,11 +48,13 @@ def select_runs(paths, max_streams=None, selection_seed=20261118):
 
 def analyze(roots, bootstrap, seed, output, expected_lattice=None, expected_stoc=None,
             expected_chains=None, max_streams=None, selection_seed=20261118,
-            expected_available_chains=None):
+            expected_available_chains=None, expected_depth=None, preserve_run_order=False):
     candidates = discover_runs(roots)
     if expected_available_chains is not None and len(candidates) != expected_available_chains:
         raise ValueError(f"expected {expected_available_chains} available chains, found {len(candidates)}")
-    selected = select_runs(candidates, max_streams, selection_seed)
+    if preserve_run_order and max_streams is not None:
+        raise ValueError("Cannot combine preserving run order with random selection")
+    selected = candidates if preserve_run_order else select_runs(candidates, max_streams, selection_seed)
     output.mkdir(parents=True, exist_ok=True)
     # Save provenance before expensive I/O/bootstrap, including for a timed-out job.
     (output / "selected_runs.txt").write_text("\n".join(map(str, selected)) + "\n", encoding="utf-8")
@@ -66,6 +68,8 @@ def analyze(roots, bootstrap, seed, output, expected_lattice=None, expected_stoc
         raise ValueError(f"expected {expected_stoc} stochastic proposals, found {stoc}")
     if expected_chains is not None and len(chains) != expected_chains:
         raise ValueError(f"expected {expected_chains} independent chains, found {len(chains)}")
+    if expected_depth is not None and any(len(chain) - 1 != expected_depth for chain in chains):
+        raise ValueError(f"expected exactly {expected_depth} updates in every history")
     # Use one full, deterministically selected stream, with its own live count.
     # This diagnostic is separate from the merged common-support estimator.
     plot_single_run_weights(chains[0][:, 0], lattice, int(config["num_live_pts"][0]), output,
@@ -116,6 +120,8 @@ def main():
     p.add_argument("--expected-stoc", type=int)
     p.add_argument("--expected-chains", type=int)
     p.add_argument("--expected-available-chains", type=int)
+    p.add_argument("--expected-depth", type=int, help="Require this cumulative update count for every stream")
+    p.add_argument("--preserve-run-order", action="store_true", help="Use the supplied leaf order, including for tied energies")
     p.add_argument("--max-streams", type=int, help="Select this many streams before loading measurements")
     p.add_argument("--stream-selection-seed", type=int, default=20261118)
     args = p.parse_args()
@@ -124,7 +130,8 @@ def main():
     try:
         analyze(args.roots, args.bootstrap, args.seed, args.output,
                 args.expected_lattice, args.expected_stoc, args.expected_chains,
-                args.max_streams, args.stream_selection_seed, args.expected_available_chains)
+                args.max_streams, args.stream_selection_seed, args.expected_available_chains,
+                args.expected_depth, args.preserve_run_order)
     except (ValueError, OSError) as exc:
         p.error(str(exc))
 

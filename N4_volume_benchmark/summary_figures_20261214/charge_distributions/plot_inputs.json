@@ -1,0 +1,29 @@
+[
+  {
+    "path": "C:\\Liane\\00_Doktorat\\PhD_projects\\CPN_NestSamp\\CPN_topo\\N4_L66_res\\streams72_p26136_analysis_24881403\\charge_distributions\\charge_distributions.csv",
+    "sha256": "8820aefb41629196f448ae018327749e5aca41d325db88f956a17d534df9ab9e",
+    "metadata_path": "C:\\Liane\\00_Doktorat\\PhD_projects\\CPN_NestSamp\\CPN_topo\\N4_L66_res\\streams72_p26136_analysis_24881403\\charge_distributions\\inputs.json",
+    "metadata_sha256": "73bf864575222e05cefa7f6f8500d910588d7860f02a3576e5825f6f6ce5e113",
+    "NS_streams": 72,
+    "proposals": 26136,
+    "MCMC_block_size_measurements": 512
+  },
+  {
+    "path": "C:\\Liane\\00_Doktorat\\PhD_projects\\CPN_NestSamp\\CPN_topo\\N4_L90_res\\streams72_p48600_analysis_24881408\\charge_distributions\\charge_distributions.csv",
+    "sha256": "b41089f53378b35da33b22f1cd96cba1c6bdf191bbe51b85b308b89383580dc8",
+    "metadata_path": "C:\\Liane\\00_Doktorat\\PhD_projects\\CPN_NestSamp\\CPN_topo\\N4_L90_res\\streams72_p48600_analysis_24881408\\charge_distributions\\inputs.json",
+    "metadata_sha256": "5922074f5e5574c16c5abbbce615a92369c137786e892625652e91a2d709308d",
+    "NS_streams": 72,
+    "proposals": 48600,
+    "MCMC_block_size_measurements": 512
+  },
+  {
+    "path": "C:\\Liane\\00_Doktorat\\PhD_projects\\CPN_NestSamp\\CPN_topo\\N4_L120_res\\streams72_p172800_analysis_24994627\\charge_distributions\\charge_distributions.csv",
+    "sha256": "55efad2a28c532856366ae0bbf115a70079749d485ee2f8de30e8e87b5671f11",
+    "metadata_path": "C:\\Liane\\00_Doktorat\\PhD_projects\\CPN_NestSamp\\CPN_topo\\N4_L120_res\\streams72_p172800_analysis_24994627\\charge_distributions\\inputs.json",
+    "metadata_sha256": "027474b4845b27f996a07087eac5592e7b738b4826a4daa79a70f2daf2dacab6",
+    "NS_streams": 72,
+    "proposals": 172800,
+    "MCMC_block_size_measurements": 512
+  }
+]

@@ -75,11 +75,15 @@ The worktree directory `N21_benchmark_results/mcmc_L150-b075_<analysis_id>/`
 contains `energy_range.csv` with empirical action-density quantiles for
 each chain and the pooled measurements after 4,000 burn-in cycles. The
 table includes the two disjoint halves of the retained measurements to
-check for residual energy drift. Compare the median and 5–95% interval
-of ε with the latest common NS cutoff (ε = 0.823812 at 20,000 updates).
-The short run is designed to locate the target energy range. Raw
-measurements stay on scratch.
-[L=150 NS campaign](L150_STAGED_NS.md)
+check for residual energy drift. Raw measurements stay on scratch.
+
+Analysis `24995422` completed. The pooled median ε is 0.681471
+and the 5th–95th percentile interval is 0.679869–0.683160 across
+1,600 retained measurements. The pooled means of the two late
+windows are 0.681490 and 0.681498. The longest chain took 28 min 20 s.
+The largest observed ε, 0.684632, lies below the common cutoff
+ε = 0.803896 in the 50,000-update NS run.
+[MCMC energy quantiles](mcmc_L150-b075_24995422/energy_range.csv) · [L=150 NS campaign](L150_STAGED_NS.md)
 
 ## Reported UBELIX submissions
 
@@ -93,6 +97,7 @@ on the corresponding simulation succeeding.
 | L=150, β=0.60 timing | 23502110 | 23502111 | `mcmc_N21_L150-timing.zScGqbOz` | `N21_benchmark_results/mcmc_L150-timing_23502111/` |
 | L=72, β=0.60 prior, 200,000 cycles/chain | 23568475 | 23568476 | `mcmc_N21_L72-b060.xHZHT8uu` | `N21_benchmark_results/mcmc_L72-b060_23568476/` |
 | L=150, β=0.60 prior, 200,000 cycles/chain | 23568479 | 23568480 | `mcmc_N21_L150-prior.jXGFHcAW` | `N21_benchmark_results/mcmc_L150-prior_23568480/` |
+| L=150, β=0.75 energy range, 12,000 cycles/chain | 24995421 | 24995422 | `mcmc_N21_L150-b075.jEixF8wD` | `N21_benchmark_results/mcmc_L150-b075_24995422/` |
 
 The scratch campaign directories are under
 `/scratch/network/users/lb25v444/out_data/`. Simulation chains are under
@@ -104,6 +109,8 @@ The worktree paths are relative to
 sacct -j 23502100,23502101,23502107,23502108,23502110,23502111 \
   --format=JobID,JobName,State,ExitCode,Elapsed,AllocCPUS,MaxRSS
 sacct -j 23568475,23568476,23568479,23568480 \
+  --format=JobID,JobName,State,ExitCode,Elapsed,AllocCPUS,MaxRSS
+sacct -j 24995421,24995422 \
   --format=JobID,JobName,State,ExitCode,Elapsed,AllocCPUS,MaxRSS
 ```
 
