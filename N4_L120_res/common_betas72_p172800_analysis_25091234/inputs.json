@@ -1,0 +1,181 @@
+{
+  "runs": [
+    "/rs_scratch/users/lb25v444/out_data/ns_N4_beta0p7_volume_benchmark/L120/job_23502237/run_0",
+    "/rs_scratch/users/lb25v444/out_data/ns_N4_beta0p7_volume_benchmark/L120/job_23502237/run_1",
+    "/rs_scratch/users/lb25v444/out_data/ns_N4_beta0p7_volume_benchmark/L120/job_23502237/run_2",
+    "/rs_scratch/users/lb25v444/out_data/ns_N4_beta0p7_volume_benchmark/L120/job_23502237/run_3",
+    "/rs_scratch/users/lb25v444/out_data/ns_N4_beta0p7_volume_benchmark/L120/job_23502240/run_0",
+    "/rs_scratch/users/lb25v444/out_data/ns_N4_beta0p7_volume_benchmark/L120/job_23502240/run_1",
+    "/rs_scratch/users/lb25v444/out_data/ns_N4_beta0p7_volume_benchmark/L120/job_23502240/run_2",
+    "/rs_scratch/users/lb25v444/out_data/ns_N4_beta0p7_volume_benchmark/L120/job_23502240/run_3",
+    "/rs_scratch/users/lb25v444/out_data/ns_N4_beta0p7_volume_benchmark/L120/job_23615821/run_0",
+    "/rs_scratch/users/lb25v444/out_data/ns_N4_beta0p7_volume_benchmark/L120/job_23615821/run_1",
+    "/rs_scratch/users/lb25v444/out_data/ns_N4_beta0p7_volume_benchmark/L120/job_23615821/run_2",
+    "/rs_scratch/users/lb25v444/out_data/ns_N4_beta0p7_volume_benchmark/L120/job_23615821/run_3",
+    "/rs_scratch/users/lb25v444/out_data/ns_N4_beta0p7_volume_benchmark/L120/job_23615824/run_0",
+    "/rs_scratch/users/lb25v444/out_data/ns_N4_beta0p7_volume_benchmark/L120/job_23615824/run_1",
+    "/rs_scratch/users/lb25v444/out_data/ns_N4_beta0p7_volume_benchmark/L120/job_23615824/run_2",
+    "/rs_scratch/users/lb25v444/out_data/ns_N4_beta0p7_volume_benchmark/L120/job_23615824/run_3",
+    "/rs_scratch/users/lb25v444/out_data/ns_N4_beta0p7_volume_benchmark/L120/job_23615827/run_0",
+    "/rs_scratch/users/lb25v444/out_data/ns_N4_beta0p7_volume_benchmark/L120/job_23615827/run_1",
+    "/rs_scratch/users/lb25v444/out_data/ns_N4_beta0p7_volume_benchmark/L120/job_23615827/run_2",
+    "/rs_scratch/users/lb25v444/out_data/ns_N4_beta0p7_volume_benchmark/L120/job_23615827/run_3",
+    "/rs_scratch/users/lb25v444/out_data/ns_N4_beta0p7_volume_benchmark/L120/job_23615830/run_0",
+    "/rs_scratch/users/lb25v444/out_data/ns_N4_beta0p7_volume_benchmark/L120/job_23615830/run_1",
+    "/rs_scratch/users/lb25v444/out_data/ns_N4_beta0p7_volume_benchmark/L120/job_23615830/run_2",
+    "/rs_scratch/users/lb25v444/out_data/ns_N4_beta0p7_volume_benchmark/L120/job_23615830/run_3",
+    "/rs_scratch/users/lb25v444/out_data/ns_N4_beta0p7_volume_benchmark/L120/job_24229114/run_0",
+    "/rs_scratch/users/lb25v444/out_data/ns_N4_beta0p7_volume_benchmark/L120/job_24229114/run_1",
+    "/rs_scratch/users/lb25v444/out_data/ns_N4_beta0p7_volume_benchmark/L120/job_24229114/run_2",
+    "/rs_scratch/users/lb25v444/out_data/ns_N4_beta0p7_volume_benchmark/L120/job_24229114/run_3",
+    "/rs_scratch/users/lb25v444/out_data/ns_N4_beta0p7_volume_benchmark/L120/job_24165984/run_0",
+    "/rs_scratch/users/lb25v444/out_data/ns_N4_beta0p7_volume_benchmark/L120/job_24165984/run_1",
+    "/rs_scratch/users/lb25v444/out_data/ns_N4_beta0p7_volume_benchmark/L120/job_24165984/run_2",
+    "/rs_scratch/users/lb25v444/out_data/ns_N4_beta0p7_volume_benchmark/L120/job_24165984/run_3",
+    "/rs_scratch/users/lb25v444/out_data/ns_N4_beta0p7_volume_benchmark/L120/job_24595661/run_0",
+    "/rs_scratch/users/lb25v444/out_data/ns_N4_beta0p7_volume_benchmark/L120/job_24595661/run_1",
+    "/rs_scratch/users/lb25v444/out_data/ns_N4_beta0p7_volume_benchmark/L120/job_24595661/run_2",
+    "/rs_scratch/users/lb25v444/out_data/ns_N4_beta0p7_volume_benchmark/L120/job_24595661/run_3",
+    "/rs_scratch/users/lb25v444/out_data/ns_N4_beta0p7_volume_benchmark/L120/job_24595664/run_0",
+    "/rs_scratch/users/lb25v444/out_data/ns_N4_beta0p7_volume_benchmark/L120/job_24595664/run_1",
+    "/rs_scratch/users/lb25v444/out_data/ns_N4_beta0p7_volume_benchmark/L120/job_24595664/run_2",
+    "/rs_scratch/users/lb25v444/out_data/ns_N4_beta0p7_volume_benchmark/L120/job_24595664/run_3",
+    "/rs_scratch/users/lb25v444/out_data/ns_N4_beta0p7_volume_benchmark/L120/job_24595667/run_0",
+    "/rs_scratch/users/lb25v444/out_data/ns_N4_beta0p7_volume_benchmark/L120/job_24595667/run_1",
+    "/rs_scratch/users/lb25v444/out_data/ns_N4_beta0p7_volume_benchmark/L120/job_24595667/run_2",
+    "/rs_scratch/users/lb25v444/out_data/ns_N4_beta0p7_volume_benchmark/L120/job_24595667/run_3",
+    "/rs_scratch/users/lb25v444/out_data/ns_N4_beta0p7_volume_benchmark/L120/job_24732562/run_0",
+    "/rs_scratch/users/lb25v444/out_data/ns_N4_beta0p7_volume_benchmark/L120/job_24732562/run_1",
+    "/rs_scratch/users/lb25v444/out_data/ns_N4_beta0p7_volume_benchmark/L120/job_24732562/run_2",
+    "/rs_scratch/users/lb25v444/out_data/ns_N4_beta0p7_volume_benchmark/L120/job_24732562/run_3",
+    "/rs_scratch/users/lb25v444/out_data/ns_N4_beta0p7_volume_benchmark/L120/job_24732565/run_0",
+    "/rs_scratch/users/lb25v444/out_data/ns_N4_beta0p7_volume_benchmark/L120/job_24732565/run_1",
+    "/rs_scratch/users/lb25v444/out_data/ns_N4_beta0p7_volume_benchmark/L120/job_24732565/run_2",
+    "/rs_scratch/users/lb25v444/out_data/ns_N4_beta0p7_volume_benchmark/L120/job_24732565/run_3",
+    "/rs_scratch/users/lb25v444/out_data/ns_N4_beta0p7_volume_benchmark/L120/job_24732568/run_0",
+    "/rs_scratch/users/lb25v444/out_data/ns_N4_beta0p7_volume_benchmark/L120/job_24732568/run_1",
+    "/rs_scratch/users/lb25v444/out_data/ns_N4_beta0p7_volume_benchmark/L120/job_24732568/run_2",
+    "/rs_scratch/users/lb25v444/out_data/ns_N4_beta0p7_volume_benchmark/L120/job_24732568/run_3",
+    "/rs_scratch/users/lb25v444/out_data/ns_N4_beta0p7_volume_benchmark/L120/job_24881411/run_0",
+    "/rs_scratch/users/lb25v444/out_data/ns_N4_beta0p7_volume_benchmark/L120/job_24881411/run_1",
+    "/rs_scratch/users/lb25v444/out_data/ns_N4_beta0p7_volume_benchmark/L120/job_24881411/run_2",
+    "/rs_scratch/users/lb25v444/out_data/ns_N4_beta0p7_volume_benchmark/L120/job_24881411/run_3",
+    "/rs_scratch/users/lb25v444/out_data/ns_N4_beta0p7_volume_benchmark/L120/job_24881414/run_0",
+    "/rs_scratch/users/lb25v444/out_data/ns_N4_beta0p7_volume_benchmark/L120/job_24881414/run_1",
+    "/rs_scratch/users/lb25v444/out_data/ns_N4_beta0p7_volume_benchmark/L120/job_24881414/run_2",
+    "/rs_scratch/users/lb25v444/out_data/ns_N4_beta0p7_volume_benchmark/L120/job_24881414/run_3",
+    "/rs_scratch/users/lb25v444/out_data/ns_N4_beta0p7_volume_benchmark/L120/job_24881417/run_0",
+    "/rs_scratch/users/lb25v444/out_data/ns_N4_beta0p7_volume_benchmark/L120/job_24881417/run_1",
+    "/rs_scratch/users/lb25v444/out_data/ns_N4_beta0p7_volume_benchmark/L120/job_24881417/run_2",
+    "/rs_scratch/users/lb25v444/out_data/ns_N4_beta0p7_volume_benchmark/L120/job_24881417/run_3",
+    "/rs_scratch/users/lb25v444/out_data/ns_N4_beta0p7_volume_benchmark/L120/job_24994626/run_0",
+    "/rs_scratch/users/lb25v444/out_data/ns_N4_beta0p7_volume_benchmark/L120/job_24994626/run_1",
+    "/rs_scratch/users/lb25v444/out_data/ns_N4_beta0p7_volume_benchmark/L120/job_24994626/run_2",
+    "/rs_scratch/users/lb25v444/out_data/ns_N4_beta0p7_volume_benchmark/L120/job_24994626/run_3"
+  ],
+  "available_chains": 72,
+  "max_streams": null,
+  "stream_selection_seed": 20261118,
+  "config": {
+    "size": [
+      "120",
+      "120"
+    ],
+    "beta": [
+      "0.7"
+    ],
+    "theta": [
+      "0.0"
+    ],
+    "num_MC_step": [
+      "20"
+    ],
+    "meas_every": [
+      "8"
+    ],
+    "num_micro": [
+      "4"
+    ],
+    "num_norm": [
+      "1"
+    ],
+    "save_conf_every": [
+      "1"
+    ],
+    "num_cool_step": [
+      "50"
+    ],
+    "meas_cool_every": [
+      "5"
+    ],
+    "rng_seed": [
+      "1842970723"
+    ],
+    "num_replica": [
+      "1"
+    ],
+    "defect_size": [
+      "0"
+    ],
+    "hierarc_upd": [
+      "0"
+    ],
+    "grid_step": [
+      "1"
+    ],
+    "grid_max": [
+      "100"
+    ],
+    "num_single_site_stoc_upd": [
+      "172800"
+    ],
+    "num_live_pts": [
+      "50"
+    ],
+    "save_dead": [
+      "0"
+    ],
+    "conf_file": [
+      "conf.dat"
+    ],
+    "data_file": [
+      "dati.dat"
+    ],
+    "topo_file": [
+      "topo.dat"
+    ],
+    "live_energy_file": [
+      "live_energy.dat"
+    ],
+    "log_file": [
+      "log.dat"
+    ],
+    "rng_state_file": [
+      "rng_state.dat"
+    ],
+    "swap_acc_file": [
+      "swap_acc.dat"
+    ],
+    "swap_track_file": [
+      "swap_track.dat"
+    ],
+    "topo_potential_file": [
+      "topo_potential"
+    ],
+    "multicanonic_acc_file": [
+      "multicanonic_acc.dat"
+    ]
+  },
+  "bootstrap": 200,
+  "seed": 20261211,
+  "depth": 300000,
+  "betas": [
+    0.7,
+    0.75,
+    0.8,
+    0.85,
+    0.9,
+    0.95,
+    1.0
+  ]
+}
